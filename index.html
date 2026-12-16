@@ -472,26 +472,11 @@
     randomClipBtn.disabled = true;
     randomClipStatus.textContent = 'Finding a random Twitch clip…';
     try {
-      // This featured clip is included in the random pool alongside recent channel clips.
-      const featuredClip = {
-        id: 'TubularFaintMeerkatNinjaGrumpy-RPUn-gFYFiBp6RHI',
-        title: 'Tubular Faint Meerkat Ninja Grumpy'
-      };
-
-      // One possible pick is the clip supplied by the site owner.
-      // Otherwise, fetch a random recent clip from dead_by_end.
-      if (Math.random() < 0.5) {
-        const parents = '&parent=deadbyend.run.place&parent=v4rxy.github.io';
-        randomClipFrame.src = 'https://clips.twitch.tv/embed?clip=' +
-          encodeURIComponent(featuredClip.id) + parents;
-        randomClipTitle.textContent = featuredClip.title;
-      } else {
-        const res = await fetch(FAN_API_URL + '/clips/random', { cache: 'no-store' });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Could not load a Twitch clip.');
-        randomClipFrame.src = data.embedUrl;
-        randomClipTitle.textContent = data.title || 'A random dead_by_end clip';
-      }
+      const res = await fetch(FAN_API_URL + '/clips/random', { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not load a Twitch clip.');
+      randomClipFrame.src = data.embedUrl;
+      randomClipTitle.textContent = data.title || 'A random dead_by_end clip';
       randomClipPlayer.style.display = 'block';
       randomClipStatus.textContent = 'Here is a random clip!';
     } catch (error) {
