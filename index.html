@@ -483,8 +483,8 @@
     randomClipVideo.load();
 
     try {
-      // Half the time use the uploaded MP4; otherwise fetch a random Twitch clip.
-      if (Math.random() < 0.5) {
+      // 5% chance to use the uploaded MP4; otherwise fetch a random Twitch clip.
+      if (Math.random() < 0.05) {
         randomClipVideo.src = featuredMp4Url;
         randomClipVideo.style.display = 'block';
         randomClipTitle.textContent = 'Featured dead_by_end clip';
