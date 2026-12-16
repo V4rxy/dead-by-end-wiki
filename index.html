@@ -391,15 +391,6 @@
         item.className = 'pending-item';
         const label = document.createElement('span');
         label.textContent = pic.filename;
-        const preview = document.createElement(pic.type === 'video' ? 'video' : 'img');
-        preview.src = FAN_API_URL + '/image?id=' + encodeURIComponent(pic.id) + '&pending=1';
-        if (pic.type === 'video') {
-          preview.controls = true;
-          preview.preload = 'metadata';
-        } else {
-          preview.alt = 'Pending fan picture';
-        }
-        item.appendChild(preview);
         const actions = document.createElement('div');
         actions.className = 'pending-actions';
         for (const action of ['approve', 'reject']) {
