@@ -216,17 +216,11 @@
         <p id="flipResult" style="margin-top:10px;color:var(--text);font-weight:700"></p>
       </div>
       <div class="card tool">
-        <h3>Chat spam counter</h3>
-        <p>Save a message, then click Spam to send it to dead_by_end's Twitch chat.</p>
-        <label for="chatBotAdminToken">Website admin token</label>
-        <input id="chatBotAdminToken" type="password" autocomplete="off" placeholder="Admin token" style="display:block;width:100%;padding:10px;margin:6px 0 10px;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)">
-        <label for="chatSpamMessage">Message to send</label>
-        <input id="chatSpamMessage" type="text" maxlength="450" placeholder="Type your chat message..." style="display:block;width:100%;padding:10px;margin:6px 0 10px;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)">
-        <button class="btn alt" id="saveChatMessageBtn" type="button">Save message</button>
-        <button class="btn alt" id="connectChatBotBtn" type="button">Connect bot account</button>
-        <button class="btn" id="spamBtn" type="button">Send to Chat</button>
-        <p id="spamCount" style="margin-top:10px;color:var(--text);font-weight:700">0</p>
-        <p id="chatBotStatus" role="status" style="color:var(--muted);margin:6px 0 0">Bot not connected yet.</p>
+        <h3>Chat number counter</h3>
+        <p>Anyone can click to post the next number in dead_by_end's Twitch chat.</p>
+        <button class="btn" id="spamBtn" type="button">Send next number</button>
+        <p id="spamCount" style="margin-top:10px;color:var(--text);font-weight:700">Loading count…</p>
+        <p id="chatBotStatus" role="status" style="color:var(--muted);margin:6px 0 0">Ready.</p>
       </div>
       <div class="card tool">
         <h3>Fan pictures</h3>
@@ -764,80 +758,41 @@
       Math.random() < 0.5 ? 'Killer' : 'Survivor';
   });
 
-  // Twitch chat bot controls. The counter and saved message persist in this browser.
-  const chatBotToken = document.getElementById('chatBotAdminToken');
-  const chatMessageInput = document.getElementById('chatSpamMessage');
+  // Public Twitch number counter. The Worker owns the shared count.
   const chatBotStatus = document.getElementById('chatBotStatus');
   const spamCountEl = document.getElementById('spamCount');
-  let spam = Number.parseInt(localStorage.getItem('deadbyend_chat_spam_count') || '0', 10);
-  if (!Number.isFinite(spam) || spam < 0) spam = 0;
-  chatMessageInput.value = localStorage.getItem('deadbyend_chat_saved_message') || '';
-  spamCountEl.textContent = 'Sent: ' + spam;
+  const sendNumberBtn = document.getElementById('spamBtn');
 
-  document.getElementById('saveChatMessageBtn').addEventListener('click', () => {
-    const message = chatMessageInput.value.trim();
-    if (!message) {
-      chatBotStatus.textContent = 'Type a message before saving it.';
-      return;
-    }
-    localStorage.setItem('deadbyend_chat_saved_message', message);
-    chatBotStatus.textContent = 'Message saved in this browser.';
-  });
-
-  document.getElementById('connectChatBotBtn').addEventListener('click', async () => {
-    const adminToken = chatBotToken.value.trim();
-    if (!adminToken) {
-      chatBotStatus.textContent = 'Enter your website admin token first.';
-      return;
-    }
-    chatBotStatus.textContent = 'Starting Twitch bot authorization...';
+  async function loadChatNumberCount() {
     try {
-      const res = await fetch(FAN_API_URL + '/twitch/login', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + adminToken }
-      });
+      const res = await fetch(FAN_API_URL + '/chat/count');
       const data = await res.json();
-      if (!res.ok || !data.authorizeUrl) throw new Error(data.error || 'Could not start Twitch authorization.');
-      location.href = data.authorizeUrl;
+      if (!res.ok) throw new Error(data.error || 'Could not load count.');
+      spamCountEl.textContent = 'Next number: ' + (Number(data.count || 0) + 1);
     } catch (err) {
-      chatBotStatus.textContent = err.message || 'Could not connect bot account.';
+      spamCountEl.textContent = 'Count unavailable';
     }
-  });
+  }
+  loadChatNumberCount();
 
-  document.getElementById('spamBtn').addEventListener('click', async () => {
-    const adminToken = chatBotToken.value.trim();
-    const message = chatMessageInput.value.trim();
-    if (!adminToken) {
-      chatBotStatus.textContent = 'Enter your website admin token first.';
-      return;
-    }
-    if (!message) {
-      chatBotStatus.textContent = 'Enter a message to send.';
-      return;
-    }
-    localStorage.setItem('deadbyend_chat_saved_message', message);
-    const sendButton = document.getElementById('spamBtn');
-    sendButton.disabled = true;
-    chatBotStatus.textContent = 'Sending message to Twitch chat...';
+  sendNumberBtn.addEventListener('click', async () => {
+    sendNumberBtn.disabled = true;
+    chatBotStatus.textContent = 'Sending next number to Twitch chat…';
     try {
       const res = await fetch(FAN_API_URL + '/chat/send', {
         method: 'POST',
-        headers: {
-          Authorization: 'Bearer ' + adminToken,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ message })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({})
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Message could not be sent.');
-      spam += 1;
-      localStorage.setItem('deadbyend_chat_spam_count', String(spam));
-      spamCountEl.textContent = 'Sent: ' + spam;
-      chatBotStatus.textContent = 'Message sent to dead_by_end chat.';
+      if (!res.ok) throw new Error(data.error || 'Number could not be sent.');
+      spamCountEl.textContent = 'Sent: ' + data.count;
+      chatBotStatus.textContent = 'Number sent to dead_by_end chat.';
     } catch (err) {
-      chatBotStatus.textContent = err.message || 'Message could not be sent.';
+      chatBotStatus.textContent = err.message || 'Number could not be sent.';
+      await loadChatNumberCount();
     } finally {
-      sendButton.disabled = false;
+      sendNumberBtn.disabled = false;
     }
   });
 
