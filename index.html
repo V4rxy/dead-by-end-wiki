@@ -323,13 +323,14 @@
       <div><b>Killer / Survivor</b> — The two roles in Dead by Daylight.</div>
     </div>
     <div class="card tool" style="margin-top:16px">
-      <h3>Featured dead_by_end clip</h3>
-      <p>Watch a clip from dead_by_end.</p>
-      <button class="btn" id="randomClipBtn" type="button">Play clip</button>
-      <p id="randomClipStatus" role="status" style="margin-top:10px;color:var(--muted)">Press the button to play the clip.</p>
+      <h3>Random dead_by_end clips</h3>
+      <p>Get a random Twitch clip or the featured MP4.</p>
+      <button class="btn" id="randomClipBtn" type="button">Get random clip</button>
+      <p id="randomClipStatus" role="status" style="margin-top:10px;color:var(--muted)">Press the button to load a random clip.</p>
       <div id="randomClipPlayer" style="display:none;margin-top:12px">
-        <video id="randomClipFrame" title="dead_by_end featured clip" controls playsinline preload="metadata" width="100%" style="display:block;max-height:460px;background:#000;border-radius:12px"></video>
-        <p id="randomClipTitle" style="color:var(--text);font-weight:700;margin:8px 0 0">dead_by_end Twitch clip</p>
+        <iframe id="randomClipFrame" title="Random dead_by_end Twitch clip" width="100%" height="260" frameborder="0" allowfullscreen scrolling="no" style="display:none;border:0;border-radius:12px"></iframe>
+        <video id="randomClipVideo" title="dead_by_end featured MP4" controls playsinline preload="metadata" width="100%" style="display:none;max-height:460px;background:#000;border-radius:12px"></video>
+        <p id="randomClipTitle" style="color:var(--text);font-weight:700;margin:8px 0 0"></p>
       </div>
     </div>
   </section>
@@ -468,12 +469,43 @@
   const randomClipFrame = document.getElementById('randomClipFrame');
   const randomClipTitle = document.getElementById('randomClipTitle');
 
-  randomClipBtn.addEventListener('click', () => {
-    const clipUrl = 'https://raw.githubusercontent.com/V4rxy/dead-by-end-wiki/main/20241121_TubularFaintMeerkatNinjaGrumpy-RPUn-gFYFiBp6RHI_source%20(1).mp4';
-    randomClipFrame.src = clipUrl;
-    randomClipPlayer.style.display = 'block';
-    randomClipStatus.textContent = 'Clip ready — press play to watch.';
-    randomClipFrame.play().catch(() => {});
+  const randomClipVideo = document.getElementById('randomClipVideo');
+  const featuredMp4Url = 'https://raw.githubusercontent.com/V4rxy/dead-by-end-wiki/main/20241121_TubularFaintMeerkatNinjaGrumpy-RPUn-gFYFiBp6RHI_source%20(1).mp4';
+
+  randomClipBtn.addEventListener('click', async () => {
+    randomClipBtn.disabled = true;
+    randomClipStatus.textContent = 'Picking a random clip…';
+    randomClipFrame.style.display = 'none';
+    randomClipVideo.style.display = 'none';
+    randomClipFrame.src = '';
+    randomClipVideo.pause();
+    randomClipVideo.removeAttribute('src');
+    randomClipVideo.load();
+
+    try {
+      // Half the time use the uploaded MP4; otherwise fetch a random Twitch clip.
+      if (Math.random() < 0.5) {
+        randomClipVideo.src = featuredMp4Url;
+        randomClipVideo.style.display = 'block';
+        randomClipTitle.textContent = 'Featured dead_by_end clip';
+        randomClipStatus.textContent = 'Your random pick is the featured MP4.';
+        randomClipPlayer.style.display = 'block';
+        await randomClipVideo.play().catch(() => {});
+      } else {
+        const res = await fetch(FAN_API_URL + '/clips/random', { cache: 'no-store' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Could not load a Twitch clip.');
+        randomClipFrame.src = data.embedUrl;
+        randomClipFrame.style.display = 'block';
+        randomClipTitle.textContent = data.title || 'A random dead_by_end Twitch clip';
+        randomClipStatus.textContent = 'Your random pick is a Twitch clip.';
+        randomClipPlayer.style.display = 'block';
+      }
+    } catch (error) {
+      randomClipStatus.textContent = error.message || 'Could not load a clip. Try again.';
+    } finally {
+      randomClipBtn.disabled = false;
+    }
   });
 
   function setRandomGalleryFavicon(pictures) {
