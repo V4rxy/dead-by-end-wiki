@@ -102,6 +102,7 @@
   .team-slot.dragging { opacity: .4; outline: 2px dashed var(--blood); }
   .team-slot.drop-target { border-color: var(--blood) !important; box-shadow: 0 0 0 2px rgba(192,33,59,.25); }
   body.tournament-only header, body.tournament-only footer { display: none; }
+  body:not(.tournament-only) #tournaments { display: none; }
   body.tournament-only main { max-width: 1200px; padding-top: 28px; }
   body.tournament-only main > section { display: none; }
   body.tournament-only main > #tournaments { display: block; margin-top: 0; }
@@ -116,7 +117,6 @@
   <div class="brand">DEAD_BY_END</div>
   <nav>
     <a href="#status">Status</a>
-    <a href="#tournaments">Tournament</a>
     <a href="#history">History</a>
     <a href="#glossary">Glossary</a>
     <a href="#tools">Tools</a>
@@ -148,7 +148,6 @@
         <div class="stat"><small>Also known as</small><strong>Endassuu</strong></div>
       </div>
       <a class="btn" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Go to Twitch</a>
-      <a class="btn alt" href="#tournaments">Tournament</a>
 
     </div>
   </section>
@@ -515,9 +514,9 @@
   let bracketUnlocked = false;
   let bracketData = {
     rounds: [
-      { name: 'Quarter-finals', matches: [['Team 1', 'Team 2'], ['Team 3', 'Team 4'], ['Team 5', 'Team 6'], ['Team 7', 'Team 8']] },
-      { name: 'Semi-finals', matches: [['Winner QF1', 'Winner QF2'], ['Winner QF3', 'Winner QF4']] },
-      { name: 'Final', matches: [['Winner SF1', 'Winner SF2']] }
+      { name: 'Quarter-finals', matches: [['', ''], ['', ''], ['', ''], ['', '']] },
+      { name: 'Semi-finals', matches: [['', ''], ['', '']] },
+      { name: 'Final', matches: [['', '']] }
     ]
   };
 
@@ -536,8 +535,8 @@
     let firstRound = [];
     for (let i = 0; i < size; i += 2) {
       firstRound.push([
-        i < teamCount ? 'Team ' + (i + 1) : 'BYE',
-        i + 1 < teamCount ? 'Team ' + (i + 2) : 'BYE'
+        '',
+        ''
       ]);
     }
     rounds.push({ name: names[roundCount] || 'Round of ' + size, matches: firstRound });
@@ -545,11 +544,9 @@
     for (let r = 1; r < roundCount; r++) {
       const matchCount = previousMatches / 2;
       const roundName = names[roundCount - r] || 'Round of ' + (matchCount * 2);
-      const winnerPrefix = { 'Final': 'SF', 'Semi-finals': 'QF', 'Quarter-finals': 'R16', 'Round of 16': 'R32', 'Round of 32': 'R64' }[roundName] || 'R';
-      const prefix = 'Winner ' + winnerPrefix;
       const matches = [];
       for (let m = 0; m < matchCount; m++) {
-        matches.push([prefix + (m * 2 + 1), prefix + (m * 2 + 2)]);
+        matches.push(['', '']);
       }
       rounds.push({ name: roundName, matches });
       previousMatches = matchCount;
@@ -588,7 +585,7 @@
           teamWrap.style.cssText = 'display:flex;align-items:center;gap:7px;flex-wrap:wrap';
           const field = document.createElement('input');
           field.type = 'text';
-          field.value = team;
+          field.value = team || '';
           field.disabled = !bracketUnlocked;
           field.draggable = bracketUnlocked;
           field.className = 'team-slot';
