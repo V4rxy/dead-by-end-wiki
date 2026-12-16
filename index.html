@@ -121,11 +121,12 @@
   .clip-roulette-card {
     position: relative;
     isolation: isolate;
-    width: 100%;
+    display: block;
+    width: min(100%, 620px);
     max-width: 620px;
     aspect-ratio: 16 / 9;
     padding: 0;
-    margin-top: 12px;
+    margin: 12px 0 0;
     overflow: hidden;
     border: 2px solid transparent;
     border-radius: 14px;
@@ -137,15 +138,17 @@
   .clip-roulette-card iframe,
   .clip-roulette-card video {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     display: block;
     width: 100%;
     height: 100%;
+    margin: 0;
+    padding: 0;
     max-width: none;
     max-height: none;
     border: 0;
     border-radius: 0;
-    object-fit: contain;
     background: #000;
   }
   .clip-roulette-card::before {
