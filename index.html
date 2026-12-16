@@ -156,7 +156,8 @@
   <section id="tournaments">
     <h2>Tournament bracket</h2>
     <div class="card">
-      <div style="padding:14px;background:var(--panel-2);border:1px solid #3a3346;border-radius:10px;margin-bottom:18px">
+      <button class="btn alt" id="showBracketAdminBtn" type="button" aria-expanded="false">Admin</button>
+      <div id="bracketAdminPanel" hidden style="padding:14px;background:var(--panel-2);border:1px solid #3a3346;border-radius:10px;margin:12px 0 18px">
         <h3 style="margin:0 0 8px">ADMIN EDITOR</h3>
         <p style="color:var(--muted);margin:0 0 10px">Enter your admin password to unlock bracket editing. Visitors can only view the bracket.</p>
         <input id="bracketAdminToken" type="password" autocomplete="off" placeholder="Admin password" style="width:100%;max-width:420px;padding:12px;border-radius:9px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)">
@@ -502,6 +503,12 @@
   const bracketToken = document.getElementById('bracketAdminToken');
   const editBracketBtn = document.getElementById('editBracketBtn');
   const saveBracketBtn = document.getElementById('saveBracketBtn');
+  const bracketAdminPanel = document.getElementById('bracketAdminPanel');
+  const showBracketAdminBtn = document.getElementById('showBracketAdminBtn');
+  showBracketAdminBtn.addEventListener('click', () => {
+    bracketAdminPanel.hidden = !bracketAdminPanel.hidden;
+    showBracketAdminBtn.setAttribute('aria-expanded', String(!bracketAdminPanel.hidden));
+  });
   const bracketBuilder = document.getElementById('bracketBuilder');
   const bracketTeamCount = document.getElementById('bracketTeamCount');
   const generateBracketBtn = document.getElementById('generateBracketBtn');
@@ -550,6 +557,21 @@
     return { rounds };
   }
 
+  function setMatchResult(roundIndex, matchIndex, winnerIndex) {
+    if (!bracketUnlocked) return;
+    if (!bracketData.results) bracketData.results = [];
+    if (!bracketData.results[roundIndex]) bracketData.results[roundIndex] = [];
+    bracketData.results[roundIndex][matchIndex] = winnerIndex;
+    const winner = bracketData.rounds[roundIndex].matches[matchIndex][winnerIndex];
+    if (roundIndex + 1 < bracketData.rounds.length) {
+      const nextMatch = Math.floor(matchIndex / 2);
+      const nextSlot = matchIndex % 2;
+      bracketData.rounds[roundIndex + 1].matches[nextMatch][nextSlot] = winner;
+    }
+    renderBracket();
+    bracketMessage.textContent = winner + ' marked as the winner and advanced.';
+  }
+
   function renderBracket() {
     bracketEl.replaceChildren();
     bracketData.rounds.forEach((round, roundIndex) => {
@@ -562,6 +584,8 @@
         const matchBox = document.createElement('div');
         matchBox.style.cssText = 'padding:10px;margin-top:10px;background:var(--panel-2);border-radius:10px';
         match.forEach((team, teamIndex) => {
+          const teamWrap = document.createElement('div');
+          teamWrap.style.cssText = 'display:flex;align-items:center;gap:7px;flex-wrap:wrap';
           const field = document.createElement('input');
           field.type = 'text';
           field.value = team;
@@ -604,7 +628,29 @@
               bracketMessage.textContent = 'Could not move that team.';
             }
           });
-          matchBox.appendChild(field);
+          field.style.flex = '1 1 180px';
+          teamWrap.appendChild(field);
+
+          const resultButtons = document.createElement('div');
+          resultButtons.style.cssText = 'display:flex;gap:5px';
+          const winButton = document.createElement('button');
+          winButton.type = 'button';
+          winButton.className = 'btn';
+          winButton.textContent = 'WIN';
+          winButton.hidden = !bracketUnlocked;
+          const loseButton = document.createElement('button');
+          loseButton.type = 'button';
+          loseButton.className = 'btn alt';
+          loseButton.textContent = 'LOSE';
+          loseButton.hidden = !bracketUnlocked;
+          const currentWinner = bracketData.results?.[roundIndex]?.[matchIndex];
+          if (currentWinner === teamIndex) winButton.textContent = 'WIN ✓';
+          if (currentWinner !== undefined && currentWinner !== teamIndex) loseButton.textContent = 'LOSE ✓';
+          winButton.addEventListener('click', () => setMatchResult(roundIndex, matchIndex, teamIndex));
+          loseButton.addEventListener('click', () => setMatchResult(roundIndex, matchIndex, 1 - teamIndex));
+          resultButtons.append(winButton, loseButton);
+          teamWrap.appendChild(resultButtons);
+          matchBox.appendChild(teamWrap);
         });
         card.appendChild(matchBox);
       });
@@ -663,6 +709,8 @@
       bracketUnlocked = false;
       saveBracketBtn.hidden = true;
       bracketBuilder.hidden = true;
+      bracketAdminPanel.hidden = true;
+      showBracketAdminBtn.setAttribute('aria-expanded', 'false');
       renderBracket();
     } catch (err) {
       bracketMessage.textContent = err.message || 'Could not save bracket.';
