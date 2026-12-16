@@ -63,6 +63,7 @@
     border: 0; cursor: pointer; font-size: 15px;
   }
   .btn.alt { background: var(--panel-2); color: var(--text); border: 1px solid #3a3346; }
+  .btn[hidden] { display: none !important; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
   .tool h3 { margin: 0 0 6px; font-size: 17px; }
   .tool p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -649,12 +650,12 @@
           winButton.type = 'button';
           winButton.className = 'btn';
           winButton.textContent = 'WIN';
-          winButton.hidden = !bracketUnlocked || !showBracketResults.checked;
+          winButton.hidden = !bracketUnlocked;
           const loseButton = document.createElement('button');
           loseButton.type = 'button';
           loseButton.className = 'btn alt';
           loseButton.textContent = 'LOSE';
-          loseButton.hidden = !bracketUnlocked || !showBracketResults.checked;
+          loseButton.hidden = !bracketUnlocked;
           const currentWinner = bracketData.results?.[roundIndex]?.[matchIndex];
           if (currentWinner === teamIndex) winButton.textContent = 'WIN ✓';
           if (currentWinner !== undefined && currentWinner !== teamIndex) loseButton.textContent = 'LOSE ✓';
