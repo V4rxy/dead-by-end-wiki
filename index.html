@@ -117,15 +117,36 @@
   .tool { min-width: 0; }
 
   /* Clip roulette case-style frame inspired by OhnyFans */
+  /* The roulette frame hugs the clip player exactly: no card padding or extra space. */
   .clip-roulette-card {
     position: relative;
     isolation: isolate;
-    border: 1px solid rgba(178, 157, 255, .48);
-    border-radius: 18px;
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    margin-top: 12px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 14px;
     background:
-      linear-gradient(145deg, rgba(30, 25, 48, .98), rgba(12, 13, 22, .99)) padding-box,
+      linear-gradient(#08090e, #08090e) padding-box,
       linear-gradient(135deg, #a78bfa, #51416f 42%, #292638 72%, #8b5cf6) border-box;
-    box-shadow: 0 0 0 1px rgba(167, 139, 250, .10), 0 14px 42px rgba(0, 0, 0, .32), inset 0 1px rgba(255, 255, 255, .045);
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, .10), 0 14px 42px rgba(0, 0, 0, .32);
+  }
+  .clip-roulette-card iframe,
+  .clip-roulette-card video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    object-fit: contain;
+    background: #000;
   }
   .clip-roulette-card::before {
     content: "";
@@ -395,9 +416,11 @@
       <p>Get a random clip.</p>
       <button class="btn" id="randomClipBtn" type="button">Get random clip</button>
       <p id="randomClipStatus" role="status" style="margin-top:10px;color:var(--muted)">Press the button to load a random clip.</p>
-      <div id="randomClipPlayer" style="display:none;margin-top:12px">
-        <iframe id="randomClipFrame" title="Random dead_by_end Twitch clip" width="100%" height="260" frameborder="0" allowfullscreen scrolling="no" style="display:none;border:0;border-radius:12px"></iframe>
-        <video id="randomClipVideo" title="dead_by_end featured clip" controls playsinline preload="metadata" width="100%" style="display:none;max-height:460px;background:#000;border-radius:12px"></video>
+      <div id="randomClipPlayer" style="display:none">
+        <div class="clip-roulette-card">
+          <iframe id="randomClipFrame" title="Random dead_by_end Twitch clip" width="100%" height="100%" frameborder="0" allowfullscreen scrolling="no" style="display:none"></iframe>
+          <video id="randomClipVideo" title="dead_by_end featured clip" controls playsinline preload="metadata" width="100%" height="100%" style="display:none"></video>
+        </div>
         <p id="randomClipTitle" style="color:var(--text);font-weight:700;margin:8px 0 0"></p>
       </div>
     </div>
