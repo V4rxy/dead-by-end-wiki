@@ -538,7 +538,8 @@
     for (let r = 1; r < roundCount; r++) {
       const matchCount = previousMatches / 2;
       const roundName = names[roundCount - r] || 'Round of ' + (matchCount * 2);
-      const prefix = roundName === 'Final' ? 'Winner SF' : 'Winner ' + roundName.replace(/[^A-Z]/g, '').slice(0, 2);
+      const winnerPrefix = { 'Final': 'SF', 'Semi-finals': 'QF', 'Quarter-finals': 'R16', 'Round of 16': 'R32', 'Round of 32': 'R64' }[roundName] || 'R';
+      const prefix = 'Winner ' + winnerPrefix;
       const matches = [];
       for (let m = 0; m < matchCount; m++) {
         matches.push([prefix + (m * 2 + 1), prefix + (m * 2 + 2)]);
