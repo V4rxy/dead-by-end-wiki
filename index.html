@@ -143,19 +143,20 @@
   </section>
 
   <section id="tournaments">
-    <h2>Tournaments</h2>
-    <p style="color:var(--muted);margin:0 0 14px">Community tournaments, sign-ups and results.</p>
-    <div class="grid">
-      <div class="card tool">
-        <span class="pill">UPCOMING</span>
-        <h3 style="margin-top:10px">Upcoming tournaments</h3>
-        <p>No tournaments announced yet. Check back here for dates, game modes and registration details.</p>
+    <h2>Tournament bracket</h2>
+    <div class="card">
+      <div style="padding:14px;background:var(--panel-2);border:1px solid #3a3346;border-radius:10px;margin-bottom:18px">
+        <h3 style="margin:0 0 8px">ADMIN EDITOR</h3>
+        <p style="color:var(--muted);margin:0 0 10px">Enter your admin password to unlock bracket editing. Visitors can only view the bracket.</p>
+        <input id="bracketAdminToken" type="password" autocomplete="off" placeholder="Admin password" style="width:100%;max-width:420px;padding:12px;border-radius:9px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)">
+        <div>
+          <button class="btn alt" id="editBracketBtn" type="button">Unlock bracket editing</button>
+          <button class="btn" id="saveBracketBtn" type="button" hidden>Save bracket</button>
+        </div>
+        <p id="bracketMessage" role="status" style="color:var(--muted);margin-bottom:0"></p>
       </div>
-      <div class="card tool">
-        <span class="pill">RESULTS</span>
-        <h3 style="margin-top:10px">Past tournaments</h3>
-        <p>Winners, placements and tournament highlights will be posted here after each event.</p>
-      </div>
+      <p style="color:var(--muted);margin-top:0">Tournament matches</p>
+      <div id="tournamentBracket" class="grid"></div>
     </div>
   </section>
 
