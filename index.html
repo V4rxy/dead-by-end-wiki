@@ -2,118 +2,235 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101014">\n<meta name="color-scheme" content="light dark">
-<meta name="description" content="The unofficial DEAD BY END community hub — streams, clips, archive and community links.">
-<title>DEAD BY END — Community Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is dead_by_end live right now? · Fan Hub</title>
+<meta name="description" content="Unofficial fan hub for dead_by_end: live status, history, glossary, tools and links.">
 <style>
-:root{color-scheme:dark;--bg:#101014;--surface:#18181e;--surface2:#202027;--line:#303039;--text:#f4f2ed;--muted:#a09da6;--green:#ef4444;--orange:#ff9d65;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans)}a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(1180px,92%);margin:auto}
-header{height:68px;position:sticky;top:0;z-index:20;background:#101014ed;border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-weight:700;font-size:20px;letter-spacing:-1.2px}.logo b{color:var(--green)}nav{display:flex;gap:24px;font:11px var(--mono);color:#c1bec6;text-transform:uppercase}nav a:hover,.textlink:hover{color:var(--green)}.navright{display:flex;align-items:center;gap:13px}.livepill{border:1px solid var(--line);padding:8px 10px;border-radius:4px;font:10px var(--mono);color:var(--muted)}.livepill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#777;margin-right:7px}.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:4px;background:var(--green);color:#14180d;font-size:11px;font-weight:700;letter-spacing:.3px}.btn.dark{background:var(--surface2);color:var(--text);border:1px solid var(--line)}.eyebrow{font:10px var(--mono);text-transform:uppercase;letter-spacing:1.7px;color:var(--green)}.hero{padding:50px 0 34px;border-bottom:1px solid var(--line)}.hero-grid{display:grid;grid-template-columns:1fr 1.03fr;gap:30px;align-items:stretch}.hero h1{font-size:clamp(48px,8vw,92px);line-height:.88;letter-spacing:-6px;margin:18px 0}.hero h1 span{color:var(--green)}.hero p{max-width:470px;color:var(--muted);font-size:14px;line-height:1.8}.hero-actions{display:flex;gap:10px;margin-top:23px;flex-wrap:wrap}.hero-note{font:10px var(--mono);color:#77747d;margin-top:22px}.streambox{border:1px solid var(--line);background:var(--surface);padding:13px;border-radius:7px}.streamtop{display:flex;justify-content:space-between;align-items:center;padding:3px 2px 12px}.streamtop strong{font-size:12px}.streamframe{aspect-ratio:16/9;min-height:300px;background:#09090c;border-radius:4px;overflow:hidden;display:grid;place-items:center}.streamframe iframe{width:100%;height:100%;min-width:400px;min-height:300px;border:0}.streamplaceholder{text-align:center;color:var(--muted);font:11px var(--mono);padding:15px}.streambottom{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 1px;font:10px var(--mono);color:var(--muted)}.streambottom a{color:var(--green)}.section{padding:43px 0;border-bottom:1px solid var(--line)}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:19px}.sectionhead h2{font-size:27px;letter-spacing:-1px;margin:7px 0 0}.sectionhead p{font:10px var(--mono);color:var(--muted)}.chatrow{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.chatbox,.statbox,.panel{border:1px solid var(--line);background:var(--surface);border-radius:6px}.chatbox{padding:16px}.chatbox h3,.panel h3{font-size:14px;margin:0 0 7px}.chatbox p,.panel p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.chat-preview{margin-top:14px;background:#121217;border:1px solid var(--line);border-radius:4px;min-height:95px;padding:13px;font:11px var(--mono);color:#85818c}.chat-preview span{color:var(--green)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.statbox{padding:16px}.statbox b{display:block;font-size:23px;letter-spacing:-1px;color:var(--green)}.statbox span{font:10px var(--mono);color:var(--muted);text-transform:uppercase}.rollbox{display:grid;grid-template-columns:1fr .8fr;gap:16px;border:1px solid var(--line);background:var(--surface);padding:18px;border-radius:6px;align-items:center}.rollscreen{aspect-ratio:16/9;min-height:300px;background:#09090c;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;overflow:hidden}.rollscreen iframe{width:100%;height:100%;min-width:400px;min-height:300px;border:0}.rollcopy h3{font-size:20px;margin:8px 0}.rollcopy p{font-size:12px;line-height:1.7;color:var(--muted)}.rollbutton{border:0;cursor:pointer;margin-top:10px}.rollstatus{font:10px var(--mono);color:var(--muted);margin-top:10px;min-height:15px}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.filter{background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:3px;padding:8px 11px;font:10px var(--mono);cursor:pointer}.filter.active,.filter:hover{background:var(--green);color:#14180d;border-color:var(--green)}.search{width:100%;background:var(--surface);border:1px solid var(--line);padding:12px;color:var(--text);border-radius:4px;outline:none;font-size:12px}.search:focus{border-color:var(--green)}.archivegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:12px}.archivecard{border:1px solid var(--line);background:var(--surface);padding:16px;border-radius:5px;min-height:135px}.archivecard small{font:9px var(--mono);color:var(--green);text-transform:uppercase}.archivecard h3{font-size:14px;margin:12px 0 6px}.archivecard p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}.empty{grid-column:1/-1;padding:25px;text-align:center;border:1px dashed var(--line);color:var(--muted);font:11px var(--mono)}.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.panel{padding:17px;min-height:140px}.panel .emoji{font-size:20px;margin-bottom:13px}.panel a{display:inline-block;margin-top:14px;color:var(--green);font:10px var(--mono);text-transform:uppercase}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.milestone{border-top:2px solid var(--green);padding:13px 10px;background:var(--surface)}.milestone small{font:9px var(--mono);color:var(--green)}.milestone b{display:block;font-size:13px;margin-top:8px}.milestone p{font-size:11px;color:var(--muted);line-height:1.5}.vault{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.vaultmain{min-height:190px;background:linear-gradient(130deg,#28311e,#17191b 65%);border:1px solid #48533b;border-radius:6px;padding:23px;display:flex;flex-direction:column;justify-content:end}.vaultmain h3{font-size:25px;margin:8px 0}.vaultmain p{font-size:12px;color:#c0c4b8;max-width:400px}.vaultside{display:grid;gap:12px}.vaultside .panel{min-height:0}.faq details{border-top:1px solid var(--line);padding:15px 2px}.faq details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-size:13px;font-weight:600}details p{font-size:12px;line-height:1.7;color:var(--muted);max-width:700px}.socials{display:flex;gap:8px;flex-wrap:wrap}.socials a{border:1px solid var(--line);background:var(--surface);padding:10px 13px;border-radius:4px;font:10px var(--mono)}.socials a:hover{border-color:var(--green);color:var(--green)}footer{padding:25px 0;color:var(--muted);font:10px var(--mono)}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot b{color:var(--text)}
-@media(max-width:780px){nav{display:none}.hero-grid,.chatrow,.vault,.rollbox{grid-template-columns:1fr}.archivegrid,.toolgrid{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}.hero h1{letter-spacing:-3px}.sectionhead{align-items:start;flex-direction:column;gap:5px}}@media(max-width:480px){.archivegrid,.toolgrid{grid-template-columns:1fr}.livepill{display:none}.hero{padding-top:35px}}
-
-/* Theme switcher: dark red/gray and light red/white */
-body.light{color-scheme:light;--bg:#f7f7f8;--surface:#ffffff;--surface2:#eeeeF1;--line:#dedee3;--text:#17171b;--muted:#666670;background:var(--bg);color:var(--text)}
-body.light header{background:#ffffffed}
-body.light .streamframe,body.light .chat-preview{background:#f0f0f2}
-body.light .streambox,body.light .chatbox,body.light .statbox,body.light .panel,body.light .archivecard,body.light .milestone,body.light .vaultside .panel,body.light .rollbox{box-shadow:0 3px 14px #00000008}
-body.light .vaultmain{background:linear-gradient(130deg,#ffe4e4,#fff 70%);border-color:#efb4b4}
-body.light .vaultmain p{color:#665b5b}
-body.light .hero-note{color:#777}
-body.light .search{background:var(--surface);color:var(--text)}
-body.light .btn.dark{background:#fff;color:#222;border-color:var(--line)}
-.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:4px;padding:9px 11px;font:10px var(--mono);cursor:pointer}
-.theme-toggle:hover{border-color:var(--green);color:var(--green)}
-@media(max-width:780px){.theme-toggle{padding:8px}}
+  :root {
+    --bg: #0c0b10;
+    --panel: #16141c;
+    --panel-2: #201d28;
+    --text: #ece8f2;
+    --muted: #958ea3;
+    --blood: #c0213b;
+    --bone: #e9dcc5;
+    --live: #ff3b5c;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top, #1a1020 0%, var(--bg) 60%);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  a { color: var(--bone); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(12,11,16,.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #2a2433;
+  }
+  .brand { font-weight: 800; letter-spacing: .06em; color: var(--blood); }
+  nav a { margin-left: 16px; color: var(--muted); font-size: 14px; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; }
+  section { margin-top: 48px; }
+  h1 { font-size: clamp(28px, 5vw, 44px); margin: 16px 0 8px; }
+  h2 { font-size: 22px; margin: 0 0 12px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid #2a2433;
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .status-answer { font-size: 56px; font-weight: 900; margin: 0; }
+  .status-answer.off { color: var(--muted); }
+  .status-answer.on { color: var(--live); text-shadow: 0 0 18px rgba(255,59,92,.5); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
+  .stat { background: var(--panel-2); border-radius: 10px; padding: 12px; }
+  .stat small { color: var(--muted); display: block; }
+  .stat strong { font-size: 18px; }
+  .btn {
+    display: inline-block; margin: 14px 8px 0 0;
+    padding: 10px 16px; border-radius: 10px;
+    background: var(--blood); color: #fff; font-weight: 700;
+    border: 0; cursor: pointer; font-size: 15px;
+  }
+  .btn.alt { background: var(--panel-2); color: var(--text); border: 1px solid #3a3346; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .tool h3 { margin: 0 0 6px; font-size: 17px; }
+  .tool p { margin: 0; color: var(--muted); font-size: 14px; }
+  .timeline { border-left: 2px solid #3a3346; padding-left: 18px; }
+  .event { margin-bottom: 18px; position: relative; }
+  .event::before {
+    content: ""; position: absolute; left: -25px; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%; background: var(--blood);
+  }
+  .event small { color: var(--blood); font-weight: 700; }
+  .event h3 { margin: 2px 0 0; font-size: 16px; }
+  .event p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .glossary { display: grid; gap: 10px; }
+  .glossary div { background: var(--panel-2); border-radius: 10px; padding: 12px 14px; }
+  .glossary b { color: var(--bone); }
+  .faq details { border-bottom: 1px solid #2a2433; padding: 12px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); margin: 8px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { background: var(--panel-2); padding: 8px 12px; border-radius: 999px; font-size: 14px; }
+  footer { margin-top: 60px; color: var(--muted); font-size: 13px; text-align: center; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--panel-2); font-size: 12px; color: var(--muted); }
+  @media (max-width: 600px) { nav a { display: none; } .status-answer { font-size: 44px; } }
 </style>
 </head>
 <body>
-<header><div class="shell nav">
-<a class="logo" href="#top">DEAD<span><b>BY</b></span>END</a>
-<nav><a href="#archive">DBE files</a><a href="#tools">Tools</a><a href="#timeline">Timeline</a><a href="#vault">Vault</a><a href="#faq">FAQ</a></nav>
-<div class="navright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">☀ LIGHT</button><span class="livepill"><i></i>TWITCH CHANNEL</span><a class="navbtn" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">WATCH LIVE ↗</a></div>
-</div></header>
-<main id="top">
-<section class="hero"><div class="shell hero-grid">
-<div><div class="eyebrow">THE DEAD BY END COMMUNITY ARCHIVE</div><h1>IS DEAD BY<br><span>END LIVE?</span></h1><p>A community-made home for dead_by_end. Catch the stream, explore the archive, revisit clips and find all the important links in one place.</p><div class="hero-actions"><a class="btn" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">OPEN TWITCH ↗</a><a class="btn dark" href="#archive">EXPLORE THE ARCHIVE ↓</a></div><div class="hero-note">FAN-MADE PROJECT · NOT AN OFFICIAL TWITCH WEBSITE</div></div>
-<div class="streambox"><div class="streamtop"><strong>LIVE STREAM PLAYER</strong><span class="eyebrow">DEAD_BY_END</span></div><div class="streamframe" id="stream"><div class="streamplaceholder">Loading Twitch player…</div></div><div class="streambottom"><span>LIVE PLAYER · TWITCH</span><a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">OPEN CHANNEL ↗</a></div></div>
-</div></section>
-<section class="section"><div class="shell chatrow">
-<div class="chatbox"><div class="eyebrow">COMMUNITY CHAT</div><h3>What's happening in chat?</h3><p>Open the channel to join the live conversation. Chat is provided directly by Twitch.</p><div class="chat-preview"><span>dead_by_end</span> · Twitch chat<br><br>Chat appears on the Twitch channel when live.</div><div style="margin-top:13px"><a class="textlink" style="font:10px var(--mono);color:var(--green)" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">JOIN THE CHAT ↗</a></div></div>
-<div class="stats"><div class="statbox"><b>01</b><span>Creator channel</span></div><div class="statbox"><b>24/7</b><span>Community hub</span></div><div class="statbox"><b>LIVE</b><span>Check Twitch</span></div><div class="statbox"><b>DBE</b><span>Fan archive</span></div></div>
-</div></section>
-<section class="section" id="archive"><div class="shell"><div class="sectionhead"><div><div class="eyebrow">THE COMMUNITY DATABASE</div><h2>THE DBE FILES</h2></div><p>SEARCH THE ARCHIVE</p></div><input class="search" id="search" placeholder="Search the DBE archive…" autocomplete="off"><div class="filters"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="stream">STREAMS</button><button class="filter" data-filter="clips">CLIPS</button><button class="filter" data-filter="community">COMMUNITY</button></div><div class="archivegrid" id="archivegrid">
-<article class="archivecard" data-category="stream"><small>STREAMS · CHANNEL</small><h3>Live channel</h3><p>Watch the latest broadcast and see the current stream status on Twitch.</p></article>
-<article class="archivecard" data-category="clips"><small>CLIPS · HIGHLIGHTS</small><h3>Clip collection</h3><p>Browse community clips and memorable moments from the channel.</p></article>
-<article class="archivecard" data-category="community"><small>COMMUNITY · CHAT</small><h3>Chat moments</h3><p>Community moments and chat highlights can be collected here.</p></article>
-<article class="archivecard" data-category="stream"><small>STREAMS · VODS</small><h3>Past broadcasts</h3><p>Find available past streams and uploads on the Twitch videos page.</p></article>
-<article class="archivecard" data-category="community"><small>COMMUNITY · LINKS</small><h3>Community links</h3><p>Use the official channel as the starting point for community updates.</p></article>
-<article class="archivecard" data-category="clips"><small>CLIPS · SUBMISSIONS</small><h3>Got a moment?</h3><p>Save your favourite clip and share it with the community.</p></article>
-</div></div></section>
-<section class="section" id="roll"><div class="shell"><div class="sectionhead"><div><div class="eyebrow">RANDOM CLIP PICKER</div><h2>ROLL A CLIP</h2></div><p>ONE RANDOM CLIP PER ROLL</p></div><div class="rollbox"><div class="rollscreen" id="clipplayer"><div class="streamplaceholder">Press ROLL A CLIP to pick a random moment.</div></div><div class="rollcopy"><div class="eyebrow">DEAD_BY_END CLIP ROULETTE</div><h3 id="cliptitle">Ready to roll?</h3><p id="clipdescription">Pick a random clip from the channel's clip archive and watch it right here without leaving this page.</p><button class="btn rollbutton" id="rollclip">🎲 ROLL A CLIP</button><div class="rollstatus" id="rollstatus">Clip service needs to be connected.</div></div></div></div></section>
-<section class="section" id="tools"><div class="shell"><div class="sectionhead"><div><div class="eyebrow">INTERACTIVE CORNER</div><h2>THE TOOLBOX</h2></div><p>QUICK LINKS & COMMUNITY TOOLS</p></div><div class="toolgrid">
-<article class="panel"><div class="emoji">🎞️</div><h3>Clip browser</h3><p>Jump into the channel's Twitch clips and browse highlights.</p><a href="https://www.twitch.tv/dead_by_end/clips" target="_blank" rel="noopener">BROWSE CLIPS ↗</a></article>
-<article class="panel"><div class="emoji">📼</div><h3>VOD library</h3><p>Look through available past broadcasts and uploads.</p><a href="https://www.twitch.tv/dead_by_end/videos" target="_blank" rel="noopener">WATCH VODS ↗</a></article>
-<article class="panel"><div class="emoji">💬</div><h3>Open chat</h3><p>Join the conversation directly on the official Twitch channel.</p><a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">JOIN TWITCH ↗</a></article>
-</div></div></section>
-<section class="section" id="timeline"><div class="shell"><div class="sectionhead"><div><div class="eyebrow">THE STORY SO FAR</div><h2>COMMUNITY TIMELINE</h2></div><p>MORE MILESTONES CAN BE ADDED</p></div><div class="timeline">
-<div class="milestone"><small>CHAPTER 01</small><b>The channel</b><p>Start here: the official dead_by_end Twitch channel.</p></div>
-<div class="milestone"><small>CHAPTER 02</small><b>Stream moments</b><p>Clips capture the moments viewers want to revisit.</p></div>
-<div class="milestone"><small>CHAPTER 03</small><b>The archive</b><p>This fan hub brings channel links and community notes together.</p></div>
-<div class="milestone"><small>CHAPTER 04</small><b>What's next?</b><p>More community-submitted milestones can be added over time.</p></div>
-</div></div></section>
-<section class="section" id="vault"><div class="shell"><div class="sectionhead"><div><div class="eyebrow">THE HIGHLIGHT COLLECTION</div><h2>THE VAULT</h2></div><p>CLIPS, VODS & MOMENTS</p></div><div class="vault">
-<div class="vaultmain"><div class="eyebrow">DEAD_BY_END · TWITCH</div><h3>Every stream has a moment.</h3><p>Explore the channel's clip collection and find a moment worth saving.</p><div style="margin-top:15px"><a class="btn" href="https://www.twitch.tv/dead_by_end/clips" target="_blank" rel="noopener">OPEN CLIP VAULT ↗</a></div></div>
-<div class="vaultside"><article class="panel"><h3>Latest broadcasts</h3><p>Catch up on streams you missed.</p><a href="https://www.twitch.tv/dead_by_end/videos" target="_blank" rel="noopener">OPEN VIDEOS ↗</a></article><article class="panel"><h3>Official channel</h3><p>Follow the source for stream updates.</p><a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">VISIT TWITCH ↗</a></article></div>
-</div></div></section>
-<section class="section" id="faq"><div class="shell"><div class="eyebrow">GOOD TO KNOW</div><h2 style="font-size:27px;margin:7px 0 19px">THINGS PEOPLE ASK</h2><div class="faq">
-<details><summary>Is this the official dead_by_end website?</summary><p>No. This is an independent, unofficial fan-made community hub.</p></details>
-<details><summary>Does the stream player show the live broadcast?</summary><p>The embedded Twitch player loads the channel directly. If the channel is offline or the embed is unavailable, use the Open Twitch link.</p></details>
-<details><summary>Where can I find clips and past streams?</summary><p>Use the Clip Vault and VOD Library links to open the channel's Twitch pages.</p></details>
-<details><summary>Can the archive be expanded?</summary><p>Yes. New verified community entries, stream milestones and highlights can be added to this page.</p></details>
-</div></div></section>
-<section class="section"><div class="shell"><div class="sectionhead"><div><div class="eyebrow">FOLLOW THE SOURCE</div><h2>WHERE TO FIND DEAD_BY_END</h2></div></div><div class="socials"><a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">TWITCH ↗</a><a href="https://www.twitch.tv/dead_by_end/videos" target="_blank" rel="noopener">VIDEOS ↗</a><a href="https://www.twitch.tv/dead_by_end/clips" target="_blank" rel="noopener">CLIPS ↗</a></div></div></section>
+
+<header>
+  <div class="brand">DEAD_BY_END</div>
+  <nav>
+    <a href="#status">Status</a>
+    <a href="#history">History</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#tools">Tools</a>
+    <a href="#faq">FAQ</a>
+    <a href="#links">Links</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="status">
+    <span class="pill">Fan-made · Unofficial</span>
+    <h1>Is dead_by_end live right now?</h1>
+    <div class="card">
+      <p id="answer" class="status-answer off">NOPE.</p>
+      <p id="answerNote" style="color:var(--muted);margin:6px 0 0">Offline. Check back later.</p>
+      <div class="stats">
+        <div class="stat"><small>Main game</small><strong>Dead by Daylight</strong></div>
+        <div class="stat"><small>Main genre</small><strong>Horror</strong></div>
+        <div class="stat"><small>Also known as</small><strong>Endassuu</strong></div>
+      </div>
+      <a class="btn" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Go to Twitch</a>
+      <button class="btn alt" id="toggleLive" type="button">Toggle demo status</button>
+    </div>
+  </section>
+
+  <section id="history">
+    <h2>History</h2>
+    <div class="card">
+      <div class="timeline">
+        <div class="event"><small>Early days</small><h3>Roblox</h3><p>Started out playing user-created experiences.</p></div>
+        <div class="event"><small>Next</small><h3>Minecraft and Terraria</h3><p>Sandbox building, exploration and adventure.</p></div>
+        <div class="event"><small>Username change</small><h3>Endassuu becomes dead_by_end</h3><p>The name people know today.</p></div>
+        <div class="event"><small>Now</small><h3>Horror era</h3><p>Mainly playing horror, especially Dead by Daylight.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <h2>Glossary</h2>
+    <div class="glossary">
+      <div><b>Endassuu</b> — The former username, still used by some longtime viewers.</div>
+      <div><b>Dead by Daylight</b> — An asymmetrical multiplayer horror game where one player hunts and four try to escape.</div>
+      <div><b>Killer / Survivor</b> — The two roles in Dead by Daylight.</div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2>The toolbox</h2>
+    <div class="grid">
+      <div class="card tool">
+        <h3>Coin flip</h3>
+        <p>Killer or survivor? Let the coin decide.</p>
+        <button class="btn" id="flipBtn" type="button">Flip</button>
+        <p id="flipResult" style="margin-top:10px;color:var(--text);font-weight:700"></p>
+      </div>
+      <div class="card tool">
+        <h3>Chat spam counter</h3>
+        <p>Click to count how many times chat says the word of the moment.</p>
+        <button class="btn" id="spamBtn" type="button">Spam</button>
+        <p id="spamCount" style="margin-top:10px;color:var(--text);font-weight:700">0</p>
+      </div>
+      <div class="card tool">
+        <h3>Fan pictures</h3>
+        <p>Memes, edits and fan art go here.</p>
+        <span class="pill" style="margin-top:10px">Coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="card faq">
+      <details>
+        <summary>Who is dead_by_end?</summary>
+        <p>An online gamer who started with Roblox, Minecraft and Terraria and now mainly streams horror games.</p>
+      </details>
+      <details>
+        <summary>What is dead_by_end's main game?</summary>
+        <p>Dead by Daylight.</p>
+      </details>
+      <details>
+        <summary>Is this official?</summary>
+        <p>No. This is a fan-made site and is not affiliated with the streamer or Twitch.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="links">
+    <h2>Where to find them</h2>
+    <div class="links">
+      <a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Twitch</a>
+    </div>
+  </section>
+
 </main>
-<footer><div class="shell foot"><span><b>DEAD BY END</b> · UNOFFICIAL COMMUNITY FAN HUB</span><span>NOT AFFILIATED WITH TWITCH · © <span id="year"></span></span></div></footer>
+
+<footer>
+  <p>Unofficial fan site. Not run by the streamer. Made by fans.</p>
+  <p>© 2026</p>
+</footer>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-const themeToggle=document.getElementById('themeToggle');
-function setTheme(light){document.body.classList.toggle('light',light);themeToggle.textContent=light?'🌙 DARK':'☀ LIGHT';themeToggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');}
-setTheme(false);
-themeToggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('light')));
-const grid=document.getElementById('archivegrid'),search=document.getElementById('search'),filters=[...document.querySelectorAll('.filter')];let active='all';
-function filterCards(){const q=search.value.toLowerCase();let shown=0;[...grid.children].forEach(card=>{const ok=(active==='all'||card.dataset.category===active)&&card.innerText.toLowerCase().includes(q);card.style.display=ok?'':'none';if(ok)shown++});let empty=grid.querySelector('.empty');if(!shown&&!empty){empty=document.createElement('div');empty.className='empty';empty.textContent='NO MATCHES FOUND';grid.appendChild(empty)}else if(shown&&empty)empty.remove()}
-filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');active=btn.dataset.filter;filterCards()}));search.addEventListener('input',filterCards);
-// Set this to the public URL of the secure serverless endpoint that returns Twitch clips.
-const CLIPS_API_URL = 'PASTE_YOUR_CLIPS_WORKER_URL_HERE';
-const rollButton=document.getElementById('rollclip');
-rollButton.addEventListener('click',async()=>{
- const status=document.getElementById('rollstatus'),player=document.getElementById('clipplayer');
- if(CLIPS_API_URL.includes('PASTE_YOUR')){status.textContent='Not connected yet — the secure Twitch clips service must be set up first.';return}
- rollButton.disabled=true;rollButton.textContent='ROLLING…';status.textContent='Finding a random clip…';
- try{
-  const response=await fetch(CLIPS_API_URL,{cache:'no-store'});
-  if(!response.ok)throw new Error('Clip service returned '+response.status);
-  const payload=await response.json();
-  const clips=Array.isArray(payload)?payload:(payload.data||[]);
-  if(!clips.length)throw new Error('No clips were returned.');
-  const clip=clips[Math.floor(Math.random()*clips.length)];
-  const id=clip.id||clip.slug;
-  if(!id)throw new Error('A clip ID was missing.');
-  const title=clip.title||'Random DEAD BY END clip';
-  document.getElementById('cliptitle').textContent=title;
-  document.getElementById('clipdescription').textContent='A random moment from dead_by_end. Roll again to pick another clip.';
-  const embed=document.createElement('iframe');
-  embed.src='https://clips.twitch.tv/embed?clip='+encodeURIComponent(id)+'&parent='+encodeURIComponent(location.hostname)+'&autoplay=true';
-  embed.allow='autoplay; fullscreen';embed.allowFullscreen=true;embed.title=title;
-  player.replaceChildren(embed);status.textContent='Playing a random clip · '+(clip.view_count??'')+' views';
- }catch(error){status.textContent='Could not load a clip: '+error.message}
- finally{rollButton.disabled=false;rollButton.textContent='🎲 ROLL A CLIP'}
-});
-const frame=document.getElementById('stream');const parent=location.hostname||'deadbyend.run.place';const iframe=document.createElement('iframe');iframe.src='https://player.twitch.tv/?channel=dead_by_end&enableExtensions=true&muted=false&parent='+encodeURIComponent(parent)+'&player=popout&quality=1080p60&volume=0.52';iframe.allowFullscreen=true;iframe.allow='autoplay; fullscreen';iframe.title='dead_by_end Twitch pop-out stream';frame.replaceChildren(iframe);
+  // Demo toggle for live status. Replace with a real status source later.
+  let live = false;
+  const answer = document.getElementById('answer');
+  const note = document.getElementById('answerNote');
+
+  function render() {
+    if (live) {
+      answer.textContent = 'YES!';
+      answer.className = 'status-answer on';
+      note.textContent = 'Live now. Go say hi in chat.';
+    } else {
+      answer.textContent = 'NOPE.';
+      answer.className = 'status-answer off';
+      note.textContent = 'Offline. Check back later.';
+    }
+  }
+
+  document.getElementById('toggleLive').addEventListener('click', () => {
+    live = !live;
+    render();
+  });
+
+  document.getElementById('flipBtn').addEventListener('click', () => {
+    document.getElementById('flipResult').textContent =
+      Math.random() < 0.5 ? 'Killer' : 'Survivor';
+  });
+
+  let spam = 0;
+  document.getElementById('spamBtn').addEventListener('click', () => {
+    spam++;
+    document.getElementById('spamCount').textContent = spam;
+  });
+
+  render();
 </script>
 </body>
 </html>
