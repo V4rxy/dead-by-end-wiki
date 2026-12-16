@@ -423,6 +423,11 @@
     }
   });
 
+  // Show gallery delete controls as soon as the admin token is entered.
+  document.getElementById('fanAdminToken').addEventListener('input', () => {
+    loadFanGallery();
+  });
+
   loadFanGallery();
 
   document.getElementById('flipBtn').addEventListener('click', () => {
