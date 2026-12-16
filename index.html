@@ -180,6 +180,34 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
+
+  /* OhnyFans-inspired fan hub layout, adapted for DEAD_BY_END */
+  .hero-intro { color: var(--muted); margin: -12px 0 22px; max-width: 700px; font-size: 15px; }
+  .hero-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr); gap: 16px; align-items: stretch; }
+  .hero-main { min-width: 0; padding: clamp(22px, 3vw, 34px); }
+  .hero-live-label { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 10px; font-weight: 850; letter-spacing: .17em; margin-bottom: 15px; }
+  .hero-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #8a91a6; box-shadow: 0 0 0 4px rgba(138,145,166,.12); }
+  .status-answer.on ~ .hero-live-label .hero-live-dot { background: var(--live); }
+  .hero-chat { min-width: 0; display: flex; flex-direction: column; padding: 20px; }
+  .hero-chat-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hero-chat-heading h2 { margin: 2px 0 8px; font-size: 22px; }
+  .hero-chat > p { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  .eyebrow { color: #b39aff; font-size: 10px; font-weight: 850; letter-spacing: .16em; }
+  .hero-chat .twitch-chat-frame { flex: 1; height: 520px; min-height: 420px; margin-top: 4px; }
+  #status h1 { margin-bottom: 20px; }
+  #status > .hero-layout .hero-main::after { content: ""; position: absolute; width: 280px; height: 280px; right: -100px; top: -130px; border-radius: 50%; background: rgba(139,92,246,.12); pointer-events: none; }
+  #history .card, #faq .card { padding: clamp(20px, 3vw, 30px); }
+  #glossary .glossary div { min-height: 105px; }
+  #fan-gallery .card { padding: clamp(16px, 3vw, 26px); }
+  @media (max-width: 900px) {
+    .hero-layout { grid-template-columns: 1fr; }
+    .hero-chat .twitch-chat-frame { height: 440px; min-height: 360px; }
+  }
+  @media (max-width: 600px) {
+    .hero-intro { font-size: 13px; }
+    .hero-chat .twitch-chat-frame { height: 420px; }
+  }
+
 </style>
 </head>
 <body>
@@ -188,11 +216,11 @@
   <a class="brand" href="#status" aria-label="Dead by End home">DEAD_BY_END</a>
   <nav aria-label="Main navigation">
     <a href="#status">Home</a>
-    <a href="#history">About</a>
+    <a href="#glossary">Dead-pedia</a>
     <a href="#tools">Tools</a>
-    <a href="#fan-gallery">Gallery</a>
+    <a href="#history">Lore</a>
+    <a href="#fan-gallery">Vault</a>
     <a href="#faq">FAQ</a>
-    <a href="#links">Links</a>
     <a href="#tournaments">Tournament</a>
   </nav>
 </header>
@@ -200,27 +228,43 @@
 <main>
 
   <section id="status">
-    
     <h1>Is dead_by_end live right now?</h1>
-    <div class="card">
-      <p id="answer" class="status-answer off">CHECKING…</p>
-      <p id="answerNote" style="color:var(--muted);margin:6px 0 0">Checking Twitch live status…</p>
-      <div id="streamEmbed" class="stream-embed" hidden>
+    <p class="hero-intro">The community hub for streams, Dead by Daylight, fan creations and chat moments.</p>
+    <div class="hero-layout">
+      <div class="card hero-main">
+        <div class="hero-live-label"><span class="hero-live-dot"></span> TWITCH STATUS</div>
+        <p id="answer" class="status-answer off">CHECKING…</p>
+        <p id="answerNote" style="color:var(--muted);margin:6px 0 0">Checking Twitch live status…</p>
+        <div id="streamEmbed" class="stream-embed" hidden>
+          <iframe
+            src="https://player.twitch.tv/?channel=dead_by_end&parent=deadbyend.run.place&parent=v4rxy.github.io&autoplay=true&muted=true"
+            title="dead_by_end Twitch livestream"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Main game</small><strong>Dead by Daylight</strong></div>
+          <div class="stat"><small>Genre</small><strong>Horror</strong></div>
+          <div class="stat"><small>Former name</small><strong>Endassuu</strong></div>
+        </div>
+        <a class="btn" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Watch on Twitch ↗</a>
+        <a class="btn alt" href="#tournaments">Tournament hub</a>
+      </div>
+      <aside class="card hero-chat">
+        <div class="hero-chat-heading">
+          <div><span class="eyebrow">COMMUNITY</span><h2>Live chat</h2></div>
+          <span class="pill">Twitch</span>
+        </div>
+        <p>Join the conversation with dead_by_end's community.</p>
         <iframe
-          src="https://player.twitch.tv/?channel=dead_by_end&parent=deadbyend.run.place&parent=v4rxy.github.io&autoplay=true&muted=true"
-          title="dead_by_end Twitch livestream"
-          allow="autoplay; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="stats">
-        <div class="stat"><small>Main game</small><strong>Dead by Daylight</strong></div>
-        <div class="stat"><small>Main genre</small><strong>Horror</strong></div>
-        <div class="stat"><small>Also known as</small><strong>Endassuu</strong></div>
-      </div>
-      <a class="btn" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Go to Twitch</a>
-      <a class="btn alt" href="#tournaments">Go to Tournament</a>
-
+          class="twitch-chat-frame"
+          src="https://www.twitch.tv/embed/dead_by_end/chat?parent=deadbyend.run.place&darkpopout"
+          title="dead_by_end Twitch chat"
+          loading="lazy"
+          allow="autoplay"
+        ></iframe>
+      </aside>
     </div>
   </section>
 
@@ -256,7 +300,7 @@
   </section>
 
   <section id="history">
-    <h2>History</h2>
+    <h2>The lore</h2>
     <div class="card">
       <div class="timeline">
         <div class="event"><small>Early days</small><h3>Roblox</h3><p>Started out playing user-created experiences.</p></div>
@@ -268,7 +312,7 @@
   </section>
 
   <section id="glossary">
-    <h2>Glossary</h2>
+    <h2>Dead-pedia</h2>
     <div class="glossary">
       <div><b>Endassuu</b> — The former username, still used by some longtime viewers.</div>
       <div><b>Dead by Daylight</b> — An asymmetrical multiplayer horror game where one player hunts and four try to escape.</div>
@@ -292,17 +336,6 @@
         <p id="spamCount" style="margin-top:10px;color:var(--text);font-weight:700">Loading count…</p>
         <p id="chatBotStatus" role="status" style="color:var(--muted);margin:6px 0 0">Ready.</p>
       </div>
-      <div class="card tool twitch-chat-card">
-        <h3>Live Twitch chat</h3>
-        <p>Chat with dead_by_end while watching the stream.</p>
-        <iframe
-          class="twitch-chat-frame"
-          src="https://www.twitch.tv/embed/dead_by_end/chat?parent=deadbyend.run.place&darkpopout"
-          title="dead_by_end Twitch chat"
-          loading="lazy"
-          allow="autoplay"
-        ></iframe>
-      </div>
       <div class="card tool">
         <h3>Fan pictures</h3>
         <p>Send fan art, edits, memes or short videos for review before they appear here.</p>
@@ -317,9 +350,9 @@
 
 
   <section id="fan-gallery">
-    <h2>Community fan gallery</h2>
+    <h2>The community vault</h2>
     <div class="card">
-      <p style="color:var(--muted);margin-top:0">Approved community pictures and videos appear here.</p>
+      <p style="color:var(--muted);margin-top:0">Community edits, fan art and videos approved by the admins.</p>
       <div id="fanGallery" class="fan-gallery"><p style="color:var(--muted)">Loading fan pictures…</p></div>
     </div>
   </section>
