@@ -108,15 +108,15 @@
     <span class="pill">Fan-made · Unofficial</span>
     <h1>Is dead_by_end live right now?</h1>
     <div class="card">
-      <p id="answer" class="status-answer off">NOPE.</p>
-      <p id="answerNote" style="color:var(--muted);margin:6px 0 0">Offline. Check back later.</p>
+      <p id="answer" class="status-answer off">CHECKING…</p>
+      <p id="answerNote" style="color:var(--muted);margin:6px 0 0">Checking Twitch live status…</p>
       <div class="stats">
         <div class="stat"><small>Main game</small><strong>Dead by Daylight</strong></div>
         <div class="stat"><small>Main genre</small><strong>Horror</strong></div>
         <div class="stat"><small>Also known as</small><strong>Endassuu</strong></div>
       </div>
       <a class="btn" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Go to Twitch</a>
-      <button class="btn alt" id="toggleLive" type="button">Toggle demo status</button>
+
     </div>
   </section>
 
@@ -197,27 +197,44 @@
 </footer>
 
 <script>
-  // Demo toggle for live status. Replace with a real status source later.
-  let live = false;
+  // Set this to your deployed Cloudflare Worker URL after setup.
+  const STATUS_API_URL = 'PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE';
   const answer = document.getElementById('answer');
   const note = document.getElementById('answerNote');
 
-  function render() {
-    if (live) {
-      answer.textContent = 'YES!';
-      answer.className = 'status-answer on';
-      note.textContent = 'Live now. Go say hi in chat.';
-    } else {
-      answer.textContent = 'NOPE.';
+  async function checkLiveStatus() {
+    if (STATUS_API_URL.includes('PASTE_YOUR')) {
+      answer.textContent = 'SETUP';
       answer.className = 'status-answer off';
-      note.textContent = 'Offline. Check back later.';
+      note.textContent = 'Twitch live checker is waiting for the Cloudflare Worker URL.';
+      return;
+    }
+
+    try {
+      const response = await fetch(STATUS_API_URL, { cache: 'no-store' });
+      if (!response.ok) throw new Error('Status service unavailable');
+      const data = await response.json();
+
+      if (data.live === true) {
+        answer.textContent = 'YES!';
+        answer.className = 'status-answer on';
+        note.textContent = data.title ? 'Live now: ' + data.title : 'Live now. Go say hi in chat.';
+      } else if (data.live === false) {
+        answer.textContent = 'NOPE.';
+        answer.className = 'status-answer off';
+        note.textContent = 'Offline. Check back later.';
+      } else {
+        throw new Error('Unexpected status response');
+      }
+    } catch (error) {
+      answer.textContent = 'UNKNOWN';
+      answer.className = 'status-answer off';
+      note.textContent = 'Could not check Twitch right now. Retrying soon.';
     }
   }
 
-  document.getElementById('toggleLive').addEventListener('click', () => {
-    live = !live;
-    render();
-  });
+  checkLiveStatus();
+  setInterval(checkLiveStatus, 30000);
 
   document.getElementById('flipBtn').addEventListener('click', () => {
     document.getElementById('flipResult').textContent =
