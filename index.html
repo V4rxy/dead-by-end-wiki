@@ -481,6 +481,102 @@
 
   loadFanGallery();
 
+
+  // Tournament bracket: editing is authorized by the existing Worker admin token.
+  const bracketEl = document.getElementById('tournamentBracket');
+  const bracketMessage = document.getElementById('bracketMessage');
+  const bracketToken = document.getElementById('bracketAdminToken');
+  const editBracketBtn = document.getElementById('editBracketBtn');
+  const saveBracketBtn = document.getElementById('saveBracketBtn');
+  let bracketUnlocked = false;
+  let bracketData = {
+    rounds: [
+      { name: 'Quarter-finals', matches: [['Team 1', 'Team 2'], ['Team 3', 'Team 4'], ['Team 5', 'Team 6'], ['Team 7', 'Team 8']] },
+      { name: 'Semi-finals', matches: [['Winner QF1', 'Winner QF2'], ['Winner QF3', 'Winner QF4']] },
+      { name: 'Final', matches: [['Winner SF1', 'Winner SF2']] }
+    ]
+  };
+
+  function renderBracket() {
+    bracketEl.replaceChildren();
+    bracketData.rounds.forEach((round, roundIndex) => {
+      const card = document.createElement('div');
+      card.className = 'card tool';
+      const heading = document.createElement('h3');
+      heading.textContent = round.name;
+      card.appendChild(heading);
+      round.matches.forEach((match, matchIndex) => {
+        const matchBox = document.createElement('div');
+        matchBox.style.cssText = 'padding:10px;margin-top:10px;background:var(--panel-2);border-radius:10px';
+        match.forEach((team, teamIndex) => {
+          const field = document.createElement('input');
+          field.type = 'text';
+          field.value = team;
+          field.disabled = !bracketUnlocked;
+          field.setAttribute('aria-label', round.name + ' match ' + (matchIndex + 1) + ' team ' + (teamIndex + 1));
+          field.style.cssText = 'display:block;width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)';
+          field.addEventListener('input', () => { bracketData.rounds[roundIndex].matches[matchIndex][teamIndex] = field.value; });
+          matchBox.appendChild(field);
+        });
+        card.appendChild(matchBox);
+      });
+      bracketEl.appendChild(card);
+    });
+  }
+
+  async function loadBracket() {
+    try {
+      const res = await fetch(FAN_API_URL + '/tournament', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Default bracket loaded. Server storage is not configured yet.');
+      const data = await res.json();
+      if (data.bracket && Array.isArray(data.bracket.rounds)) bracketData = data.bracket;
+    } catch (err) {
+      bracketMessage.textContent = 'Default bracket shown. Admin saving requires the tournament storage endpoint to be added to the Worker.';
+    }
+    renderBracket();
+  }
+
+  editBracketBtn.addEventListener('click', async () => {
+    const token = bracketToken.value.trim();
+    if (!token) { bracketMessage.textContent = 'Enter the admin password.'; return; }
+    try {
+      const res = await fetch(FAN_API_URL + '/admin/tournament', {
+        method: 'GET',
+        headers: { Authorization: 'Bearer ' + token },
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error('Admin password was rejected or tournament admin endpoint is not deployed.');
+      const data = await res.json();
+      if (data.bracket && Array.isArray(data.bracket.rounds)) bracketData = data.bracket;
+      bracketUnlocked = true;
+      renderBracket();
+      saveBracketBtn.hidden = false;
+      bracketMessage.textContent = 'Editing unlocked.';
+    } catch (err) {
+      bracketMessage.textContent = err.message;
+    }
+  });
+
+  saveBracketBtn.addEventListener('click', async () => {
+    try {
+      const res = await fetch(FAN_API_URL + '/admin/tournament', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + bracketToken.value.trim(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bracket: bracketData })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not save bracket.');
+      bracketMessage.textContent = 'Bracket saved.';
+      bracketUnlocked = false;
+      saveBracketBtn.hidden = true;
+      renderBracket();
+    } catch (err) {
+      bracketMessage.textContent = err.message || 'Could not save bracket.';
+    }
+  });
+
+  loadBracket();
+
   document.getElementById('flipBtn').addEventListener('click', () => {
     document.getElementById('flipResult').textContent =
       Math.random() < 0.5 ? 'Killer' : 'Survivor';
