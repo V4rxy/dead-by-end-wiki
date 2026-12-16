@@ -97,6 +97,16 @@
   .pending-actions { display: flex; gap: 8px; }
   .pending-actions button { margin: 0; }
   .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--panel-2); font-size: 12px; color: var(--muted); }
+  .team-slot { cursor: default; }
+  .team-slot[draggable="true"] { cursor: grab; }
+  .team-slot.dragging { opacity: .4; outline: 2px dashed var(--blood); }
+  .team-slot.drop-target { border-color: var(--blood) !important; box-shadow: 0 0 0 2px rgba(192,33,59,.25); }
+  body.tournament-only header, body.tournament-only footer { display: none; }
+  body.tournament-only main { max-width: 1200px; padding-top: 28px; }
+  body.tournament-only main > section { display: none; }
+  body.tournament-only main > #tournaments { display: block; margin-top: 0; }
+  body.tournament-only #tournaments h2 { font-size: clamp(28px, 5vw, 42px); margin-bottom: 18px; }
+  body.tournament-only #tournaments .card { padding: clamp(14px, 3vw, 26px); }
   @media (max-width: 600px) { nav a { display: none; } .status-answer { font-size: 44px; } }
 </style>
 </head>
@@ -511,9 +521,44 @@
           field.type = 'text';
           field.value = team;
           field.disabled = !bracketUnlocked;
+          field.draggable = bracketUnlocked;
+          field.className = 'team-slot';
+          field.dataset.round = roundIndex;
+          field.dataset.match = matchIndex;
+          field.dataset.team = teamIndex;
           field.setAttribute('aria-label', round.name + ' match ' + (matchIndex + 1) + ' team ' + (teamIndex + 1));
           field.style.cssText = 'display:block;width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)';
           field.addEventListener('input', () => { bracketData.rounds[roundIndex].matches[matchIndex][teamIndex] = field.value; });
+          field.addEventListener('dragstart', event => {
+            if (!bracketUnlocked) { event.preventDefault(); return; }
+            field.classList.add('dragging');
+            event.dataTransfer.setData('text/plain', JSON.stringify({ roundIndex, matchIndex, teamIndex }));
+            event.dataTransfer.effectAllowed = 'move';
+          });
+          field.addEventListener('dragend', () => field.classList.remove('dragging'));
+          field.addEventListener('dragover', event => {
+            if (!bracketUnlocked) return;
+            event.preventDefault();
+            field.classList.add('drop-target');
+            event.dataTransfer.dropEffect = 'move';
+          });
+          field.addEventListener('dragleave', () => field.classList.remove('drop-target'));
+          field.addEventListener('drop', event => {
+            if (!bracketUnlocked) return;
+            event.preventDefault();
+            field.classList.remove('drop-target');
+            try {
+              const from = JSON.parse(event.dataTransfer.getData('text/plain'));
+              const source = bracketData.rounds[from.roundIndex].matches[from.matchIndex];
+              const target = bracketData.rounds[roundIndex].matches[matchIndex];
+              const moved = source[from.teamIndex];
+              source[from.teamIndex] = target[teamIndex];
+              target[teamIndex] = moved;
+              renderBracket();
+            } catch (error) {
+              bracketMessage.textContent = 'Could not move that team.';
+            }
+          });
           matchBox.appendChild(field);
         });
         card.appendChild(matchBox);
@@ -572,6 +617,12 @@
       bracketMessage.textContent = err.message || 'Could not save bracket.';
     }
   });
+
+  function applyTournamentRoute() {
+    document.body.classList.toggle('tournament-only', location.hash === '#tournaments');
+  }
+  window.addEventListener('hashchange', applyTournamentRoute);
+  applyTournamentRoute();
 
   renderBracket();
   loadBracket();
