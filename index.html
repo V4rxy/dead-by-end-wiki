@@ -89,11 +89,11 @@
   .stream-embed iframe { width: 100%; height: 100%; border: 0; }
   .fan-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
   .gallery-item { display: grid; gap: 8px; align-content: start; min-width: 0; }
-  .fan-gallery img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid #3a3346; }
+  .fan-gallery img, .fan-gallery video { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid #3a3346; background: #000; }
   .gallery-remove { margin: 0; width: 100%; }
   .pending-list { display: grid; gap: 12px; margin-top: 14px; }
   .pending-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px; background: var(--panel-2); border-radius: 10px; }
-  .pending-item img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; }
+  .pending-item img, .pending-item video { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; background: #000; }
   .pending-actions { display: flex; gap: 8px; }
   .pending-actions button { margin: 0; }
   .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--panel-2); font-size: 12px; color: var(--muted); }
@@ -179,10 +179,10 @@
       </div>
       <div class="card tool">
         <h3>Fan pictures</h3>
-        <p>Send fan art, edits or memes for review before they appear here.</p>
+        <p>Send fan art, edits, memes or short videos for review before they appear here.</p>
         <form id="fanUploadForm">
-          <input id="fanPicture" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required style="display:block;width:100%;margin-top:12px;color:var(--muted)">
-          <button class="btn" type="submit">Submit a fan picture</button>
+          <input id="fanPicture" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" required style="display:block;width:100%;margin-top:12px;color:var(--muted)">
+          <button class="btn" type="submit">Submit fan media</button>
         </form>
         <p id="uploadMessage" role="status" style="margin-top:10px"></p>
       </div>
@@ -193,7 +193,7 @@
   <section id="fan-gallery">
     <h2>Community fan gallery</h2>
     <div class="card">
-      <p style="color:var(--muted);margin-top:0">Approved community pictures appear here.</p>
+      <p style="color:var(--muted);margin-top:0">Approved community pictures and videos appear here.</p>
       <div id="fanGallery" class="fan-gallery"><p style="color:var(--muted)">Loading fan pictures…</p></div>
     </div>
   </section>
@@ -306,11 +306,17 @@
       data.pictures.forEach(pic => {
         const item = document.createElement('div');
         item.className = 'gallery-item';
-        const img = document.createElement('img');
-        img.src = pic.url;
-        img.alt = 'Community fan picture';
-        img.loading = 'lazy';
-        item.appendChild(img);
+        const media = document.createElement(pic.type === 'video' ? 'video' : 'img');
+        media.src = pic.url;
+        if (pic.type === 'video') {
+          media.controls = true;
+          media.preload = 'metadata';
+          media.playsInline = true;
+        } else {
+          media.alt = 'Community fan picture';
+          media.loading = 'lazy';
+        }
+        item.appendChild(media);
 
         const token = document.getElementById('fanAdminToken').value.trim();
         if (token) {
@@ -352,14 +358,14 @@
     event.preventDefault();
     const file = document.getElementById('fanPicture').files[0];
     if (!file) return;
-    uploadMessage.textContent = 'Submitting picture…';
+    uploadMessage.textContent = 'Submitting fan media…';
     const formData = new FormData();
     formData.append('picture', file);
     try {
       const res = await fetch(FAN_API_URL + '/submit', { method: 'POST', body: formData });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Submission failed.');
-      uploadMessage.textContent = 'Submitted! Your picture is waiting for approval.';
+      uploadMessage.textContent = 'Submitted! Your media is waiting for approval.';
       uploadForm.reset();
     } catch (err) {
       uploadMessage.textContent = err.message || 'Could not submit picture. Please try again.';
@@ -385,6 +391,15 @@
         item.className = 'pending-item';
         const label = document.createElement('span');
         label.textContent = pic.filename;
+        const preview = document.createElement(pic.type === 'video' ? 'video' : 'img');
+        preview.src = FAN_API_URL + '/image?id=' + encodeURIComponent(pic.id) + '&pending=1';
+        if (pic.type === 'video') {
+          preview.controls = true;
+          preview.preload = 'metadata';
+        } else {
+          preview.alt = 'Pending fan picture';
+        }
+        item.appendChild(preview);
         const actions = document.createElement('div');
         actions.className = 'pending-actions';
         for (const action of ['approve', 'reject']) {
