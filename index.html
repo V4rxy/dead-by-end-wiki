@@ -113,7 +113,7 @@ rollButton.addEventListener('click',async()=>{
  }catch(error){status.textContent='Could not load a clip: '+error.message}
  finally{rollButton.disabled=false;rollButton.textContent='🎲 ROLL A CLIP'}
 });
-const frame=document.getElementById('stream');const parent=location.hostname||'v4rxy.github.io';const iframe=document.createElement('iframe');iframe.src='https://player.twitch.tv/?channel=dead_by_end&enableExtensions=true&muted=false&parent='+encodeURIComponent(parent)+'&player=popout&quality=1080p60&volume=0.52';iframe.allowFullscreen=true;iframe.allow='autoplay; fullscreen';iframe.title='dead_by_end Twitch pop-out stream';frame.replaceChildren(iframe);
+const frame=document.getElementById('stream');const parent=location.hostname||'deadbyend.run.place';const iframe=document.createElement('iframe');iframe.src='https://player.twitch.tv/?channel=dead_by_end&enableExtensions=true&muted=false&parent='+encodeURIComponent(parent)+'&player=popout&quality=1080p60&volume=0.52';iframe.allowFullscreen=true;iframe.allow='autoplay; fullscreen';iframe.title='dead_by_end Twitch pop-out stream';frame.replaceChildren(iframe);
 </script>
 </body>
 </html>
