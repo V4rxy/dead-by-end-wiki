@@ -164,6 +164,12 @@
           <button class="btn alt" id="editBracketBtn" type="button">Unlock bracket editing</button>
           <button class="btn" id="saveBracketBtn" type="button" hidden>Save bracket</button>
         </div>
+        <div id="bracketBuilder" hidden style="margin-top:14px">
+          <label for="bracketTeamCount">Number of teams</label>
+          <input id="bracketTeamCount" type="number" min="2" max="64" value="8" style="width:110px;padding:10px;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)">
+          <button class="btn alt" id="generateBracketBtn" type="button">Generate bracket</button>
+          <p style="color:var(--muted);margin:8px 0 0">Creates the correct rounds automatically. You can then rename and drag teams between slots.</p>
+        </div>
         <p id="bracketMessage" role="status" style="color:var(--muted);margin-bottom:0"></p>
       </div>
       <p style="color:var(--muted);margin-top:0">Tournament matches</p>
@@ -496,6 +502,9 @@
   const bracketToken = document.getElementById('bracketAdminToken');
   const editBracketBtn = document.getElementById('editBracketBtn');
   const saveBracketBtn = document.getElementById('saveBracketBtn');
+  const bracketBuilder = document.getElementById('bracketBuilder');
+  const bracketTeamCount = document.getElementById('bracketTeamCount');
+  const generateBracketBtn = document.getElementById('generateBracketBtn');
   let bracketUnlocked = false;
   let bracketData = {
     rounds: [
@@ -504,6 +513,41 @@
       { name: 'Final', matches: [['Winner SF1', 'Winner SF2']] }
     ]
   };
+
+  function createBracket(teamCount) {
+    const size = 2 ** Math.ceil(Math.log2(teamCount));
+    const roundCount = Math.log2(size);
+    const names = {
+      1: 'Final',
+      2: 'Semi-finals',
+      3: 'Quarter-finals',
+      4: 'Round of 16',
+      5: 'Round of 32',
+      6: 'Round of 64'
+    };
+    const rounds = [];
+    let firstRound = [];
+    for (let i = 0; i < size; i += 2) {
+      firstRound.push([
+        i < teamCount ? 'Team ' + (i + 1) : 'BYE',
+        i + 1 < teamCount ? 'Team ' + (i + 2) : 'BYE'
+      ]);
+    }
+    rounds.push({ name: names[roundCount] || 'Round of ' + size, matches: firstRound });
+    let previousMatches = firstRound.length;
+    for (let r = 1; r < roundCount; r++) {
+      const matchCount = previousMatches / 2;
+      const roundName = names[roundCount - r] || 'Round of ' + (matchCount * 2);
+      const prefix = roundName === 'Final' ? 'Winner SF' : 'Winner ' + roundName.replace(/[^A-Z]/g, '').slice(0, 2);
+      const matches = [];
+      for (let m = 0; m < matchCount; m++) {
+        matches.push([prefix + (m * 2 + 1), prefix + (m * 2 + 2)]);
+      }
+      rounds.push({ name: roundName, matches });
+      previousMatches = matchCount;
+    }
+    return { rounds };
+  }
 
   function renderBracket() {
     bracketEl.replaceChildren();
@@ -592,9 +636,14 @@
       const data = await res.json();
       if (data.bracket && Array.isArray(data.bracket.rounds)) bracketData = data.bracket;
       bracketUnlocked = true;
+      const firstRound = bracketData.rounds[0];
+      if (firstRound && Array.isArray(firstRound.matches)) {
+        bracketTeamCount.value = String(firstRound.matches.flat().filter(team => team && team !== 'BYE').length);
+      }
+      bracketBuilder.hidden = false;
       renderBracket();
       saveBracketBtn.hidden = false;
-      bracketMessage.textContent = 'Editing unlocked.';
+      bracketMessage.textContent = 'Editing unlocked. Set the team count to build a bracket.';
     } catch (err) {
       bracketMessage.textContent = err.message;
     }
@@ -612,10 +661,23 @@
       bracketMessage.textContent = 'Bracket saved.';
       bracketUnlocked = false;
       saveBracketBtn.hidden = true;
+      bracketBuilder.hidden = true;
       renderBracket();
     } catch (err) {
       bracketMessage.textContent = err.message || 'Could not save bracket.';
     }
+  });
+
+  generateBracketBtn.addEventListener('click', () => {
+    if (!bracketUnlocked) return;
+    const count = Number.parseInt(bracketTeamCount.value, 10);
+    if (!Number.isInteger(count) || count < 2 || count > 64) {
+      bracketMessage.textContent = 'Choose between 2 and 64 teams.';
+      return;
+    }
+    bracketData = createBracket(count);
+    renderBracket();
+    bracketMessage.textContent = 'Bracket generated for ' + count + ' teams. Rename the teams, drag them into position, then save.';
   });
 
   function applyTournamentRoute() {
