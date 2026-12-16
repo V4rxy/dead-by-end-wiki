@@ -689,6 +689,7 @@
       const data = await res.json();
       if (data.bracket && Array.isArray(data.bracket.rounds)) bracketData = data.bracket;
       bracketUnlocked = true;
+      showBracketResults.checked = false;
       const firstRound = bracketData.rounds[0];
       if (firstRound && Array.isArray(firstRound.matches)) {
         bracketTeamCount.value = String(firstRound.matches.flat().filter(team => team && team !== 'BYE').length);
