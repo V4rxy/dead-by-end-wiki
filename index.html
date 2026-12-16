@@ -156,8 +156,11 @@
   <section id="tournaments">
     <h2>Tournament bracket</h2>
     <div class="card">
-      <button class="btn alt" id="showBracketAdminBtn" type="button" aria-expanded="false">Admin</button>
-      <div id="bracketAdminPanel" hidden style="padding:14px;background:var(--panel-2);border:1px solid #3a3346;border-radius:10px;margin:12px 0 18px">
+      <div id="tournamentBracket" class="grid"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px">
+        <button class="btn alt" id="showBracketAdminBtn" type="button" aria-expanded="false">Admin</button>
+      </div>
+      <div id="bracketAdminPanel" hidden style="padding:14px;background:var(--panel-2);border:1px solid #3a3346;border-radius:10px;margin:12px 0 0">
         <h3 style="margin:0 0 8px">ADMIN EDITOR</h3>
         <p style="color:var(--muted);margin:0 0 10px">Enter your admin password to unlock bracket editing. Visitors can only view the bracket.</p>
         <input id="bracketAdminToken" type="password" autocomplete="off" placeholder="Admin password" style="width:100%;max-width:420px;padding:12px;border-radius:9px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)">
@@ -166,6 +169,10 @@
           <button class="btn" id="saveBracketBtn" type="button" hidden>Save bracket</button>
         </div>
         <div id="bracketBuilder" hidden style="margin-top:14px">
+          <label style="display:flex;align-items:center;gap:9px;margin-bottom:14px">
+            <input id="showBracketResults" type="checkbox" style="accent-color:var(--blood);width:17px;height:17px">
+            Show WIN / LOSE buttons on the bracket
+          </label>
           <label for="bracketTeamCount">Number of teams</label>
           <input id="bracketTeamCount" type="number" min="2" max="64" value="8" style="width:110px;padding:10px;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)">
           <button class="btn alt" id="generateBracketBtn" type="button">Generate bracket</button>
@@ -173,8 +180,7 @@
         </div>
         <p id="bracketMessage" role="status" style="color:var(--muted);margin-bottom:0"></p>
       </div>
-      <p style="color:var(--muted);margin-top:0">Tournament matches</p>
-      <div id="tournamentBracket" class="grid"></div>
+      <p style="color:var(--muted);margin:0 0 12px">Tournament matches</p>
     </div>
   </section>
 
@@ -511,6 +517,8 @@
   });
   const bracketBuilder = document.getElementById('bracketBuilder');
   const bracketTeamCount = document.getElementById('bracketTeamCount');
+  const showBracketResults = document.getElementById('showBracketResults');
+  showBracketResults.addEventListener('change', renderBracket);
   const generateBracketBtn = document.getElementById('generateBracketBtn');
   let bracketUnlocked = false;
   let bracketData = {
@@ -635,12 +643,12 @@
           winButton.type = 'button';
           winButton.className = 'btn';
           winButton.textContent = 'WIN';
-          winButton.hidden = !bracketUnlocked;
+          winButton.hidden = !bracketUnlocked || !showBracketResults.checked;
           const loseButton = document.createElement('button');
           loseButton.type = 'button';
           loseButton.className = 'btn alt';
           loseButton.textContent = 'LOSE';
-          loseButton.hidden = !bracketUnlocked;
+          loseButton.hidden = !bracketUnlocked || !showBracketResults.checked;
           const currentWinner = bracketData.results?.[roundIndex]?.[matchIndex];
           if (currentWinner === teamIndex) winButton.textContent = 'WIN ✓';
           if (currentWinner !== undefined && currentWinner !== teamIndex) loseButton.textContent = 'LOSE ✓';
