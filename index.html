@@ -518,6 +518,12 @@
   const bracketBuilder = document.getElementById('bracketBuilder');
   const bracketTeamCount = document.getElementById('bracketTeamCount');
   const showBracketResults = document.getElementById('showBracketResults');
+  // Always start with WIN / LOSE controls hidden after a page load or restore.
+  showBracketResults.checked = false;
+  window.addEventListener('pageshow', () => {
+    showBracketResults.checked = false;
+    renderBracket();
+  });
   showBracketResults.addEventListener('change', renderBracket);
   const generateBracketBtn = document.getElementById('generateBracketBtn');
   let bracketUnlocked = false;
