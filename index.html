@@ -389,6 +389,33 @@
       for (const pic of data.pictures) {
         const item = document.createElement('div');
         item.className = 'pending-item';
+
+        // Load a private preview using the admin token. The media itself
+        // remains in the pending R2 folder and is not publicly accessible.
+        const preview = document.createElement(pic.type === 'video' ? 'video' : 'img');
+        preview.alt = pic.filename;
+        if (pic.type === 'video') {
+          preview.controls = true;
+          preview.preload = 'metadata';
+          preview.playsInline = true;
+        }
+        preview.style.cssText = 'width:160px;height:120px;object-fit:contain;border-radius:8px;background:#000';
+        preview.textContent = pic.type === 'video' ? 'Video preview unavailable' : '';
+        fetch(FAN_API_URL + '/admin/preview?id=' + encodeURIComponent(pic.id), {
+          headers: { Authorization: 'Bearer ' + token },
+          cache: 'no-store'
+        }).then(async previewResponse => {
+          if (!previewResponse.ok) throw new Error('Preview unavailable');
+          const previewBlob = await previewResponse.blob();
+          const previewUrl = URL.createObjectURL(previewBlob);
+          preview.src = previewUrl;
+          item.dataset.previewUrl = previewUrl;
+        }).catch(() => {
+          preview.removeAttribute('src');
+          preview.alt = 'Preview unavailable';
+          if (pic.type === 'video') preview.textContent = 'Preview unavailable';
+        });
+
         const label = document.createElement('span');
         label.textContent = pic.filename;
         const actions = document.createElement('div');
@@ -421,7 +448,7 @@
           });
           actions.appendChild(button);
         }
-        item.append(label, actions);
+        item.append(preview, label, actions);
         pendingPictures.appendChild(item);
       }
     } catch (err) {
