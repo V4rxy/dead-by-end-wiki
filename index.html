@@ -1,58 +1,57 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A community-style profile page about the gamer dead_by_end, formerly Endassuu.">
-<title>dead_by_end — WikiWorld</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="The unofficial dead_by_end fan hub — streams, clips, community and more.">
+<title>DEAD BY END — Fan Hub</title>
 <style>
-:root{--bg:#f5f6f8;--panel:#fff;--ink:#20242b;--muted:#68717d;--line:#dce1e7;--blue:#2867a8;--soft:#edf4fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
-header{background:#202b38;color:#fff;border-bottom:4px solid #3b82c4;padding:24px max(22px,calc((100% - 1080px)/2))}
-.brand{font-size:27px;font-weight:800;letter-spacing:.4px}.tag{color:#c6d5e4;font-size:13px}
-main{max-width:1080px;margin:28px auto;padding:0 20px}.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
-h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;border-bottom:1px solid var(--line);padding-bottom:7px;margin:26px 0 12px}
-.sub{color:var(--muted);margin:0 0 20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;align-items:start}
-article,.infobox,.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:0 2px 8px #1725360a}
-.toc{display:inline-block;min-width:230px;padding:14px 18px;margin:8px 0 4px}.toc strong{display:block;margin-bottom:5px}.toc ol{margin:0;padding-left:22px}.toc a{color:var(--blue);text-decoration:none}.toc a:hover{text-decoration:underline}
-.infobox{padding:0;overflow:hidden}.infobox h3{margin:0;background:#eaf1f8;text-align:center;padding:12px;font-size:18px}.avatar{height:120px;background:linear-gradient(135deg,#1d2938,#334d68);display:grid;place-items:center;color:white;font-size:36px;font-weight:800;letter-spacing:2px}.infobox table{width:100%;border-collapse:collapse;font-size:14px}.infobox th,.infobox td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.infobox th{width:38%;background:#f7f9fb}.note{background:var(--soft);border-left:4px solid #4c8bc5;padding:11px 14px;border-radius:3px;color:#34485c}
-footer{max-width:1080px;margin:25px auto 40px;padding:18px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.infobox{grid-row:1}h1{font-size:29px}}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090b10;--panel:#11151e;--panel2:#171d28;--line:#293140;--muted:#929bad;--text:#f4f6fb;--accent:#a3ff3f;--red:#ff4d68}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#24321d 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{height:76px;border-bottom:1px solid #ffffff12;background:#090b10d9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font:900 28px 'Barlow Condensed',sans-serif;letter-spacing:1px}.brand span{color:var(--accent)}nav{display:flex;gap:27px;color:#b9c1ce;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px}nav a:hover{color:var(--accent)}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:7px;background:var(--accent);color:#10150b;font-weight:900;font-size:12px;letter-spacing:.7px;text-transform:uppercase;transition:.2s}.nav-cta:hover,.button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero{padding:76px 0 48px;position:relative;overflow:hidden}.hero:after{content:'DBE';position:absolute;right:-30px;top:15px;font:900 clamp(170px,30vw,370px)/.8 'Barlow Condensed';color:#ffffff05;pointer-events:none}.eyebrow{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center;position:relative;z-index:1}.hero h1{font:900 clamp(64px,10vw,118px)/.83 'Barlow Condensed';letter-spacing:-2px;margin:18px 0}.hero h1 span{color:var(--accent)}.hero p{color:#aab3c1;line-height:1.8;max-width:490px;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.button.secondary{background:#1b2230;color:#f4f6fb;border:1px solid #ffffff1c}.status-card{background:linear-gradient(145deg,#1b2430,#10141c);border:1px solid #ffffff1a;border-radius:14px;padding:22px;box-shadow:0 24px 70px #0008}.status-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.pill{font-size:10px;letter-spacing:1.3px;font-weight:900;padding:7px 10px;border-radius:99px;background:#ffffff0c;color:#b6c0cf}.pill:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#929bad;margin-right:7px}.stream-preview{aspect-ratio:16/9;background:linear-gradient(135deg,#202a38,#10141d);border:1px solid #ffffff15;border-radius:9px;display:grid;place-items:center;text-align:center;padding:20px}.play{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-size:21px;margin:0 auto 12px}.stream-preview strong{display:block;font:800 24px 'Barlow Condensed';letter-spacing:1px}.stream-preview small{color:var(--muted);display:block;margin-top:6px}.status-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--muted);font-size:11px}.section{padding:55px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section h2{font:900 42px 'Barlow Condensed';text-transform:uppercase;margin:8px 0 0}.section-head p{color:var(--muted);font-size:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:22px;min-height:145px;transition:.2s}.tile:hover{border-color:#a3ff3f77;transform:translateY(-3px)}.tile .icon{font-size:23px;margin-bottom:18px}.tile h3{font-size:15px;margin:0 0 8px}.tile p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.tile a{color:var(--accent);font-size:11px;font-weight:900;display:inline-block;margin-top:15px;text-transform:uppercase;letter-spacing:1px}.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}.about-art{min-height:260px;border-radius:13px;border:1px solid #ffffff17;background:radial-gradient(circle at 50% 45%,#435c2a 0,#1a2618 30%,#11151e 70%);display:grid;place-items:center}.about-art span{font:900 100px 'Barlow Condensed';color:#d5ffad;text-shadow:0 0 45px #a3ff3f55}.about-copy p{color:#aab3c1;font-size:14px;line-height:1.9}.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.socials a{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:11px 14px;font-size:11px;font-weight:800;text-transform:uppercase}.socials a:hover{border-color:var(--accent);color:var(--accent)}.faq{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line);padding:17px 2px}summary{cursor:pointer;font-weight:700;font-size:13px}details p{color:var(--muted);font-size:12px;line-height:1.8;max-width:760px}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot strong{color:var(--text)}@media(max-width:760px){nav{display:none}.hero{padding-top:48px}.hero-grid,.about{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.hero:after{top:80px}.section{padding:40px 0}.section-head{align-items:start;flex-direction:column;gap:4px}.status-card{max-width:560px}.about-art{min-height:190px}}
 </style>
 </head>
 <body>
-<header><div class="brand">WikiWorld</div><div class="tag">The community gaming encyclopedia</div></header>
+<header><div class="wrap nav">
+  <a class="brand" href="#">DEAD<span>BY</span>END</a>
+  <nav><a href="#home">Home</a><a href="#about">About</a><a href="#hub">The Hub</a><a href="#faq">FAQ</a></nav>
+  <a class="nav-cta" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Watch Twitch ↗</a>
+</div></header>
 <main>
-<div class="crumb">Main Page › Players › dead_by_end</div>
-<h1>dead_by_end</h1>
-<p class="sub">Gamer profile · Also known as <b>Endassuu</b></p>
-<div class="layout">
-<article>
-<div class="note">This page is a fan-made profile based on information provided by the player. It is not an official biography.</div>
-<nav class="toc" aria-label="Contents"><strong>Contents</strong><ol><li><a href="#overview">Overview</a></li><li><a href="#gaming">Gaming history</a></li><li><a href="#now">Current interests</a></li><li><a href="#names">Usernames</a></li></ol></nav>
-<h2 id="overview">Overview</h2>
-<p><b>dead_by_end</b> is an online gamer who has played a range of games across different genres. The player previously used the username <b>Endassuu</b> and has since become especially interested in horror games.</p>
-<h2 id="gaming">Gaming history</h2>
-<p>Earlier gaming interests included <b>Roblox</b>, <b>Minecraft</b>, and <b>Terraria</b>. These games cover a mix of user-created experiences, sandbox building, exploration, and adventure.</p>
-<h2 id="now">Current interests</h2>
-<p>Today, dead_by_end mainly plays horror games. One of the main games of interest is <b>Dead by Daylight</b>, an asymmetrical multiplayer horror game.</p>
-<h2 id="names">Usernames</h2>
-<ul><li><b>Current username:</b> dead_by_end</li><li><b>Former username:</b> Endassuu</li></ul>
-</article>
-<aside class="infobox">
-<h3>Player information</h3>
-<div class="avatar">DBE</div>
-<table>
-<tr><th>Username</th><td>dead_by_end</td></tr>
-<tr><th>Former name</th><td>Endassuu</td></tr>
-<tr><th>Known for</th><td>Gaming</td></tr>
-<tr><th>Past games</th><td>Roblox, Minecraft, Terraria</td></tr>
-<tr><th>Main genre</th><td>Horror</td></tr>
-<tr><th>Notable game</th><td>Dead by Daylight</td></tr>
-</table>
-</aside>
-</div>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div><div class="eyebrow">THE UNOFFICIAL FAN HUB</div><h1>DEAD BY<br><span>END.</span></h1>
+    <p>Your place for everything dead_by_end. Catch the streams, find the socials, and keep up with the community.</p>
+    <div class="actions"><a class="button" href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">▶ Visit Twitch</a><a class="button secondary" href="#hub">Explore the hub ↓</a></div>
+  </div>
+  <div class="status-card"><div class="status-top"><span class="eyebrow">STREAM STATUS</span><span class="pill">CHECK TWITCH</span></div>
+    <a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener" class="stream-preview"><div><div class="play">▶</div><strong>dead_by_end</strong><small>Open the Twitch channel to see if the stream is live.</small></div></a>
+    <div class="status-foot"><span>TWITCH CHANNEL</span><a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">twitch.tv/dead_by_end ↗</a></div>
+  </div>
+</div></section>
+<section class="section" id="hub"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">EXPLORE</div><h2>The hub</h2></div><p>Everything in one place.</p></div>
+  <div class="grid3">
+    <article class="tile"><div class="icon">📺</div><h3>Watch live</h3><p>Head straight to the official Twitch channel for streams and VODs.</p><a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Open Twitch ↗</a></article>
+    <article class="tile"><div class="icon">🎬</div><h3>Clips & highlights</h3><p>Find memorable moments and highlights from the channel.</p><a href="https://www.twitch.tv/dead_by_end/clips" target="_blank" rel="noopener">Browse clips ↗</a></article>
+    <article class="tile"><div class="icon">💬</div><h3>Community</h3><p>Join the conversation in Twitch chat while the stream is on.</p><a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Join the chat ↗</a></article>
+  </div>
+</div></section>
+<section class="section" id="about"><div class="wrap about">
+  <div class="about-art"><span>DBE</span></div>
+  <div class="about-copy"><div class="eyebrow">WHO IS DEAD_BY_END?</div><h2>More than a stream.</h2>
+    <p>This fan-made page is a central spot for the dead_by_end community. Check the Twitch channel for the latest stream schedule, games, clips and updates. This site is independent and is not an official Twitch property.</p>
+    <div class="socials"><a href="https://www.twitch.tv/dead_by_end" target="_blank" rel="noopener">Twitch ↗</a><a href="https://www.twitch.tv/dead_by_end/videos" target="_blank" rel="noopener">Videos ↗</a><a href="https://www.twitch.tv/dead_by_end/clips" target="_blank" rel="noopener">Clips ↗</a></div>
+  </div>
+</div></section>
+<section class="section" id="faq"><div class="wrap"><div class="eyebrow">GOOD TO KNOW</div><h2>FAQ</h2><div class="faq">
+  <details><summary>Is this the official dead_by_end website?</summary><p>No. This is an unofficial fan-made hub. The official channel is <a href="https://www.twitch.tv/dead_by_end">twitch.tv/dead_by_end</a>.</p></details>
+  <details><summary>How do I know when the stream is live?</summary><p>Use the Watch Twitch link. Twitch shows the current live status and stream information directly on the channel.</p></details>
+  <details><summary>Where can I find past streams?</summary><p>Open the Videos tab on the Twitch channel to browse available past broadcasts and uploads.</p></details>
+</div></div></section>
 </main>
-<footer>WikiWorld is an unofficial fan-made page. Information may be updated as new details are provided.</footer>
-</body>
-</html>
+<footer><div class="wrap foot"><span><strong>DEAD BY END</strong> · Unofficial fan hub</span><span>Not affiliated with Twitch. © <span id="year"></span></span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
