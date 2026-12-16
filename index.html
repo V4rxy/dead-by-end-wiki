@@ -68,6 +68,14 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
   .tool h3 { margin: 0 0 6px; font-size: 17px; }
   .tool p { margin: 0; color: var(--muted); font-size: 14px; }
+  .twitch-chat-card { min-width: 0; }
+  .twitch-chat-frame {
+    display: block; width: 100%; height: 340px; margin-top: 12px;
+    border: 1px solid #3a3346; border-radius: 10px; background: #0c0b10;
+  }
+  @media (max-width: 600px) {
+    .twitch-chat-frame { height: 420px; }
+  }
   .timeline { border-left: 2px solid #3a3346; padding-left: 18px; }
   .event { margin-bottom: 18px; position: relative; }
   .event::before {
@@ -222,6 +230,17 @@
         <button class="btn" id="spamBtn" type="button">Send next number</button>
         <p id="spamCount" style="margin-top:10px;color:var(--text);font-weight:700">Loading count…</p>
         <p id="chatBotStatus" role="status" style="color:var(--muted);margin:6px 0 0">Ready.</p>
+      </div>
+      <div class="card tool twitch-chat-card">
+        <h3>Live Twitch chat</h3>
+        <p>Chat with dead_by_end while watching the stream.</p>
+        <iframe
+          class="twitch-chat-frame"
+          src="https://www.twitch.tv/embed/dead_by_end/chat?parent=deadbyend.run.place&darkpopout"
+          title="dead_by_end Twitch chat"
+          loading="lazy"
+          allow="autoplay"
+        ></iframe>
       </div>
       <div class="card tool">
         <h3>Fan pictures</h3>
