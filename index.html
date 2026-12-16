@@ -115,6 +115,28 @@
   .btn[hidden] { display: none !important; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .tool { min-width: 0; }
+
+  /* Clip roulette case-style frame inspired by OhnyFans */
+  .clip-roulette-card {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgba(178, 157, 255, .48);
+    border-radius: 18px;
+    background:
+      linear-gradient(145deg, rgba(30, 25, 48, .98), rgba(12, 13, 22, .99)) padding-box,
+      linear-gradient(135deg, #a78bfa, #51416f 42%, #292638 72%, #8b5cf6) border-box;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, .10), 0 14px 42px rgba(0, 0, 0, .32), inset 0 1px rgba(255, 255, 255, .045);
+  }
+  .clip-roulette-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(190, 174, 255, .13);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .clip-roulette-card h3 { letter-spacing: .02em; }
   .tool h3 { margin: 0 0 8px; font-size: 17px; }
   .tool p { margin: 0; color: var(--muted); font-size: 13px; }
   .twitch-chat-card { min-width: 0; }
