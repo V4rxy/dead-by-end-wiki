@@ -346,12 +346,12 @@
     </div>
     <div class="card tool" style="margin-top:16px">
       <h3>Random dead_by_end clips</h3>
-      <p>Get a random Twitch clip or the featured MP4.</p>
+      <p>Get a random clip.</p>
       <button class="btn" id="randomClipBtn" type="button">Get random clip</button>
       <p id="randomClipStatus" role="status" style="margin-top:10px;color:var(--muted)">Press the button to load a random clip.</p>
       <div id="randomClipPlayer" style="display:none;margin-top:12px">
         <iframe id="randomClipFrame" title="Random dead_by_end Twitch clip" width="100%" height="260" frameborder="0" allowfullscreen scrolling="no" style="display:none;border:0;border-radius:12px"></iframe>
-        <video id="randomClipVideo" title="dead_by_end featured MP4" controls playsinline preload="metadata" width="100%" style="display:none;max-height:460px;background:#000;border-radius:12px"></video>
+        <video id="randomClipVideo" title="dead_by_end featured clip" controls playsinline preload="metadata" width="100%" style="display:none;max-height:460px;background:#000;border-radius:12px"></video>
         <p id="randomClipTitle" style="color:var(--text);font-weight:700;margin:8px 0 0"></p>
       </div>
     </div>
@@ -510,7 +510,7 @@
         randomClipVideo.src = featuredMp4Url;
         randomClipVideo.style.display = 'block';
         randomClipTitle.textContent = 'Featured dead_by_end clip';
-        randomClipStatus.textContent = 'Your random pick is the featured MP4.';
+        randomClipStatus.textContent = 'Clip loaded.';
         randomClipPlayer.style.display = 'block';
         await randomClipVideo.play().catch(() => {});
       } else {
