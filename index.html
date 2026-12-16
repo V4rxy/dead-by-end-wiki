@@ -5,16 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Is dead_by_end live right now? · Fan Hub</title>
 <meta name="description" content="dead_by_end: live status, tournaments, history, glossary, tools and community gallery.">
-<script>
-  // Pick a fresh random photo for the browser tab icon on each page load.
-  (() => {
-    const icon = document.createElement("link");
-    icon.rel = "icon";
-    icon.type = "image/jpeg";
-    icon.href = "https://picsum.photos/64/64?random=" + Math.random().toString(36).slice(2);
-    document.head.appendChild(icon);
-  })();
-</script>
+<!-- The favicon is selected from approved community gallery images after the gallery loads. -->
 <style>
   :root {
     --bg: #0c0b10;
@@ -344,11 +335,29 @@
   const adminMessage = document.getElementById('adminMessage');
   const pendingPictures = document.getElementById('pendingPictures');
 
+  function setRandomGalleryFavicon(pictures) {
+    const approvedImages = (pictures || []).filter(pic =>
+      pic && pic.type !== 'video' && typeof pic.url === 'string' && /^https:\/\//i.test(pic.url)
+    );
+    if (!approvedImages.length) return;
+
+    const selected = approvedImages[Math.floor(Math.random() * approvedImages.length)];
+    let icon = document.querySelector('link[rel~="icon"]');
+    if (!icon) {
+      icon = document.createElement('link');
+      icon.rel = 'icon';
+      document.head.appendChild(icon);
+    }
+    icon.removeAttribute('type');
+    icon.href = selected.url;
+  }
+
   async function loadFanGallery() {
     try {
       const res = await fetch(FAN_API_URL + '/gallery', { cache: 'no-store' });
       if (!res.ok) throw new Error('Gallery unavailable');
       const data = await res.json();
+      setRandomGalleryFavicon(data.pictures);
       fanGallery.replaceChildren();
       if (!data.pictures || data.pictures.length === 0) {
         fanGallery.innerHTML = '<p style="color:var(--muted)">No approved pictures yet. Be the first to submit one!</p>';
