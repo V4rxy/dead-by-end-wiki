@@ -62,6 +62,13 @@
     background: linear-gradient(140deg, var(--purple), var(--blood));
     box-shadow: 0 7px 24px rgba(139,92,246,.25);
   }
+  .brand.has-fan-icon::before { display: none; }
+  .brand-fan-icon {
+    display: none; width: 34px; height: 34px; flex: 0 0 34px;
+    object-fit: cover; border-radius: 11px; border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 7px 24px rgba(139,92,246,.25);
+  }
+  .brand.has-fan-icon .brand-fan-icon { display: block; }
   nav { display: flex; align-items: center; gap: 5px; overflow-x: auto; }
   nav a { color: var(--muted); font-size: 13px; font-weight: 650; padding: 9px 11px; border-radius: 10px; white-space: nowrap; transition: .2s ease; }
   nav a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
@@ -213,7 +220,7 @@
 <body>
 
 <header>
-  <a class="brand" href="#status" aria-label="Dead by End home">DEAD_BY_END</a>
+  <a class="brand" href="#status" aria-label="Dead by End home"><img class="brand-fan-icon" id="brandFanIcon" alt=""><span>DEAD_BY_END</span></a>
   <nav aria-label="Main navigation">
     <a href="#status">Home</a>
     <a href="#glossary">Dead-pedia</a>
@@ -460,6 +467,13 @@
     }
     icon.removeAttribute('type');
     icon.href = selected.url;
+
+    const brand = document.querySelector('.brand');
+    const brandImage = document.getElementById('brandFanIcon');
+    if (brand && brandImage) {
+      brandImage.src = selected.url;
+      brand.classList.add('has-fan-icon');
+    }
   }
 
   async function loadFanGallery() {
