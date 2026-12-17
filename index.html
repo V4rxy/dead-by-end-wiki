@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Is dead_by_end live right now? · Fan Hub</title>
 <meta name="description" content="dead_by_end: live status, tournaments, history, glossary, tools and community gallery.">
-<!-- The favicon is selected from approved community gallery images after the gallery loads. -->
 <style>
   :root {
     color-scheme: dark;
@@ -116,8 +115,6 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .tool { min-width: 0; }
 
-  /* Clip roulette case-style frame inspired by OhnyFans */
-  /* The roulette frame hugs the clip player exactly: no card padding or extra space. */
   .clip-roulette-card {
     position: relative;
     isolation: isolate;
@@ -234,7 +231,6 @@
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
 
-  /* OhnyFans-inspired fan hub layout, adapted for DEAD_BY_END */
   .hero-intro { color: var(--muted); margin: -12px 0 22px; max-width: 700px; font-size: 15px; }
   .hero-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr); gap: 16px; align-items: stretch; }
   .hero-main { min-width: 0; padding: clamp(22px, 3vw, 34px); }
@@ -261,7 +257,6 @@
     .hero-chat .twitch-chat-frame { height: 420px; }
   }
 
-  /* Mobile layout fixes */
   @media (max-width: 600px) {
     html, body { width: 100%; max-width: 100%; overflow-x: clip; }
     header { position: relative; width: 100%; padding: 12px 15px; gap: 12px; }
@@ -504,7 +499,6 @@
 </footer>
 
 <script>
-  // Set this to your deployed Cloudflare Worker URL after setup.
   const STATUS_API_URL = 'https://dead-by-end-live-checker.kayxz0000.workers.dev';
   const answer = document.getElementById('answer');
   const note = document.getElementById('answerNote');
@@ -575,7 +569,6 @@
     randomClipVideo.load();
 
     try {
-      // 5% chance to use the uploaded MP4; otherwise fetch a random Twitch clip.
       if (Math.random() < 0.05) {
         randomClipVideo.src = featuredMp4Url;
         randomClipVideo.style.display = 'block';
@@ -722,8 +715,6 @@
         const item = document.createElement('div');
         item.className = 'pending-item';
 
-        // Load a private preview using the admin token. The media itself
-        // remains in the pending R2 folder and is not publicly accessible.
         const preview = document.createElement(pic.type === 'video' ? 'video' : 'img');
         preview.alt = pic.filename;
         if (pic.type === 'video') {
@@ -788,7 +779,6 @@
     }
   });
 
-  // Show gallery delete controls as soon as the admin token is entered.
   document.getElementById('fanAdminToken').addEventListener('input', () => {
     loadFanGallery();
   });
@@ -796,7 +786,6 @@
   loadFanGallery();
 
 
-  // Tournament bracket: editing is authorized by the existing Worker admin token.
   const bracketEl = document.getElementById('tournamentBracket');
   const bracketMessage = document.getElementById('bracketMessage');
   const bracketToken = document.getElementById('bracketAdminToken');
@@ -811,7 +800,6 @@
   const bracketBuilder = document.getElementById('bracketBuilder');
   const bracketTeamCount = document.getElementById('bracketTeamCount');
   const showBracketResults = document.getElementById('showBracketResults');
-  // Always start with WIN / LOSE controls hidden after a page load or restore.
   showBracketResults.checked = false;
   window.addEventListener('pageshow', () => {
     showBracketResults.checked = false;
@@ -1049,7 +1037,6 @@
       Math.random() < 0.5 ? 'Killer' : 'Survivor';
   });
 
-  // Public Twitch number counter. The Worker owns the shared count.
   const chatBotStatus = document.getElementById('chatBotStatus');
   const spamCountEl = document.getElementById('spamCount');
   const sendNumberBtn = document.getElementById('spamBtn');
