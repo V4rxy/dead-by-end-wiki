@@ -217,15 +217,56 @@
   body.mini-games-only main { max-width: 900px; padding-top: 28px; }
   body.mini-games-only #mini-games .card { padding: clamp(18px, 4vw, 34px); }
   .skill-game { text-align: center; }
-  .skill-target { display: grid; place-items: center; width: min(100%, 300px); aspect-ratio: 1; margin: 24px auto; border-radius: 50%; border: 12px solid #343044; background: radial-gradient(circle, #171421 0 52%, #242033 53% 100%); box-shadow: 0 0 45px rgba(139,92,246,.12); }
-  .skill-target.ready { border-color: #8b5cf6; box-shadow: 0 0 35px rgba(139,92,246,.35); }
-  .skill-target.go { border-color: #39d98a; box-shadow: 0 0 45px rgba(57,217,138,.3); }
-  .skill-target.miss { border-color: #e13b58; }
-  .skill-target span { font-size: clamp(22px, 5vw, 34px); font-weight: 950; letter-spacing: .04em; }
+  .skill-dial-wrap { display: grid; place-items: center; padding: 12px 0 4px; }
+  .skill-dial {
+    position: relative; width: min(76vw, 330px); aspect-ratio: 1; border-radius: 50%;
+    border: 10px solid #363244;
+    background: radial-gradient(circle, #171521 0 54%, #242132 55% 68%, #12111a 69% 100%);
+    box-shadow: inset 0 0 35px #0009, 0 0 40px rgba(139,92,246,.12);
+    overflow: hidden;
+  }
+  .skill-dial::before {
+    content: ""; position: absolute; inset: 13px; border: 2px solid rgba(255,255,255,.09);
+    border-radius: 50%; pointer-events: none;
+  }
+  .skill-zone {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from -90deg, transparent 0deg 300deg, #e6bd4e 300deg 340deg, transparent 340deg 360deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 66%, #000 67% 76%, transparent 77%);
+    mask: radial-gradient(circle, transparent 0 66%, #000 67% 76%, transparent 77%);
+  }
+  .skill-dial.great .skill-zone {
+    background: conic-gradient(from -90deg, transparent 0deg 315deg, #43e28d 315deg 327deg, #e6bd4e 327deg 340deg, transparent 340deg 360deg);
+  }
+  .skill-needle {
+    position: absolute; z-index: 2; left: 50%; top: 12%; width: 4px; height: 38%;
+    margin-left: -2px; border-radius: 5px; background: #f5f2ff;
+    transform-origin: 50% 100%; transform: rotate(0deg);
+    filter: drop-shadow(0 0 5px rgba(255,255,255,.55));
+    opacity: 0;
+  }
+  .skill-dial.running .skill-needle { opacity: 1; animation: skill-rotate 1.8s linear infinite; }
+  @keyframes skill-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .skill-dial-center {
+    position: absolute; z-index: 3; left: 50%; top: 50%; width: 18px; height: 18px;
+    transform: translate(-50%,-50%); border-radius: 50%; background: #eeeafc;
+    border: 4px solid #71658f; box-shadow: 0 0 12px #000;
+  }
+  .skill-dial-label {
+    position: absolute; left: 0; right: 0; bottom: 22%; z-index: 4;
+    color: #d9d4eb; font-size: 13px; font-weight: 950; letter-spacing: .18em;
+    text-shadow: 0 2px 8px #000; pointer-events: none;
+  }
+  .skill-dial.success { border-color: #43d98a; box-shadow: 0 0 38px rgba(67,217,138,.25); }
+  .skill-dial.fail { border-color: #e13b58; box-shadow: 0 0 38px rgba(225,59,88,.22); }
+  .skill-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+  .skill-controls .btn { margin: 8px 0 0; min-width: 155px; }
+  .skill-key { margin-left: 6px; padding: 2px 6px; border: 1px solid #ffffff44; border-radius: 5px; font-size: 10px; }
   .game-stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
   .game-stat { min-width: 110px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-2); }
   .game-stat small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
   .game-stat strong { display: block; font-size: 24px; }
+  @media (prefers-reduced-motion: reduce) { .skill-dial.running .skill-needle { animation-duration: 3.6s; } }
   @media (max-width: 760px) {
     header { align-items: flex-start; flex-direction: column; gap: 10px; padding: 12px 18px; }
     nav { width: 100%; padding-bottom: 2px; }
@@ -471,12 +512,21 @@
   <section id="mini-games">
     <h2>Mini Games</h2>
     <div class="card skill-game">
-      <span class="eyebrow">DEAD BY DAYLIGHT</span>
+      <span class="eyebrow">DEAD BY DAYLIGHT · REACTION TRAINER</span>
       <h3 style="font-size:25px;margin:8px 0">Skill Check</h3>
-      <p id="skillMessage" style="color:var(--muted)">Press start. Hit the button when the skill check appears.</p>
-      <div class="skill-target" id="skillTarget"><span id="skillTargetText">READY?</span></div>
-      <button class="btn" id="skillStartBtn" type="button">Start game</button>
-      <button class="btn alt" id="skillHitBtn" type="button" disabled>HIT!</button>
+      <p id="skillMessage" style="color:var(--muted)">Start a check, then press SPACE or HIT when the needle enters the success zone.</p>
+      <div class="skill-dial-wrap">
+        <div class="skill-dial" id="skillTarget" aria-label="Skill check dial">
+          <div class="skill-zone"></div>
+          <div class="skill-dial-center"></div>
+          <div class="skill-needle" id="skillNeedle"></div>
+          <div class="skill-dial-label" id="skillTargetText">READY</div>
+        </div>
+      </div>
+      <div class="skill-controls">
+        <button class="btn" id="skillStartBtn" type="button">Start skill check</button>
+        <button class="btn alt" id="skillHitBtn" type="button" disabled>HIT! <span class="skill-key">SPACE</span></button>
+      </div>
       <div class="game-stats">
         <div class="game-stat"><small>Score</small><strong id="skillScore">0</strong></div>
         <div class="game-stat"><small>Best</small><strong id="skillBest">0</strong></div>
@@ -1082,60 +1132,66 @@
   let skillScore = 0;
   let skillBest = 0;
   let skillMisses = 0;
-  let skillTimer = null;
-  let skillActive = false;
-  let skillWaiting = false;
+  let skillRunning = false;
+  let skillStartedAt = 0;
+  const skillCycle = 1800;
+  const skillZoneStart = 300;
+  const skillZoneEnd = 340;
+  const skillGreatStart = 315;
+  const skillGreatEnd = 327;
 
-  function finishSkillCheck(success) {
-    clearTimeout(skillTimer);
-    skillActive = false;
-    skillWaiting = false;
+  function stopSkillCheck(success, angle) {
+    if (!skillRunning) return;
+    skillRunning = false;
+    skillTarget.classList.remove('running');
     skillHitBtn.disabled = true;
     skillStartBtn.disabled = false;
-    skillTarget.classList.remove('ready', 'go');
+    skillTarget.classList.remove('success', 'fail');
     if (success) {
       skillScore++;
       skillBest = Math.max(skillBest, skillScore);
-      skillTarget.classList.add('go');
-      skillTargetText.textContent = 'GREAT!';
-      skillMessage.textContent = 'Nice hit. Start the next skill check.';
+      skillTarget.classList.add('success');
+      const great = angle >= skillGreatStart && angle <= skillGreatEnd;
+      skillTargetText.textContent = great ? 'GREAT' : 'GOOD';
+      skillMessage.textContent = great ? 'Perfect timing. Keep the streak going.' : 'Good hit. Try for the smaller Great zone.';
     } else {
       skillScore = 0;
       skillMisses++;
-      skillTarget.classList.add('miss');
+      skillTarget.classList.add('fail');
       skillTargetText.textContent = 'MISS';
-      skillMessage.textContent = 'Missed it. Try again.';
+      skillMessage.textContent = 'You missed the success zone. Your streak has reset.';
     }
     skillScoreEl.textContent = skillScore;
     skillBestEl.textContent = skillBest;
     skillMissesEl.textContent = skillMisses;
   }
 
+  function hitSkillCheck() {
+    if (!skillRunning) return;
+    const elapsed = (performance.now() - skillStartedAt) % skillCycle;
+    const angle = (elapsed / skillCycle) * 360;
+    const success = angle >= skillZoneStart && angle <= skillZoneEnd;
+    stopSkillCheck(success, angle);
+  }
+
   skillStartBtn.addEventListener('click', () => {
-    clearTimeout(skillTimer);
-    skillActive = true;
-    skillWaiting = true;
+    skillRunning = true;
+    skillStartedAt = performance.now();
     skillStartBtn.disabled = true;
-    skillHitBtn.disabled = true;
-    skillTarget.classList.remove('go', 'miss');
-    skillTarget.classList.add('ready');
-    skillTargetText.textContent = 'WAIT...';
-    skillMessage.textContent = 'Wait for it...';
-    skillTimer = setTimeout(() => {
-      if (!skillActive) return;
-      skillWaiting = false;
-      skillHitBtn.disabled = false;
-      skillTarget.classList.remove('ready');
-      skillTarget.classList.add('go');
-      skillTargetText.textContent = 'HIT!';
-      skillMessage.textContent = 'NOW!';
-      skillTimer = setTimeout(() => finishSkillCheck(false), 700);
-    }, 1000 + Math.random() * 2500);
+    skillHitBtn.disabled = false;
+    skillTarget.classList.remove('success', 'fail');
+    skillTarget.classList.add('running');
+    skillTargetText.textContent = 'WAIT FOR IT';
+    skillMessage.textContent = 'The needle is moving. Hit inside the gold zone; the thin green slice is Great.';
+    skillHitBtn.focus();
   });
 
-  skillHitBtn.addEventListener('click', () => {
-    if (!skillActive || skillWaiting) return;
-    finishSkillCheck(true);
+  skillHitBtn.addEventListener('click', hitSkillCheck);
+  window.addEventListener('keydown', event => {
+    if (event.code === 'Space' && skillRunning && location.hash === '#mini-games') {
+      event.preventDefault();
+      hitSkillCheck();
+    }
   });
 
   const chatBotStatus = document.getElementById('chatBotStatus');
