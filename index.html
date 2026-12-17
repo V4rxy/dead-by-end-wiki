@@ -210,6 +210,22 @@
   body.tournament-only main > #tournaments { display: block; margin-top: 0; }
   body.tournament-only #tournaments h2 { font-size: clamp(28px, 5vw, 42px); margin-bottom: 18px; }
   body.tournament-only #tournaments .card { padding: clamp(14px, 3vw, 26px); }
+  body.mini-games-only header, body.mini-games-only footer { display: none; }
+  body:not(.mini-games-only) #mini-games { display: none; }
+  body.mini-games-only main > section { display: none; }
+  body.mini-games-only main > #mini-games { display: block; margin-top: 0; }
+  body.mini-games-only main { max-width: 900px; padding-top: 28px; }
+  body.mini-games-only #mini-games .card { padding: clamp(18px, 4vw, 34px); }
+  .skill-game { text-align: center; }
+  .skill-target { display: grid; place-items: center; width: min(100%, 300px); aspect-ratio: 1; margin: 24px auto; border-radius: 50%; border: 12px solid #343044; background: radial-gradient(circle, #171421 0 52%, #242033 53% 100%); box-shadow: 0 0 45px rgba(139,92,246,.12); }
+  .skill-target.ready { border-color: #8b5cf6; box-shadow: 0 0 35px rgba(139,92,246,.35); }
+  .skill-target.go { border-color: #39d98a; box-shadow: 0 0 45px rgba(57,217,138,.3); }
+  .skill-target.miss { border-color: #e13b58; }
+  .skill-target span { font-size: clamp(22px, 5vw, 34px); font-weight: 950; letter-spacing: .04em; }
+  .game-stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+  .game-stat { min-width: 110px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-2); }
+  .game-stat small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+  .game-stat strong { display: block; font-size: 24px; }
   @media (max-width: 760px) {
     header { align-items: flex-start; flex-direction: column; gap: 10px; padding: 12px 18px; }
     nav { width: 100%; padding-bottom: 2px; }
@@ -316,6 +332,7 @@
     <a href="#fan-gallery">Vault</a>
     <a href="#faq">FAQ</a>
     <a href="#tournaments">Tournament</a>
+    <a href="#mini-games">Mini Games</a>
   </nav>
 </header>
 
@@ -450,6 +467,23 @@
     </div>
   </section>
 
+
+  <section id="mini-games">
+    <h2>Mini Games</h2>
+    <div class="card skill-game">
+      <span class="eyebrow">DEAD BY DAYLIGHT</span>
+      <h3 style="font-size:25px;margin:8px 0">Skill Check</h3>
+      <p id="skillMessage" style="color:var(--muted)">Press start. Hit the button when the skill check appears.</p>
+      <div class="skill-target" id="skillTarget"><span id="skillTargetText">READY?</span></div>
+      <button class="btn" id="skillStartBtn" type="button">Start game</button>
+      <button class="btn alt" id="skillHitBtn" type="button" disabled>HIT!</button>
+      <div class="game-stats">
+        <div class="game-stat"><small>Score</small><strong id="skillScore">0</strong></div>
+        <div class="game-stat"><small>Best</small><strong id="skillBest">0</strong></div>
+        <div class="game-stat"><small>Misses</small><strong id="skillMisses">0</strong></div>
+      </div>
+    </div>
+  </section>
 
   <section id="fan-gallery">
     <h2>The community vault</h2>
@@ -1025,6 +1059,7 @@
 
   function applyTournamentRoute() {
     document.body.classList.toggle('tournament-only', location.hash === '#tournaments');
+    document.body.classList.toggle('mini-games-only', location.hash === '#mini-games');
   }
   window.addEventListener('hashchange', applyTournamentRoute);
   applyTournamentRoute();
@@ -1035,6 +1070,72 @@
   document.getElementById('flipBtn').addEventListener('click', () => {
     document.getElementById('flipResult').textContent =
       Math.random() < 0.5 ? 'Killer' : 'Survivor';
+  });
+  const skillTarget = document.getElementById('skillTarget');
+  const skillTargetText = document.getElementById('skillTargetText');
+  const skillMessage = document.getElementById('skillMessage');
+  const skillStartBtn = document.getElementById('skillStartBtn');
+  const skillHitBtn = document.getElementById('skillHitBtn');
+  const skillScoreEl = document.getElementById('skillScore');
+  const skillBestEl = document.getElementById('skillBest');
+  const skillMissesEl = document.getElementById('skillMisses');
+  let skillScore = 0;
+  let skillBest = 0;
+  let skillMisses = 0;
+  let skillTimer = null;
+  let skillActive = false;
+  let skillWaiting = false;
+
+  function finishSkillCheck(success) {
+    clearTimeout(skillTimer);
+    skillActive = false;
+    skillWaiting = false;
+    skillHitBtn.disabled = true;
+    skillStartBtn.disabled = false;
+    skillTarget.classList.remove('ready', 'go');
+    if (success) {
+      skillScore++;
+      skillBest = Math.max(skillBest, skillScore);
+      skillTarget.classList.add('go');
+      skillTargetText.textContent = 'GREAT!';
+      skillMessage.textContent = 'Nice hit. Start the next skill check.';
+    } else {
+      skillScore = 0;
+      skillMisses++;
+      skillTarget.classList.add('miss');
+      skillTargetText.textContent = 'MISS';
+      skillMessage.textContent = 'Missed it. Try again.';
+    }
+    skillScoreEl.textContent = skillScore;
+    skillBestEl.textContent = skillBest;
+    skillMissesEl.textContent = skillMisses;
+  }
+
+  skillStartBtn.addEventListener('click', () => {
+    clearTimeout(skillTimer);
+    skillActive = true;
+    skillWaiting = true;
+    skillStartBtn.disabled = true;
+    skillHitBtn.disabled = true;
+    skillTarget.classList.remove('go', 'miss');
+    skillTarget.classList.add('ready');
+    skillTargetText.textContent = 'WAIT...';
+    skillMessage.textContent = 'Wait for it...';
+    skillTimer = setTimeout(() => {
+      if (!skillActive) return;
+      skillWaiting = false;
+      skillHitBtn.disabled = false;
+      skillTarget.classList.remove('ready');
+      skillTarget.classList.add('go');
+      skillTargetText.textContent = 'HIT!';
+      skillMessage.textContent = 'NOW!';
+      skillTimer = setTimeout(() => finishSkillCheck(false), 700);
+    }, 1000 + Math.random() * 2500);
+  });
+
+  skillHitBtn.addEventListener('click', () => {
+    if (!skillActive || skillWaiting) return;
+    finishSkillCheck(true);
   });
 
   const chatBotStatus = document.getElementById('chatBotStatus');
