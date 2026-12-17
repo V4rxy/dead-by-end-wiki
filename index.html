@@ -1150,30 +1150,18 @@
       'deg, transparent ' + zoneEnd + 'deg 360deg)';
   }
 
-  function stopSkillCheck(success, angle) {
+  function stopSkillCheck() {
     if (!skillRunning) return;
     skillRunning = false;
     cancelAnimationFrame(skillFrame);
-    skillTarget.classList.remove('running');
+    skillTarget.classList.remove('running', 'success');
+    skillTarget.classList.add('fail');
     skillHitBtn.disabled = true;
     skillStartBtn.disabled = false;
-    skillTarget.classList.remove('success', 'fail');
-    if (success) {
-      skillScore++;
-      skillBest = Math.max(skillBest, skillScore);
-      skillTarget.classList.add('success');
-      const relativeAngle = (angle - skillZoneStart + 360) % 360;
-      const greatStart = (skillZoneWidth - skillGreatWidth) / 2;
-      const great = relativeAngle >= greatStart && relativeAngle <= greatStart + skillGreatWidth;
-      skillTargetText.textContent = great ? 'GREAT' : 'GOOD';
-      skillMessage.textContent = great ? 'Perfect timing. The white target will move next round.' : 'Good hit. The target moves for the next check.';
-    } else {
-      skillScore = 0;
-      skillMisses++;
-      skillTarget.classList.add('fail');
-      skillTargetText.textContent = 'MISS';
-      skillMessage.textContent = 'Missed! Your streak reset. Start again—the white target changes position each round.';
-    }
+    skillScore = 0;
+    skillMisses++;
+    skillTargetText.textContent = 'MISS';
+    skillMessage.textContent = 'Missed! Your streak reset. Press START to try again.';
     skillScoreEl.textContent = skillScore;
     skillBestEl.textContent = skillBest;
     skillMissesEl.textContent = skillMisses;
@@ -1182,12 +1170,8 @@
   function animateSkillNeedle(now) {
     if (!skillRunning) return;
     const elapsed = now - skillStartedAt;
-    const angle = (elapsed / skillCycle) * 360;
+    const angle = ((elapsed / skillCycle) * 360) % 360;
     skillNeedle.style.transform = 'rotate(' + angle + 'deg)';
-    if (elapsed >= skillCycle) {
-      stopSkillCheck(false, angle % 360);
-      return;
-    }
     skillFrame = requestAnimationFrame(animateSkillNeedle);
   }
 
@@ -1196,7 +1180,23 @@
     const elapsed = performance.now() - skillStartedAt;
     const angle = ((elapsed / skillCycle) * 360) % 360;
     const relativeAngle = (angle - skillZoneStart + 360) % 360;
-    stopSkillCheck(relativeAngle <= skillZoneWidth, angle);
+    if (relativeAngle <= skillZoneWidth) {
+      const greatStart = (skillZoneWidth - skillGreatWidth) / 2;
+      const great = relativeAngle >= greatStart && relativeAngle <= greatStart + skillGreatWidth;
+      skillScore++;
+      skillBest = Math.max(skillBest, skillScore);
+      skillTarget.classList.remove('fail');
+      skillTarget.classList.add('success');
+      skillTargetText.textContent = great ? 'GREAT' : 'GOOD';
+      skillMessage.textContent = great
+        ? 'Perfect timing! Keep going—the target moved.'
+        : 'Good hit! Keep going—the target moved.';
+      skillScoreEl.textContent = skillScore;
+      skillBestEl.textContent = skillBest;
+      moveSkillZone();
+    } else {
+      stopSkillCheck();
+    }
   }
 
   skillStartBtn.addEventListener('click', () => {
