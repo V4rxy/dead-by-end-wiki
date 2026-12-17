@@ -231,12 +231,9 @@
   }
   .skill-zone {
     position: absolute; inset: 0; border-radius: 50%;
-    background: conic-gradient(from -90deg, transparent 0deg 300deg, #e6bd4e 300deg 340deg, transparent 340deg 360deg);
+    background: conic-gradient(from -90deg, transparent 0deg 300deg, #fff 300deg 340deg, transparent 340deg 360deg);
     -webkit-mask: radial-gradient(circle, transparent 0 66%, #000 67% 76%, transparent 77%);
     mask: radial-gradient(circle, transparent 0 66%, #000 67% 76%, transparent 77%);
-  }
-  .skill-dial.great .skill-zone {
-    background: conic-gradient(from -90deg, transparent 0deg 315deg, #43e28d 315deg 327deg, #e6bd4e 327deg 340deg, transparent 340deg 360deg);
   }
   .skill-needle {
     position: absolute; z-index: 2; left: 50%; top: 12%; width: 4px; height: 38%;
@@ -245,8 +242,7 @@
     filter: drop-shadow(0 0 5px rgba(255,255,255,.55));
     opacity: 0;
   }
-  .skill-dial.running .skill-needle { opacity: 1; animation: skill-rotate 1.8s linear infinite; }
-  @keyframes skill-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .skill-dial.running .skill-needle { opacity: 1; }
   .skill-dial-center {
     position: absolute; z-index: 3; left: 50%; top: 50%; width: 18px; height: 18px;
     transform: translate(-50%,-50%); border-radius: 50%; background: #eeeafc;
@@ -1122,6 +1118,8 @@
       Math.random() < 0.5 ? 'Killer' : 'Survivor';
   });
   const skillTarget = document.getElementById('skillTarget');
+  const skillNeedle = document.getElementById('skillNeedle');
+  const skillZone = skillTarget.querySelector('.skill-zone');
   const skillTargetText = document.getElementById('skillTargetText');
   const skillMessage = document.getElementById('skillMessage');
   const skillStartBtn = document.getElementById('skillStartBtn');
@@ -1134,15 +1132,28 @@
   let skillMisses = 0;
   let skillRunning = false;
   let skillStartedAt = 0;
-  const skillCycle = 1800;
-  const skillZoneStart = 300;
-  const skillZoneEnd = 340;
-  const skillGreatStart = 315;
-  const skillGreatEnd = 327;
+  let skillZoneStart = 0;
+  let skillFrame = 0;
+  const skillCycle = 2200;
+  const skillZoneWidth = 40;
+  const skillGreatWidth = 12;
+
+  function moveSkillZone() {
+    skillZoneStart = 25 + Math.random() * 270;
+    const greatStart = skillZoneStart + (skillZoneWidth - skillGreatWidth) / 2;
+    const zoneEnd = skillZoneStart + skillZoneWidth;
+    skillZone.style.background = 'conic-gradient(from -90deg, transparent 0deg ' +
+      skillZoneStart + 'deg, #fff ' + skillZoneStart + 'deg ' +
+      greatStart + 'deg, #43e28d ' + greatStart + 'deg ' +
+      (greatStart + skillGreatWidth) + 'deg, #fff ' +
+      (greatStart + skillGreatWidth) + 'deg ' + zoneEnd +
+      'deg, transparent ' + zoneEnd + 'deg 360deg)';
+  }
 
   function stopSkillCheck(success, angle) {
     if (!skillRunning) return;
     skillRunning = false;
+    cancelAnimationFrame(skillFrame);
     skillTarget.classList.remove('running');
     skillHitBtn.disabled = true;
     skillStartBtn.disabled = false;
@@ -1151,30 +1162,46 @@
       skillScore++;
       skillBest = Math.max(skillBest, skillScore);
       skillTarget.classList.add('success');
-      const great = angle >= skillGreatStart && angle <= skillGreatEnd;
+      const relativeAngle = (angle - skillZoneStart + 360) % 360;
+      const greatStart = (skillZoneWidth - skillGreatWidth) / 2;
+      const great = relativeAngle >= greatStart && relativeAngle <= greatStart + skillGreatWidth;
       skillTargetText.textContent = great ? 'GREAT' : 'GOOD';
-      skillMessage.textContent = great ? 'Perfect timing. Keep the streak going.' : 'Good hit. Try for the smaller Great zone.';
+      skillMessage.textContent = great ? 'Perfect timing. The white target will move next round.' : 'Good hit. The target moves for the next check.';
     } else {
       skillScore = 0;
       skillMisses++;
       skillTarget.classList.add('fail');
       skillTargetText.textContent = 'MISS';
-      skillMessage.textContent = 'You missed the success zone. Your streak has reset.';
+      skillMessage.textContent = 'Missed! Your streak reset. Start again—the white target changes position each round.';
     }
     skillScoreEl.textContent = skillScore;
     skillBestEl.textContent = skillBest;
     skillMissesEl.textContent = skillMisses;
   }
 
+  function animateSkillNeedle(now) {
+    if (!skillRunning) return;
+    const elapsed = now - skillStartedAt;
+    const angle = (elapsed / skillCycle) * 360;
+    skillNeedle.style.transform = 'rotate(' + angle + 'deg)';
+    if (elapsed >= skillCycle) {
+      stopSkillCheck(false, angle % 360);
+      return;
+    }
+    skillFrame = requestAnimationFrame(animateSkillNeedle);
+  }
+
   function hitSkillCheck() {
     if (!skillRunning) return;
-    const elapsed = (performance.now() - skillStartedAt) % skillCycle;
-    const angle = (elapsed / skillCycle) * 360;
-    const success = angle >= skillZoneStart && angle <= skillZoneEnd;
-    stopSkillCheck(success, angle);
+    const elapsed = performance.now() - skillStartedAt;
+    const angle = ((elapsed / skillCycle) * 360) % 360;
+    const relativeAngle = (angle - skillZoneStart + 360) % 360;
+    stopSkillCheck(relativeAngle <= skillZoneWidth, angle);
   }
 
   skillStartBtn.addEventListener('click', () => {
+    if (skillRunning) return;
+    moveSkillZone();
     skillRunning = true;
     skillStartedAt = performance.now();
     skillStartBtn.disabled = true;
@@ -1182,8 +1209,8 @@
     skillTarget.classList.remove('success', 'fail');
     skillTarget.classList.add('running');
     skillTargetText.textContent = 'WAIT FOR IT';
-    skillMessage.textContent = 'The needle is moving. Hit inside the gold zone; the thin green slice is Great.';
-    skillHitBtn.focus();
+    skillMessage.textContent = 'Press SPACE or HIT when the needle reaches the moving white zone. Green is GREAT.';
+    skillFrame = requestAnimationFrame(animateSkillNeedle);
   });
 
   skillHitBtn.addEventListener('click', hitSkillCheck);
