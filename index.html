@@ -231,7 +231,7 @@
   }
   .skill-zone {
     position: absolute; inset: 0; border-radius: 50%;
-    background: conic-gradient(from -90deg, transparent 0deg 300deg, #fff 300deg 340deg, transparent 340deg 360deg);
+    background: conic-gradient(from 0deg, transparent 0deg 300deg, #fff 300deg 340deg, transparent 340deg 360deg);
     -webkit-mask: radial-gradient(circle, transparent 0 66%, #000 67% 76%, transparent 77%);
     mask: radial-gradient(circle, transparent 0 66%, #000 67% 76%, transparent 77%);
   }
@@ -1142,7 +1142,7 @@
     skillZoneStart = 25 + Math.random() * 270;
     const greatStart = skillZoneStart + (skillZoneWidth - skillGreatWidth) / 2;
     const zoneEnd = skillZoneStart + skillZoneWidth;
-    skillZone.style.background = 'conic-gradient(from -90deg, transparent 0deg ' +
+    skillZone.style.background = 'conic-gradient(from 0deg, transparent 0deg ' +
       skillZoneStart + 'deg, #fff ' + skillZoneStart + 'deg ' +
       greatStart + 'deg, #43e28d ' + greatStart + 'deg ' +
       (greatStart + skillGreatWidth) + 'deg, #fff ' +
