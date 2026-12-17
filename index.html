@@ -1134,9 +1134,11 @@
   let skillStartedAt = 0;
   let skillZoneStart = 0;
   let skillFrame = 0;
-  const skillCycle = 2200;
-  const skillZoneWidth = 40;
-  const skillGreatWidth = 12;
+  let skillAngle = 0;
+  let skillDirection = 1;
+  const skillCycle = 1450;
+  const skillZoneWidth = 30;
+  const skillGreatWidth = 8;
 
   function moveSkillZone() {
     skillZoneStart = 25 + Math.random() * 270;
@@ -1170,15 +1172,16 @@
   function animateSkillNeedle(now) {
     if (!skillRunning) return;
     const elapsed = now - skillStartedAt;
-    const angle = ((elapsed / skillCycle) * 360) % 360;
+    const angle = (skillAngle + skillDirection * (elapsed / skillCycle) * 360 + 360) % 360;
     skillNeedle.style.transform = 'rotate(' + angle + 'deg)';
     skillFrame = requestAnimationFrame(animateSkillNeedle);
   }
 
   function hitSkillCheck() {
     if (!skillRunning) return;
-    const elapsed = performance.now() - skillStartedAt;
-    const angle = ((elapsed / skillCycle) * 360) % 360;
+    const now = performance.now();
+    const elapsed = now - skillStartedAt;
+    const angle = (skillAngle + skillDirection * (elapsed / skillCycle) * 360 + 360) % 360;
     const relativeAngle = (angle - skillZoneStart + 360) % 360;
     if (relativeAngle <= skillZoneWidth) {
       const greatStart = (skillZoneWidth - skillGreatWidth) / 2;
@@ -1193,6 +1196,10 @@
         : 'Good hit! Keep going—the target moved.';
       skillScoreEl.textContent = skillScore;
       skillBestEl.textContent = skillBest;
+      // Keep the needle continuous, but reverse its direction after every hit.
+      skillAngle = angle;
+      skillDirection *= -1;
+      skillStartedAt = now;
       moveSkillZone();
     } else {
       stopSkillCheck();
@@ -1203,6 +1210,8 @@
     if (skillRunning) return;
     moveSkillZone();
     skillRunning = true;
+    skillAngle = 0;
+    skillDirection = 1;
     skillStartedAt = performance.now();
     skillStartBtn.disabled = true;
     skillHitBtn.disabled = false;
