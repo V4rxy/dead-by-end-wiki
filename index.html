@@ -1224,9 +1224,13 @@
 
   skillHitBtn.addEventListener('click', hitSkillCheck);
   window.addEventListener('keydown', event => {
-    if (event.code === 'Space' && skillRunning && location.hash === '#mini-games') {
+    if (event.code === 'Space' && location.hash === '#mini-games') {
       event.preventDefault();
-      hitSkillCheck();
+      if (!skillRunning) {
+        skillStartBtn.click();
+      } else {
+        hitSkillCheck();
+      }
     }
   });
 
