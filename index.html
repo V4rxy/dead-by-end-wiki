@@ -2802,7 +2802,7 @@
     });
   }
   let fogDeck = [], fogIndex = 0, fogDepth = 0, fogSeconds = 25, fogClock = null, fogLocked = true;
-  let fogFoundAnswers = new Set(), fogPromptPoints = 0, fogTotalAnswers = 0, fogImpactTimer = null, fogAdvanceBusy = false;
+  let fogFoundAnswers = new Set(), fogPromptPoints = 0, fogTotalAnswers = 0, fogImpactTimer = null, fogNextTimer = null, fogAdvanceBusy = false;
   function fogNormalize(value) {
     return String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
       .replace(/&/g,' and ').replace(/['’]/g,'')
@@ -2871,12 +2871,14 @@
   }
   function fogEndRound(message, good) {
     clearInterval(fogClock); fogClock = null; fogLocked = true;
+    clearTimeout(fogNextTimer); fogNextTimer = null;
     fogInput.disabled = true; fogSubmit.disabled = true;
     fogGameplay.classList.remove('time-critical');
     const clockCell = document.querySelector('.fog-clock-cell');
     if (clockCell) clockCell.classList.remove('is-urgent');
     fogFeedback.textContent = message;
     fogFeedback.className = 'guess-feedback ' + (good ? 'good' : 'bad');
+    fogNext.disabled = false;
     fogNext.innerHTML = 'NEXT QUESTION <b>↓</b>';
     fogNext.hidden = false; fogStart.hidden = true;
   }
@@ -2907,6 +2909,12 @@
   }
   function fogLoadPrompt() {
     clearInterval(fogClock); fogClock = null;
+    clearTimeout(fogNextTimer); fogNextTimer = null;
+    clearTimeout(fogImpactTimer); fogImpactTimer = null;
+    fogOcean.classList.remove('swarm-burst','answer-impact','dive-transition');
+    const oldConsole = fogGameplay.querySelector('.fog-question-console');
+    if (oldConsole) oldConsole.classList.remove('fog-correct-hit');
+    fogNext.disabled = false;
     if (fogIndex >= fogDeck.length) {
       fogLocked = true;
       fogInput.value = ''; fogInput.disabled = true; fogSubmit.disabled = true;
@@ -2920,7 +2928,7 @@
       fogGameplay.classList.remove('time-critical');
       const clockCell = document.querySelector('.fog-clock-cell');
       if (clockCell) clockCell.classList.remove('is-urgent');
-      fogNext.hidden = true; fogStart.hidden = false; fogStart.textContent = 'DIVE AGAIN ↻';
+      fogNext.hidden = true; fogNext.disabled = false; fogStart.hidden = false; fogStart.textContent = 'DIVE AGAIN ↻';
       fogTierEl.textContent = 'FINAL DEPTH · ' + fogDepth.toLocaleString() + ' METRES';
       if (fogAnswerHint) fogAnswerHint.textContent = fogTotalAnswers + ' UNIQUE ANSWERS';
       return;
@@ -3003,7 +3011,7 @@
     fogOcean.style.setProperty('--fog-scene-saturation', Math.max(.58, 1 - clearedCount * .055).toFixed(3));
     fogOcean.style.setProperty('--fog-darkness', Math.min(.78, .20 + clearedCount * .075).toFixed(3));
 
-    // Re-trigger the reward animation cleanly for every cleared prompt.
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const consolePanel = fogGameplay.querySelector('.fog-question-console');
     if (consolePanel) {
       consolePanel.classList.remove('fog-correct-hit');
@@ -3014,17 +3022,29 @@
     fogImpactTimer = window.setTimeout(() => {
       fogOcean.classList.remove('swarm-burst','answer-impact','dive-transition');
       if (consolePanel) consolePanel.classList.remove('fog-correct-hit');
-    }, 2250);
+    }, reducedMotion ? 40 : 2200);
 
     fogProgress.style.width = ((fogIndex + 1) / 7 * 100) + '%';
     fogTierEl.textContent = fogTierNames[points] + ' · +' + metres + ' METRES';
     if (fogAnswerHint) fogAnswerHint.textContent = '1 ANSWER · ROUND CLEARED';
     fogTimerEl.textContent = 'CLEARED';
-    fogNext.innerHTML = 'NEXT QUESTION <b>↓</b>';
     fogEndRound('CORRECT: ' + entry.name + ' · +' + metres + ' METRES. ROUND CLEARED.', true);
+    if (reducedMotion) {
+      fogNext.disabled = false;
+    } else {
+      fogNext.disabled = true;
+      fogNext.innerHTML = 'DESCENDING... <b>↓</b>';
+      fogNextTimer = window.setTimeout(() => {
+        fogNextTimer = null;
+        if (fogLocked && fogIndex < fogDeck.length) {
+          fogNext.disabled = false;
+          fogNext.innerHTML = 'NEXT QUESTION <b>↓</b>';
+        }
+      }, 2200);
+    }
   });
   fogNext.addEventListener('click', () => {
-    if (fogAdvanceBusy || fogNext.hidden) return;
+    if (fogAdvanceBusy || fogNext.hidden || fogNext.disabled) return;
     fogAdvanceBusy = true;
     fogIndex++;
     fogLoadPrompt();
@@ -3047,11 +3067,20 @@
   function fogChooseDeck() {
     const key = 'deadByEndFogRecentPromptsV3';
     let recent = [];
-    try { recent = JSON.parse(localStorage.getItem(key) || '[]'); } catch { recent = []; }
-    let available = fogPrompts.filter(prompt => !recent.includes(prompt.q));
-    if (available.length < 7) { recent = []; available = [...fogPrompts]; }
+    try {
+      const stored = JSON.parse(localStorage.getItem(key) || '[]');
+      recent = Array.isArray(stored) ? stored.filter(v => typeof v === 'string' && v.length <= 180).slice(-18) : [];
+    } catch { recent = []; }
+    const validPrompts = fogPrompts.filter(prompt =>
+      prompt && typeof prompt.q === 'string' && prompt.q.trim() &&
+      prompt.a && typeof prompt.a === 'object' && !Array.isArray(prompt.a) &&
+      Object.keys(prompt.a).length > 0
+    );
+    let available = validPrompts.filter(prompt => !recent.includes(prompt.q));
+    if (available.length < 7) { recent = []; available = [...validPrompts]; }
     const deck = fogShuffle(available).slice(0, 7);
-    try { localStorage.setItem(key, JSON.stringify([...recent, ...deck.map(prompt => prompt.q)].slice(-18))); } catch {}
+    try { localStorage.setItem(key, JSON.stringify([...recent, ...deck.map(prompt => prompt.q)].slice(-18))); }
+    catch { /* Storage problems never prevent a round from starting. */ }
     return deck;
   }
   fogBegin.addEventListener('click', () => {
@@ -3077,15 +3106,23 @@
     }, 1120);
   });
   fogStart.addEventListener('click', () => {
-    clearInterval(fogClock); fogClock = null; clearTimeout(fogImpactTimer); fogImpactTimer = null;
+    clearInterval(fogClock); fogClock = null;
+    clearTimeout(fogImpactTimer); fogImpactTimer = null;
+    clearTimeout(fogNextTimer); fogNextTimer = null;
+    fogNext.disabled = false;
     fogDeck = fogChooseDeck();
     fogIndex = 0; fogDepth = 0; fogTotalAnswers = 0; fogFoundAnswers = new Set(); fogPromptPoints = 0;
     fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'THE SHALLOWS';
+    fogRoundEl.innerHTML = '1 <small>/ 7</small>';
+    fogProgress.style.width = '0%'; fogTierEl.textContent = 'RARITY = MORE DEPTH';
+    fogTimerEl.textContent = '25s';
+    if (fogAnswerHint) fogAnswerHint.textContent = '0 FOUND · KEEP GUESSING';
     fogOcean.classList.remove('deep-water','swarm-burst','answer-impact','dive-transition','depth-tier-1','depth-tier-2','depth-tier-3','depth-tier-4','depth-tier-5','depth-tier-6');
     fogOcean.removeAttribute('data-depth-tier'); fogGameplay.removeAttribute('data-depth-tier');
     fogOcean.style.removeProperty('--impact-power'); fogOcean.style.removeProperty('--impact-duration');
     fogOcean.style.removeProperty('--fog-background-from'); fogOcean.style.removeProperty('--fog-background-offset');
-    fogOcean.style.removeProperty('--fog-scene-brightness'); fogOcean.style.removeProperty('--fog-scene-saturation');
+    fogOcean.style.removeProperty('--fog-background-scale-from'); fogOcean.style.removeProperty('--fog-background-scale');
+    fogOcean.style.removeProperty('--fog-scene-brightness-from'); fogOcean.style.removeProperty('--fog-scene-brightness'); fogOcean.style.removeProperty('--fog-scene-saturation');
     fogOcean.style.removeProperty('--fog-darkness');
     fogOcean.classList.add('is-diving'); fogStart.hidden = true;
     fogStart.textContent = 'DIVE AGAIN ↻'; fogGameplay.classList.remove('time-critical');
