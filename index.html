@@ -360,6 +360,54 @@
   .mini-game-tab { border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:11px; padding:10px 15px; font-weight:800; cursor:pointer; }
   .mini-game-tab.active { color:#fff; border-color:#a78bfa; background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(225,59,88,.16)); }
   .mini-game-panel[hidden] { display:none !important; }
+  .fog-dive-game { position:relative; overflow:hidden; isolation:isolate; }
+  .fog-ocean { position:relative; height:230px; max-width:760px; margin:18px auto 22px; overflow:hidden; border:1px solid #315568; border-radius:16px; background:linear-gradient(180deg,#153d51 0%,#0c293b 38%,#071925 72%,#030b12 100%); box-shadow:inset 0 0 65px #0009; }
+  .fog-light { position:absolute; inset:-35% 15% auto; height:190px; background:radial-gradient(ellipse,#8ce9ef42,transparent 68%); filter:blur(9px); animation:fogLightPulse 4s ease-in-out infinite alternate; }
+  .fog-sonar { position:absolute; width:160px; height:160px; left:50%; top:48%; border:1px solid #8be6ee30; border-radius:50%; transform:translate(-50%,-50%); animation:fogSonar 4s ease-out infinite; }
+  .fog-krill-cloud { position:absolute; inset:0; }
+  .fog-krill-cloud span { position:absolute; left:-12%; top:var(--y); font-size:var(--size); opacity:.8; filter:drop-shadow(0 0 7px #8defff88); animation:fogSwim var(--duration) linear var(--delay) infinite; }
+  .fog-krill-cloud span:nth-child(1){--y:12%;--size:18px;--duration:10s;--delay:-2s}
+  .fog-krill-cloud span:nth-child(2){--y:23%;--size:25px;--duration:13s;--delay:-8s}
+  .fog-krill-cloud span:nth-child(3){--y:37%;--size:15px;--duration:9s;--delay:-4s}
+  .fog-krill-cloud span:nth-child(4){--y:55%;--size:22px;--duration:12s;--delay:-10s}
+  .fog-krill-cloud span:nth-child(5){--y:70%;--size:17px;--duration:11s;--delay:-6s}
+  .fog-krill-cloud span:nth-child(6){--y:82%;--size:24px;--duration:14s;--delay:-3s}
+  .fog-krill-cloud span:nth-child(7){--y:17%;--size:13px;--duration:8s;--delay:-7s}
+  .fog-krill-cloud span:nth-child(8){--y:31%;--size:20px;--duration:15s;--delay:-12s}
+  .fog-krill-cloud span:nth-child(9){--y:47%;--size:26px;--duration:12s;--delay:-5s}
+  .fog-krill-cloud span:nth-child(10){--y:63%;--size:14px;--duration:9s;--delay:-1s}
+  .fog-krill-cloud span:nth-child(11){--y:76%;--size:20px;--duration:13s;--delay:-9s}
+  .fog-krill-cloud span:nth-child(12){--y:91%;--size:15px;--duration:10s;--delay:-4s}
+  .fog-krill-cloud span:nth-child(13){--y:8%;--size:21px;--duration:14s;--delay:-11s}
+  .fog-krill-cloud span:nth-child(14){--y:28%;--size:16px;--duration:11s;--delay:-3s}
+  .fog-krill-cloud span:nth-child(15){--y:43%;--size:19px;--duration:8s;--delay:-6s}
+  .fog-krill-cloud span:nth-child(16){--y:59%;--size:23px;--duration:15s;--delay:-13s}
+  .fog-krill-cloud span:nth-child(17){--y:73%;--size:14px;--duration:10s;--delay:-7s}
+  .fog-krill-cloud span:nth-child(18){--y:87%;--size:22px;--duration:12s;--delay:-2s}
+  .fog-krill-cloud span:nth-child(19){--y:19%;--size:17px;--duration:13s;--delay:-10s}
+  .fog-krill-cloud span:nth-child(20){--y:39%;--size:24px;--duration:9s;--delay:-5s}
+  .fog-krill-cloud span:nth-child(21){--y:67%;--size:18px;--duration:14s;--delay:-8s}
+  .fog-krill-cloud span:nth-child(22){--y:94%;--size:13px;--duration:11s;--delay:-1s}
+  .fog-krill-cloud span:nth-child(23){--y:49%;--size:15px;--duration:10s;--delay:-12s}
+  .fog-krill-cloud span:nth-child(24){--y:4%;--size:19px;--duration:12s;--delay:-6s}
+  .fog-bubbles i { position:absolute; bottom:-18px; left:var(--x); width:var(--b); height:var(--b); border:1px solid #c6f7ff70; border-radius:50%; animation:fogBubble var(--t) linear var(--d) infinite; }
+  .fog-bubbles i:nth-child(1){--x:8%;--b:7px;--t:7s;--d:-2s}.fog-bubbles i:nth-child(2){--x:18%;--b:4px;--t:9s;--d:-6s}.fog-bubbles i:nth-child(3){--x:29%;--b:9px;--t:8s;--d:-4s}.fog-bubbles i:nth-child(4){--x:42%;--b:5px;--t:6s;--d:-1s}.fog-bubbles i:nth-child(5){--x:55%;--b:8px;--t:10s;--d:-8s}.fog-bubbles i:nth-child(6){--x:67%;--b:4px;--t:7s;--d:-3s}.fog-bubbles i:nth-child(7){--x:76%;--b:10px;--t:9s;--d:-5s}.fog-bubbles i:nth-child(8){--x:88%;--b:6px;--t:8s;--d:-7s}.fog-bubbles i:nth-child(9){--x:96%;--b:4px;--t:6s;--d:-2s}.fog-bubbles i:nth-child(10){--x:36%;--b:5px;--t:11s;--d:-9s}
+  .fog-ocean-label { position:absolute; z-index:2; left:0; right:0; top:50%; transform:translateY(-50%); display:grid; gap:5px; text-align:center; pointer-events:none; text-shadow:0 2px 12px #000; }
+  .fog-ocean-label b { color:#e4fbff; font-size:clamp(21px,4vw,32px); letter-spacing:.16em; }
+  .fog-ocean-label small { color:#a3d9e2; font-size:9px; letter-spacing:.3em; font-weight:900; }
+  .fog-seafloor { position:absolute; bottom:-34px; left:-5%; width:110%; height:65px; background:radial-gradient(ellipse at 50% 0%,#6b6856 0%,#272c2b 35%,transparent 72%); filter:blur(7px); opacity:.65; }
+  .fog-ocean.is-diving .fog-krill-cloud span { animation-duration:calc(var(--duration) * .45); }
+  .fog-ocean.swarm-burst .fog-krill-cloud span { animation-name:fogSwarmBurst; animation-duration:1.15s; animation-iteration-count:1; }
+  .fog-ocean.swarm-burst { animation:fogOceanPulse .9s ease-out; }
+  .fog-ocean.deep-water { background:linear-gradient(180deg,#123345 0%,#0a1c2a 45%,#03070d 100%); }
+  .fog-ocean.deep-water .fog-light { opacity:.3; }
+  @keyframes fogSwim { from{transform:translateX(0) translateY(0) rotate(0)} 25%{transform:translateX(28vw) translateY(-9px) rotate(8deg)} 60%{transform:translateX(68vw) translateY(8px) rotate(-6deg)} to{transform:translateX(115vw) translateY(-3px) rotate(0)} }
+  @keyframes fogSwarmBurst { 0%{transform:translate(0,0) scale(.6);opacity:.25} 45%{opacity:1} 100%{transform:translate(45vw,-65px) scale(1.7);opacity:0} }
+  @keyframes fogBubble { from{transform:translateY(0) scale(.6);opacity:0} 15%{opacity:.7} to{transform:translateY(-260px) scale(1.25);opacity:0} }
+  @keyframes fogSonar { from{transform:translate(-50%,-50%) scale(.35);opacity:.7} to{transform:translate(-50%,-50%) scale(2.1);opacity:0} }
+  @keyframes fogLightPulse { from{opacity:.45} to{opacity:1} }
+  @keyframes fogOceanPulse { 0%{filter:brightness(1)} 45%{filter:brightness(1.65)} 100%{filter:brightness(1)} }
+  @media(prefers-reduced-motion:reduce) { .fog-krill-cloud span,.fog-bubbles i,.fog-sonar,.fog-light,.fog-ocean.swarm-burst { animation:none !important; } }
   .fog-dive-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; max-width:620px; margin:18px auto 12px; }
   .fog-dive-stats .game-stat { padding:11px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); }
   .fog-progress { height:7px; max-width:620px; margin:0 auto 18px; overflow:hidden; border-radius:20px; background:var(--surface-3); }
@@ -728,6 +776,18 @@
         <span class="eyebrow">DEAD BY DAYLIGHT · RARE ANSWER CHALLENGE</span>
         <h3>The Fog Dive</h3>
         <p class="guess-intro">7 prompts. 25 seconds each. Give a correct answer that other players might not think of. Rarer answers earn more depth.</p>
+        <div class="fog-ocean" id="fogOcean" aria-hidden="true">
+          <div class="fog-light"></div><div class="fog-sonar"></div>
+          <div class="fog-krill-cloud" id="fogKrillCloud">
+            <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+            <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+            <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+            <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+          </div>
+          <div class="fog-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fog-ocean-label"><b id="fogOceanDepth">SURFACE</b><small>THE ENTITY'S ABYSS</small></div>
+          <div class="fog-seafloor"></div>
+        </div>
         <div class="fog-dive-stats">
           <div class="game-stat"><small>Depth</small><strong id="fogDepth">0 m</strong></div>
           <div class="game-stat"><small>Prompt</small><strong id="fogRound">0 / 7</strong></div>
@@ -1522,18 +1582,18 @@
 
   // The Fog Dive: original rare-answer trivia inspired by the format of daily dive games.
   const fogPrompts = [
-    {q:'Name a Dead by Daylight survivor.',a:{'dwight fairfield':10,'meg thomas':10,'claudette morel':10,'jake park':10,'nea karlsson':10,'feng min':10,'david king':10,'kate denson':25,'adam francis':25,'jeff johansen':25,'yui kimura':25,'zarina kassir':25,'quentin smith':40,'ash williams':40,'felix richter':40,'elodie rakoto':40,'yun-jin lee':40,'jonah vasquez':60,'vittorio toscano':60,'gabriel soma':60,'sable ward':80,'lara croft':80,'trevor belmont':100}},
-    {q:'Name a Dead by Daylight killer.',a:{'the trapper':10,'the wraith':10,'the hillbilly':10,'the nurse':10,'the huntress':10,'the shape':25,'the hag':25,'the doctor':25,'the spirit':25,'the legion':25,'the plague':40,'the oni':40,'the deathslinger':40,'the executioner':40,'the blight':40,'the twins':60,'the trickster':60,'the artist':60,'the dredge':60,'the singularity':80,'the unknown':80,'the lich':80,'the dark lord':100}},
-    {q:'Name a Dead by Daylight perk.',a:{'dead hard':10,'sprint burst':10,'self care':10,'borrowed time':10,'decisive strike':10,'adrenaline':25,'windows of opportunity':25,'kindred':25,'bond':25,'lightweight':25,'lithe':40,'unbreakable':40,'off the record':40,'deliverance':40,'distortion':40,'hyperfocus':60,'dramaturgy':60,'chemical trap':60,'background player':60,'made for this':80,'strength in shadows':80,'friends till the end':100}},
-    {q:'Name a Dead by Daylight map.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'springwood':10,'yamaoka estate':25,'ormond':25,'the swamp':25,'red forest':25,'midwich elementary school':40,'raccoon city police station':40,'silent hill':40,'eeyrie of crows':60,'the game':60,'nostromo wreckage':60,'toba landing':80,'forsaken boneyard':80,'greenville square':100}},
-    {q:'Name an item a survivor can bring into a trial.',a:{'med-kit':10,'medkit':10,'toolbox':10,'flashlight':10,'map':10,'key':25,'firecracker':25,'flashbang':40,'fragile flashlight':60,'rainbow map':60,'broken key':40,'dull key':25,'skeleton key':80,'odd bulb':80,'haddie kaur':100}},
-    {q:'Name a Dead by Daylight status effect.',a:{'exposed':10,'haste':10,'exhausted':10,'broken':10,'deep wound':25,'hemorrhage':25,'mangled':25,'blindness':25,'oblivious':40,'undetectable':40,'endurance':40,' hindered':40,'incapacitated':60,'haemorrhage':60,'killer instinct':60,'screeching':80,'cursed':80,'suppress the pain':100}},
-    {q:'Name a realm in Dead by Daylight.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'crotus prenn asylum':25,'haddonfield':25,'backwater swamp':25,'red forest':25,'springwood':40,'yamaoka estate':40,'ormond':60,'forsaken boneyard':80,'the decimated borgo':100,'forsaken boneyard':80,'dvorak’s resting place':80,'the decimated borgo':100}},
-    {q:'Name a killer power or signature ability.',a:{'bear traps':10,'wailing bell':10,'chainsaw':10,'blink':25,'hatchets':25,'phasing':25,'reverse bear trap':40,'plague vomit':40,'demon dash':40,'redeemer':60,'raven flock':60,'nightfall':60,'biopods':80,'hallucinations':80,'world of darkness':100}},
-    {q:'Name a Dead by Daylight offering.',a:{'bloody party streamers':10,'escape cake':10,'survivor pudding':10,'hollow shell':25,'mystery box':25,'shroud of binding':40,'shroud of separation':40,'annotated blueprint':60,'black ward':60,'white ward':60,'raven wreath':80,'moldy oak':80,'hazy reagent':100}},
-    {q:'Name a survivor who is from another game or movie universe.',a:{'leon s kennedy':10,'jill valentine':10,'ada wong':25,'rebecca chambers':25,'cheryl mason':25,'ash williams':25,'nicolas cage':40,'ellen ripley':40,'alan wake':40,'lara croft':60,'trevor belmont':80,'quentin smith':100}}
+    {q:'Name a Dead by Daylight survivor.',a:{'dwight fairfield':10,'meg thomas':10,'claudette morel':10,'jake park':10,'nea karlsson':10,'feng min':10,'david king':10,'kate denson':15,'adam francis':15,'jeff johansen':15,'yui kimura':15,'zarina kassir':15,'quentin smith':30,'ash williams':30,'felix richter':30,'elodie rakoto':30,'yun-jin lee':30,'jonah vasquez':60,'vittorio toscano':60,'gabriel soma':60,'sable ward':85,'lara croft':85,'trevor belmont':100}},
+    {q:'Name a Dead by Daylight killer.',a:{'the trapper':10,'the wraith':10,'the hillbilly':10,'the nurse':10,'the huntress':10,'the shape':15,'the hag':15,'the doctor':15,'the spirit':15,'the legion':15,'the plague':30,'the oni':30,'the deathslinger':30,'the executioner':30,'the blight':30,'the twins':60,'the trickster':60,'the artist':60,'the dredge':60,'the singularity':85,'the unknown':85,'the lich':85,'the dark lord':100}},
+    {q:'Name a Dead by Daylight perk.',a:{'dead hard':10,'sprint burst':10,'self care':10,'borrowed time':10,'decisive strike':10,'adrenaline':15,'windows of opportunity':15,'kindred':15,'bond':15,'lightweight':15,'lithe':30,'unbreakable':30,'off the record':30,'deliverance':30,'distortion':30,'hyperfocus':60,'dramaturgy':60,'chemical trap':60,'background player':60,'made for this':85,'strength in shadows':85,'friends till the end':100}},
+    {q:'Name a Dead by Daylight map.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'springwood':10,'yamaoka estate':15,'ormond':15,'the swamp':15,'red forest':15,'midwich elementary school':30,'raccoon city police station':30,'silent hill':30,'eeyrie of crows':60,'the game':60,'nostromo wreckage':60,'toba landing':85,'forsaken boneyard':85,'greenville square':100}},
+    {q:'Name an item a survivor can bring into a trial.',a:{'med-kit':10,'medkit':10,'toolbox':10,'flashlight':10,'map':10,'key':15,'firecracker':15,'flashbang':30,'fragile flashlight':60,'rainbow map':60,'broken key':30,'dull key':15,'skeleton key':85,'odd bulb':85,'haddie kaur':100}},
+    {q:'Name a Dead by Daylight status effect.',a:{'exposed':10,'haste':10,'exhausted':10,'broken':10,'deep wound':15,'hemorrhage':15,'mangled':15,'blindness':15,'oblivious':30,'undetectable':30,'endurance':30,' hindered':30,'incapacitated':60,'haemorrhage':60,'killer instinct':60,'screeching':85,'cursed':85,'suppress the pain':100}},
+    {q:'Name a realm in Dead by Daylight.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'crotus prenn asylum':15,'haddonfield':15,'backwater swamp':15,'red forest':15,'springwood':30,'yamaoka estate':30,'ormond':60,'forsaken boneyard':85,'the decimated borgo':100,'forsaken boneyard':85,'dvorak’s resting place':85,'the decimated borgo':100}},
+    {q:'Name a killer power or signature ability.',a:{'bear traps':10,'wailing bell':10,'chainsaw':10,'blink':15,'hatchets':15,'phasing':15,'reverse bear trap':30,'plague vomit':30,'demon dash':30,'redeemer':60,'raven flock':60,'nightfall':60,'biopods':85,'hallucinations':85,'world of darkness':100}},
+    {q:'Name a Dead by Daylight offering.',a:{'bloody party streamers':10,'escape cake':10,'survivor pudding':10,'hollow shell':15,'mystery box':15,'shroud of binding':30,'shroud of separation':30,'annotated blueprint':60,'black ward':60,'white ward':60,'raven wreath':85,'moldy oak':85,'hazy reagent':100}},
+    {q:'Name a survivor who is from another game or movie universe.',a:{'leon s kennedy':10,'jill valentine':10,'ada wong':15,'rebecca chambers':15,'cheryl mason':15,'ash williams':15,'nicolas cage':30,'ellen ripley':30,'alan wake':30,'lara croft':60,'trevor belmont':85,'quentin smith':100}}
   ];
-  const fogTierNames = {10:'PLANKTON',25:'SCHOOLER',40:'UNCOMMON',60:'RARE',80:'DEEP CUT',100:'ONE IN A KRILLION'};
+  const fogTierNames = {10:'PLANKTON',15:'TOO CLEVER',30:'SCHOOLER',60:'RARE',85:'DEEP CUT',100:'ONE IN A KRILLION'};
   const fogStart = document.getElementById('fogStart');
   const fogNext = document.getElementById('fogNext');
   const fogForm = document.getElementById('fogAnswerForm');
@@ -1546,6 +1606,8 @@
   const fogRoundEl = document.getElementById('fogRound');
   const fogProgress = document.getElementById('fogProgress');
   const fogTierEl = document.getElementById('fogTier');
+  const fogOcean = document.getElementById('fogOcean');
+  const fogOceanDepth = document.getElementById('fogOceanDepth');
   let fogDeck = [], fogIndex = 0, fogDepth = 0, fogSeconds = 25, fogClock = null, fogLocked = true;
   function fogNormalize(value) { return value.toLowerCase().trim().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," "); }
   function fogEndRound(message, good) {
@@ -1586,6 +1648,9 @@
     }
     const points = entry[1]; fogDepth += points * 10;
     fogDepthEl.textContent = fogDepth.toLocaleString() + ' m';
+    fogOceanDepth.textContent = fogDepth >= 5000 ? 'THE ABYSS' : fogDepth >= 2500 ? 'MIDNIGHT ZONE' : fogDepth >= 1000 ? 'THE DEEP' : 'DESCENDING';
+    fogOcean.classList.add('is-diving','deep-water','swarm-burst');
+    window.setTimeout(() => fogOcean.classList.remove('swarm-burst'), 1200);
     fogProgress.style.width = ((fogIndex + 1) / 7 * 100) + '%';
     fogTierEl.textContent = fogTierNames[points] + ' · +' + (points * 10) + ' METRES';
     fogEndRound('Correct: ' + entry[0] + '! You earned ' + (points * 10) + ' metres.', true);
@@ -1593,7 +1658,7 @@
   fogNext.addEventListener('click', () => { fogIndex++; fogLoadPrompt(); });
   fogStart.addEventListener('click', () => {
     clearInterval(fogClock); fogDeck = [...fogPrompts].sort(() => Math.random() - .5).slice(0,7);
-    fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogStart.hidden = true;
+    fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'SURFACE'; fogOcean.classList.remove('deep-water','swarm-burst'); fogOcean.classList.add('is-diving'); fogStart.hidden = true;
     fogStart.textContent = 'Start dive'; fogLoadPrompt();
   });
 
