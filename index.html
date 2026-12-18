@@ -942,7 +942,7 @@
   @keyframes riftOpen {0%{height:0;opacity:0;filter:blur(12px)}45%{opacity:1;filter:blur(3px)}100%{filter:blur(0)}}
   @keyframes riftFlash {0%{transform:translateX(-50%) scaleY(.05) rotate(4deg);opacity:0}35%{opacity:1;filter:brightness(2.2)}100%{transform:translateX(-50%) scaleY(1) rotate(-3deg);opacity:var(--rift-opacity,.8);}}
   @keyframes fogSurgeLeft {0%{left:-60%;opacity:0;transform:translateX(-8%) scale(.75)}38%{opacity:var(--surge-opacity,.7)}100%{left:8%;opacity:0;transform:translateX(10%) scale(1.5)}}
-  @keyframes fogSurgeRight {0%{right:-60%;opacity:0;transform:translateX(8%) scale(.75)}38%{opacity:calc(.3 + var(--fog-opacity) * .45)}100%{right:8%;opacity:0;transform:translateX(-10%) scale(1.5)}}
+  @keyframes fogSurgeRight {0%{right:-60%;opacity:0;transform:translateX(8%) scale(.75)}38%{opacity:var(--surge-opacity,.7)}100%{right:8%;opacity:0;transform:translateX(-10%) scale(1.5)}}
   @keyframes depthStampHit {0%{transform:scale(.8);filter:blur(6px);opacity:.25}35%{transform:scale(1.12);filter:blur(0);opacity:1}100%{transform:scale(1)}}
   @keyframes realmPulse {0%,100%{filter:brightness(1)}35%{filter:brightness(1.42)}70%{filter:brightness(.76)}}
   @media(prefers-reduced-motion:reduce) {
