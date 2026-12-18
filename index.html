@@ -819,6 +819,57 @@
     .fog-gameplay *,.fog-gameplay *::before,.fog-gameplay *::after {animation-duration:.01ms!important;animation-iteration-count:1!important;}
   }
 
+
+  /* Fog Dive is the Entity's realm: rolling ground fog, not an underwater scene. */
+  .fog-entity-realm {position:absolute;z-index:-2;inset:0;width:100%;height:100%;overflow:hidden;background:#080b11;}
+  .realm-backdrop {position:absolute;inset:0;background:
+    radial-gradient(ellipse at 50% 36%,#50505a 0%,#343744 20%,#202630 43%,#101720 69%,#070b10 100%),
+    linear-gradient(180deg,#202a35,#080c12);}
+  .fog-horizon-glow {position:absolute;left:8%;right:8%;top:17%;height:34%;background:radial-gradient(ellipse,#b8b4b344 0%,#8588931e 34%,transparent 72%);filter:blur(36px);animation:horizonBreath 9s ease-in-out infinite alternate;}
+  .fog-forest {position:absolute;left:-3%;right:-3%;bottom:14%;height:48%;background:#0b1118;opacity:.55;clip-path:polygon(0 100%,0 72%,4% 71%,8% 22%,12% 70%,17% 37%,21% 100%,27% 45%,31% 100%,37% 10%,43% 100%,50% 48%,55% 100%,62% 19%,68% 100%,74% 42%,80% 100%,87% 15%,93% 100%,97% 39%,100% 100%);filter:blur(1px);}
+  .fog-bank {position:absolute;left:-35%;width:170%;height:30%;border-radius:50%;pointer-events:none;filter:blur(24px);mix-blend-mode:screen;background:linear-gradient(90deg,transparent,#b9c0c933 20%,#e0dce02e 48%,#aebbc52b 72%,transparent);}
+  .bank-high {top:24%;opacity:.46;animation:mistRoll 28s ease-in-out infinite alternate;}
+  .bank-mid {top:43%;height:35%;opacity:.7;filter:blur(32px);animation:mistRoll 22s ease-in-out infinite alternate-reverse;}
+  .bank-low {top:65%;height:26%;opacity:.52;filter:blur(20px);animation:mistRoll 34s ease-in-out infinite alternate;}
+  .fog-ground {position:absolute;left:-10%;right:-10%;bottom:0;height:30%;background:linear-gradient(180deg,transparent,#0a0f15aa 50%,#080c11);clip-path:polygon(0 55%,15% 42%,30% 53%,44% 37%,62% 55%,79% 40%,100% 54%,100% 100%,0 100%);}
+  .fog-ground-shadow {position:absolute;left:-5%;right:-5%;bottom:-9%;height:25%;background:radial-gradient(ellipse,#020508cc,transparent 70%);filter:blur(22px);}
+  .fog-tendrils {position:absolute;bottom:8%;width:22%;height:54%;opacity:.28;filter:blur(10px);background:linear-gradient(180deg,transparent,#b7c0c633 55%,transparent);transform-origin:bottom;}
+  .tendril-left {left:1%;clip-path:polygon(40% 100%,0 60%,35% 48%,10% 10%,56% 37%,78% 0,67% 56%,100% 78%,72% 100%);animation:tendrilSway 13s ease-in-out infinite alternate;}
+  .tendril-right {right:2%;transform:scaleX(-1);clip-path:polygon(40% 100%,0 60%,35% 48%,10% 10%,56% 37%,78% 0,67% 56%,100% 78%,72% 100%);animation:tendrilSway 16s ease-in-out infinite alternate-reverse;}
+  .fog-depth-stamp {position:absolute;z-index:4;left:0;right:0;top:12%;display:grid;gap:5px;text-align:center;pointer-events:none;text-shadow:0 3px 18px #000;}
+  .fog-depth-stamp span {font-size:clamp(23px,4vw,48px);font-weight:1000;letter-spacing:.2em;color:#f2f0f1;text-transform:uppercase;}
+  .fog-depth-stamp small {font-size:9px;font-weight:900;letter-spacing:.36em;color:#c0b5bd;}
+  .fog-ash {position:absolute;inset:0;pointer-events:none;}
+  .fog-ash i {position:absolute;left:var(--ash-x);top:var(--ash-y);width:2px;height:2px;border-radius:50%;background:#e9d9d2;opacity:.4;box-shadow:0 0 7px 2px #cdb8b555;animation:ashDrift var(--ash-time) ease-in-out infinite alternate;}
+  .fog-entity-realm .fog-sonar {border-color:#e8c0c02a;box-shadow:0 0 75px #d57d7917,inset 0 0 48px #d88a8a0a;}
+  .fog-entity-realm.deep-water .realm-backdrop {filter:brightness(.74) saturate(.75);transition:filter 1.2s;}
+  .fog-entity-realm.deep-water .fog-depth-stamp {filter:drop-shadow(0 0 20px #e05a6b99);}
+  .fog-entity-realm.swarm-burst .fog-krill-cloud span {animation:krillBurst 1.2s cubic-bezier(.12,.7,.3,1) both!important;}
+  .fog-entity-realm.swarm-burst .realm-backdrop {animation:abyssFlash .85s ease-out;}
+  .fog-entity-realm.swarm-burst .fog-sonar {animation:sonarImpact .9s ease-out 1;}
+  .fog-entity-realm .fog-krill-cloud span {color:#d8b2aa;text-shadow:0 0 8px #e58c8c;filter:drop-shadow(0 0 8px #e58c8c66);}
+  .fog-entity-realm .fog-krill-cloud span:nth-child(3n) {color:#aeb9c2;filter:drop-shadow(0 0 9px #c6d1db88);}
+  .fog-entity-realm .fog-krill-cloud span:nth-child(5n) {color:#e6c1b0;}
+  .fog-entity-realm .fog-krill-cloud span:nth-child(7n) {z-index:2;color:#d85b69;}
+  .fog-gameplay .fog-question-console {border-color:#a66c774a;background:linear-gradient(140deg,#111923e8,#0b1018ee);}
+  .fog-gameplay .fog-question-console::after {background:#dc6b78;box-shadow:0 0 16px #dc6b78;}
+  .fog-gameplay .fog-console-top {color:#c0a6aa;}
+  .fog-gameplay .fog-console-top #fogPromptIndex {color:#e18c96;}
+  .fog-gameplay .fog-input-wrap {border-color:#bd7d8755;background:#080d14d9;}
+  .fog-gameplay .fog-input-wrap:focus-within {border-color:#db8992;box-shadow:0 0 0 3px #e36d7a22,0 0 28px #e36d7a1a;}
+  .fog-gameplay .fog-input-wrap>span {color:#e17a87;}
+  .fog-gameplay .fog-submit {border-color:#ca6b78;background:linear-gradient(120deg,#783743,#3b222d);}
+  .fog-gameplay .fog-submit b {color:#ffc0c5;}
+  .fog-gameplay .fog-next-button,.fog-gameplay .fog-restart-button {border-color:#bb737e;background:#39202a;}
+  .fog-gameplay .fog-hud-cell {background:linear-gradient(145deg,#151d27d9,#0a1018e8);border-color:#99757b44;}
+  .fog-gameplay .fog-hud-cell::before,.fog-gameplay .fog-hud-cell::after {border-color:#99757b66;}
+  @keyframes mistRoll {0%{transform:translate3d(-9%,0,0) scaleY(.9)}50%{transform:translate3d(3%,14px,0) scaleY(1.12)}100%{transform:translate3d(9%,-8px,0) scaleY(.96)}}
+  @keyframes horizonBreath {from{opacity:.35;transform:scale(.9)}to{opacity:.8;transform:scale(1.15)}}
+  @keyframes tendrilSway {from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(8deg) translateY(-18px)}}
+  @keyframes ashDrift {0%{transform:translate3d(-8px,12px,0);opacity:.08}50%{opacity:.62}100%{transform:translate3d(12px,-24px,0);opacity:.22}}
+  @media(max-width:680px) {.fog-depth-stamp{top:9%}.fog-play-ui{background:linear-gradient(180deg,#080b1166,transparent 30%,#080b1166);}}
+  @media(prefers-reduced-motion:reduce) {.fog-entity-realm *,.fog-entity-realm *::before,.fog-entity-realm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;}}
+
 </style>
 </head>
 <body>
@@ -1055,28 +1106,35 @@
           <div class="fog-transition-title">DESCENDING INTO THE FOG</div>
         </div>
         <div class="fog-gameplay" id="fogGameplay" hidden>
-          <div class="fog-ocean fog-full-ocean" id="fogOcean" aria-hidden="true">
-            <div class="abyss-gradient"></div>
-            <div class="abyss-lightshaft shaft-a"></div><div class="abyss-lightshaft shaft-b"></div><div class="abyss-lightshaft shaft-c"></div>
-            <div class="abyss-caustics"></div>
+          <div class="fog-entity-realm" id="fogOcean" aria-hidden="true">
+            <div class="realm-backdrop"></div>
+            <div class="fog-horizon-glow"></div>
+            <div class="fog-forest forest-distant"></div>
+            <div class="fog-bank bank-high"></div>
+            <div class="fog-bank bank-mid"></div>
+            <div class="fog-bank bank-low"></div>
+            <div class="fog-ground"></div>
+            <div class="fog-tendrils tendril-left"></div><div class="fog-tendrils tendril-right"></div>
             <div class="fog-sonar sonar-a"></div><div class="fog-sonar sonar-b"></div><div class="fog-sonar sonar-c"></div>
             <div class="fog-krill-cloud" id="fogKrillCloud"></div>
-            <div class="fog-bubbles" id="fogBubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="abyss-particles" id="abyssParticles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="abyss-depth-stamp"><span id="fogOceanDepth">SURFACE</span><small>THE ENTITY'S ABYSS</small></div>
-            <div class="abyss-floor"></div>
+            <div class="fog-ash" id="fogAsh">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="fog-depth-stamp"><span id="fogOceanDepth">THE SHALLOWS</span><small>WITHIN THE ENTITY'S REALM</small></div>
+            <div class="fog-ground-shadow"></div>
           </div>
 
           <div class="fog-play-ui">
             <header class="fog-play-header">
-              <div class="fog-play-brand"><span class="fog-brand-mark">F</span><div><b>THE FOG DIVE</b><small>DEAD BY DAYLIGHT · DEEP SEA CHALLENGE</small></div></div>
+              <div class="fog-play-brand"><span class="fog-brand-mark">F</span><div><b>THE FOG DIVE</b><small>DEAD BY DAYLIGHT · THE ENTITY'S REALM</small></div></div>
               <div class="fog-live-status"><i></i> DIVE IN PROGRESS</div>
             </header>
 
             <div class="fog-hud">
-              <div class="fog-hud-cell"><span>DEPTH REACHED</span><b id="fogDepth">0 <small>m</small></b><i class="hud-depth-line"></i></div>
+              <div class="fog-hud-cell"><span>FOG DEPTH</span><b id="fogDepth">0 <small>m</small></b><i class="hud-depth-line"></i></div>
               <div class="fog-hud-cell"><span>QUESTION</span><b id="fogRound">1 <small>/ 7</small></b><i class="hud-round-line"></i></div>
-              <div class="fog-hud-cell fog-clock-cell"><span>OXYGEN</span><b id="fogTimer">25s</b><i class="hud-clock-line"></i></div>
+              <div class="fog-hud-cell fog-clock-cell"><span>TIME LEFT</span><b id="fogTimer">25s</b><i class="hud-clock-line"></i></div>
             </div>
 
             <div class="fog-dive-progress"><div class="fog-progress"><span id="fogProgress"></span></div><div class="fog-progress-caption"><span>DIVE SEQUENCE</span><span id="fogTier">RARITY = MORE DEPTH</span></div></div>
@@ -1088,14 +1146,14 @@
                 <div class="fog-input-wrap"><span>›</span><input id="fogAnswer" type="text" maxlength="60" autocomplete="off" placeholder="ENTER YOUR ANSWER..." aria-label="Your answer" disabled></div>
                 <button class="fog-submit" id="fogSubmit" type="submit" disabled><span>SUBMIT</span><b>↗</b></button>
               </form>
-              <div class="fog-response-row"><p class="guess-feedback" id="fogFeedback" role="status">The ocean is waiting. Make your move.</p><span class="fog-answer-hint">ONE ANSWER PER DIVE</span></div>
+              <div class="fog-response-row"><p class="guess-feedback" id="fogFeedback" role="status">The Fog is waiting. Make your move.</p><span class="fog-answer-hint">ONE ANSWER PER DIVE</span></div>
               <div class="fog-console-controls">
                 <button class="fog-next-button" id="fogNext" type="button" hidden>CONTINUE DESCENT <b>↓</b></button>
                 <button class="fog-restart-button" id="fogStart" type="button" hidden>DIVE AGAIN ↻</button>
               </div>
             </section>
 
-            <footer class="fog-play-footer"><span><i></i> SIGNAL STABLE</span><span>THE FOG IS DEEPER THAN IT LOOKS</span><span>50+ CREATURES IN THE CURRENT</span></footer>
+            <footer class="fog-play-footer"><span><i></i> SIGNAL STABLE</span><span>THE FOG IS DEEPER THAN IT LOOKS</span><span>A SWARM MOVES IN THE MIST</span></footer>
           </div>
         </div>
       </div>
@@ -2166,17 +2224,17 @@
     fogKrillCloud.replaceChildren();
     for (let i = 0; i < 92; i++) {
       const krill = document.createElement('span');
-      krill.textContent = '🦐';
+      krill.textContent = '✦';
       krill.setAttribute('aria-hidden', 'true');
       krill.style.setProperty('--x', (Math.random() * 106 - 3).toFixed(1) + '%');
       krill.style.setProperty('--y', (Math.random() * 94 + 2).toFixed(1) + '%');
-      krill.style.setProperty('--size', (16 + Math.random() * 22).toFixed(0) + 'px');
+      krill.style.setProperty('--size', (5 + Math.random() * 9).toFixed(0) + 'px');
       krill.style.setProperty('--duration', (5 + Math.random() * 9).toFixed(1) + 's');
       krill.style.setProperty('--delay', (-Math.random() * 12).toFixed(1) + 's');
-      krill.style.setProperty('--dx', ((Math.random() * 34) - 17).toFixed(0) + 'vw');
+      krill.style.setProperty('--dx', ((Math.random() * 22) - 11).toFixed(0) + 'vw');
       krill.style.setProperty('--burst-x', ((Math.random() * 150) - 75).toFixed(0) + 'vw');
       krill.style.setProperty('--burst-y', ((Math.random() * 130) - 65).toFixed(0) + 'vh');
-      krill.style.setProperty('--alpha', (.42 + Math.random() * .52).toFixed(2));
+      krill.style.setProperty('--alpha', (.18 + Math.random() * .65).toFixed(2));
       fogKrillCloud.appendChild(krill);
     }
   }
@@ -2191,12 +2249,13 @@
       fogBubbles.appendChild(bubble);
     }
   }
-  const abyssParticles = document.getElementById('abyssParticles');
-  if (abyssParticles) {
-    [...abyssParticles.children].forEach((particle, i) => {
-      particle.style.setProperty('--px', (Math.random() * 100).toFixed(1) + '%');
-      particle.style.setProperty('--py', (Math.random() * 100).toFixed(1) + '%');
-      particle.style.setProperty('--pt', (2.5 + Math.random() * 6).toFixed(1) + 's');
+  const fogAsh = document.getElementById('fogAsh');
+  if (fogAsh) {
+    [...fogAsh.children].forEach((particle, i) => {
+      particle.style.setProperty('--ash-x', (Math.random() * 100).toFixed(1) + '%');
+      particle.style.setProperty('--ash-y', (Math.random() * 100).toFixed(1) + '%');
+      particle.style.setProperty('--ash-time', (3 + Math.random() * 7).toFixed(1) + 's');
+      particle.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's';
     });
   }
   let fogDeck = [], fogIndex = 0, fogDepth = 0, fogSeconds = 25, fogClock = null, fogLocked = true;
@@ -2252,7 +2311,7 @@
     }
     const points = entry[1]; fogDepth += points * 10;
     fogDepthEl.textContent = fogDepth.toLocaleString() + ' m';
-    fogOceanDepth.textContent = fogDepth >= 5000 ? 'THE ABYSS' : fogDepth >= 2500 ? 'MIDNIGHT ZONE' : fogDepth >= 1000 ? 'THE DEEP' : 'DESCENDING';
+    fogOceanDepth.textContent = fogDepth >= 5000 ? 'THE BLACK VEIL' : fogDepth >= 2500 ? 'THE HEART OF THE FOG' : fogDepth >= 1000 ? 'DEEP MIST' : 'DESCENDING';
     fogOcean.classList.add('is-diving','deep-water','swarm-burst');
     window.setTimeout(() => fogOcean.classList.remove('swarm-burst'), 1200);
     fogProgress.style.width = ((fogIndex + 1) / 7 * 100) + '%';
@@ -2307,7 +2366,7 @@
   });
   fogStart.addEventListener('click', () => {
     clearInterval(fogClock); fogDeck = fogChooseDeck();
-    fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'SURFACE'; fogOcean.classList.remove('deep-water','swarm-burst'); fogOcean.classList.add('is-diving'); fogStart.hidden = true;
+    fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'THE SHALLOWS'; fogOcean.classList.remove('deep-water','swarm-burst'); fogOcean.classList.add('is-diving'); fogStart.hidden = true;
     fogStart.textContent = 'Dive again'; fogLoadPrompt();
   });
 
