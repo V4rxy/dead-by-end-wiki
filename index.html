@@ -2791,13 +2791,21 @@
     const item = fogDeck[fogIndex]; const entry = fogResolveAnswer(answer, item.a);
     if (!entry) {
       fogFeedback.textContent = 'Not in this round’s answer list. Try another answer!';
-      fogFeedback.className = 'guess-feedback bad'; fogInput.select(); return;
+      fogFeedback.className = 'guess-feedback bad';
+      fogInput.value = '';
+      fogInput.disabled = false;
+      fogSubmit.disabled = false;
+      fogInput.focus();
+      return;
     }
     const answerKey = fogNormalize(entry.name);
     if (fogFoundAnswers.has(answerKey)) {
       fogFeedback.textContent = 'Already found! Keep searching for another answer.';
       fogFeedback.className = 'guess-feedback';
       fogInput.value = '';
+      fogInput.disabled = false;
+      fogSubmit.disabled = false;
+      fogInput.focus();
       return;
     }
     fogFoundAnswers.add(answerKey);
