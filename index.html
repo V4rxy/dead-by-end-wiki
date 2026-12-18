@@ -2684,9 +2684,68 @@
   }
   let fogDeck = [], fogIndex = 0, fogDepth = 0, fogSeconds = 25, fogClock = null, fogLocked = true;
   function fogNormalize(value) {
-    return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-      .trim().replace(/[’'’.]/g,'').replace(/[^a-z0-9 ]/g,'')
-      .replace(/\s+/g,' ').replace(/^the\s+/,'');
+    return String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/&/g,' and ').replace(/['’]/g,'')
+      .replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ')
+      .trim().replace(/^the\s+/,'');
+  }
+
+  // Common player shorthand and alternate spellings resolve to the same listed answer.
+  const fogAliases = {
+    'trapper':'the trapper','wraith':'the wraith','hillbilly':'the hillbilly','nurse':'the nurse',
+    'huntress':'the huntress','shape':'the shape','michael myers':'the shape','hag':'the hag',
+    'doctor':'the doctor','spirit':'the spirit','legion':'the legion','plague':'the plague',
+    'oni':'the oni','deathslinger':'the deathslinger','executioner':'the executioner',
+    'pyramid head':'the executioner','blight':'the blight','twins':'the twins',
+    'trickster':'the trickster','artist':'the artist','dredge':'the dredge',
+    'singularity':'the singularity','unknown':'the unknown','lich':'the lich','vecna':'the lich',
+    'dark lord':'the dark lord','dracula':'the dark lord','demogorgon':'the demogorgon',
+    'demo':'the demogorgon','freddy':'the nightmare','freddy krueger':'the nightmare',
+    'pig':'the pig','cannibal':'the cannibal','bubba':'the cannibal','pinhead':'the cenobite',
+    'cenobite':'the cenobite','wesker':'the mastermind','mastermind':'the mastermind',
+    'sadako':'the onryo','onryo':'the onryo','xeno':'the xenomorph','xenomorph':'the xenomorph',
+    'chucky':'the good guy','good guy':'the good guy','springtrap':'springtrap','kaneki':'the ghoul',
+    'med kit':'medkit','medkit':'medkit','tool box':'toolbox','flash light':'flashlight',
+    'rpd':'raccoon city police station','midwich':'midwich elementary school',
+    'eyrie of crows':'eeyrie of crows','nurses calling':'a nurses calling',
+    'barbecue and chilli':'barbecue and chili','barbecue chili':'barbecue and chili',
+    'windows of opp':'windows of opportunity'
+  };
+
+  function fogResolveAnswer(raw, answerBank) {
+    const normalized = fogNormalize(raw);
+    if (!normalized) return null;
+    const indexed = new Map();
+    for (const [name, points] of Object.entries(answerBank)) {
+      const key = fogNormalize(name);
+      if (!indexed.has(key)) indexed.set(key, {name, points});
+    }
+    if (indexed.has(normalized)) return indexed.get(normalized);
+    const alias = fogNormalize(fogAliases[normalized] || '');
+    if (alias && indexed.has(alias)) return indexed.get(alias);
+
+    // Accept a one-character typo only when exactly one listed answer matches.
+    const distance = (a,b) => {
+      if (Math.abs(a.length-b.length)>1) return 2;
+      let previous=Array.from({length:b.length+1},(_,i)=>i);
+      for(let i=1;i<=a.length;i++) {
+        const current=[i]; let rowMin=i;
+        for(let j=1;j<=b.length;j++) {
+          current[j]=Math.min(current[j-1]+1,previous[j]+1,previous[j-1]+(a[i-1]===b[j-1]?0:1));
+          rowMin=Math.min(rowMin,current[j]);
+        }
+        if(rowMin>1) return 2;
+        previous=current;
+      }
+      return previous[b.length];
+    };
+    const candidates=[];
+    for(const [key,value] of indexed) {
+      if(normalized.length<5 || key.length<5) continue;
+      if(distance(normalized,key)===1) candidates.push(value);
+      if(candidates.length>1) return null;
+    }
+    return candidates.length===1 ? candidates[0] : null;
   }
   function fogEndRound(message, good) {
     clearInterval(fogClock); fogLocked = true; fogInput.disabled = true; fogSubmit.disabled = true;
@@ -2728,12 +2787,12 @@
     event.preventDefault(); if (fogLocked) return;
     const answer = fogNormalize(fogInput.value);
     if (!answer) return;
-    const item = fogDeck[fogIndex]; const entry = Object.entries(item.a).find(([name]) => fogNormalize(name) === answer);
+    const item = fogDeck[fogIndex]; const entry = fogResolveAnswer(answer, item.a);
     if (!entry) {
       fogFeedback.textContent = 'Not in this round’s answer list. Try another answer!';
       fogFeedback.className = 'guess-feedback bad'; fogInput.select(); return;
     }
-    const points = entry[1];
+    const points = entry.points;
     fogDepth += points * 10;
     fogDepthEl.textContent = fogDepth.toLocaleString() + ' m';
     fogOceanDepth.textContent = fogDepth >= 5000 ? 'THE BLACK VEIL' : fogDepth >= 2500 ? 'THE HEART OF THE FOG' : fogDepth >= 1000 ? 'DEEP MIST' : 'DESCENDING';
