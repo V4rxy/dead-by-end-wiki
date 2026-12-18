@@ -2491,7 +2491,7 @@
     {q:'Name a Dead by Daylight survivor.',a:{'dwight fairfield':10,'meg thomas':10,'claudette morel':10,'jake park':10,'nea karlsson':10,'feng min':10,'david king':10,'kate denson':15,'adam francis':15,'jeff johansen':15,'yui kimura':15,'zarina kassir':15,'quentin smith':30,'ash williams':30,'felix richter':30,'elodie rakoto':30,'yun-jin lee':30,'jonah vasquez':60,'vittorio toscano':60,'gabriel soma':60,'sable ward':85,'lara croft':85,'trevor belmont':100}},
     {q:'Name a Dead by Daylight killer.',a:{'the trapper':10,'the wraith':10,'the hillbilly':10,'the nurse':10,'the huntress':10,'the shape':15,'the hag':15,'the doctor':15,'the spirit':15,'the legion':15,'the plague':30,'the oni':30,'the deathslinger':30,'the executioner':30,'the blight':30,'the twins':60,'the trickster':60,'the artist':60,'the dredge':60,'the singularity':85,'the unknown':85,'the lich':85,'the dark lord':100}},
     {q:'Name a Dead by Daylight perk.',a:{'dead hard':10,'sprint burst':10,'self care':10,'borrowed time':10,'decisive strike':10,'adrenaline':15,'windows of opportunity':15,'kindred':15,'bond':15,'lightweight':15,'lithe':30,'unbreakable':30,'off the record':30,'deliverance':30,'distortion':30,'hyperfocus':60,'dramaturgy':60,'chemical trap':60,'background player':60,'made for this':85,'strength in shadows':85,'friends till the end':100}},
-    {q:'Name a Dead by Daylight map.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'springwood':10,'yamaoka estate':15,'ormond':15,'the swamp':15,'red forest':15,'midwich elementary school':30,'raccoon city police station':30,'silent hill':30,'eeyrie of crows':60,'the game':60,'nostromo wreckage':60,'toba landing':85,'forsaken boneyard':85,'greenville square':100}},
+    {q:'Name a Dead by Daylight map.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'springwood':10,'yamaoka estate':15,'ormond':15,'the swamp':15,'red forest':15,'midwich elementary school':30,'raccoon city police station':30,'silent hill':30,'eyrie of crows':60,'the game':60,'nostromo wreckage':60,'toba landing':85,'forsaken boneyard':85,'greenville square':100}},
     {q:'Name an item a survivor can bring into a trial.',a:{'med-kit':10,'medkit':10,'toolbox':10,'flashlight':10,'map':10,'key':15,'firecracker':15,'flashbang':30,'fragile flashlight':60,'rainbow map':60,'broken key':30,'dull key':15,'skeleton key':85,'odd bulb':85,}},
     {q:'Name a Dead by Daylight status effect.',a:{'exposed':10,'haste':10,'exhausted':10,'broken':10,'deep wound':15,'hemorrhage':15,'mangled':15,'blindness':15,'oblivious':30,'undetectable':30,'endurance':30,'hindered':30,'incapacitated':60,'haemorrhage':60,'killer instinct':60,'screeching':85,'cursed':85,'suppress the pain':100}},
     {q:'Name a realm in Dead by Daylight.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'crotus prenn asylum':15,'haddonfield':15,'backwater swamp':15,'red forest':15,'springwood':30,'yamaoka estate':30,'ormond':60,'forsaken boneyard':85,'the decimated borgo':100,'forsaken boneyard':85,'dvorak’s resting place':85,'the decimated borgo':100}},
@@ -2624,12 +2624,17 @@
     'Ultimate Weapon','Unrelenting','Zanshin Tactics'
   ]);
   const fogVariantKey = value => value.toLowerCase().normalize('NFD')
-    .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ')
+    .replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ')
+    .replace(/['’]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ')
     .trim().replace(/^the\s+/,'');
   function fogAddVariant(question, sourceQuestion, names) {
     const source = fogPrompts.find(prompt => prompt.q === sourceQuestion);
     if (!source) return;
-    const index = new Map(Object.entries(source.a).map(([name, points]) => [fogVariantKey(name), {name, points}]));
+    const index = new Map();
+    Object.entries(source.a).forEach(([name, points]) => {
+      const key = fogVariantKey(name);
+      if (!index.has(key)) index.set(key, {name, points});
+    });
     const answers = {};
     names.forEach(name => {
       const found = index.get(fogVariantKey(name));
@@ -2759,6 +2764,21 @@
   fogAddVariant('Name an offering that changes a trial or its rules.',fogOfferingBase,[
     'Shroud of Binding','Shroud of Separation','Shroud of Union','Shroud of Veil','Annotated Blueprint','Black Ward','White Ward','Hazy Reagent','Clear Reagent','Faint Reagent','Murky Reagent'
   ]);
+
+  const fogAnswerIdentity = value => String(value ?? '').toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/['’]/g,'')
+    .replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim().replace(/^the\s+/,'');
+  for (const prompt of fogPrompts) {
+    const seenAnswers = new Set();
+    const uniqueAnswers = {};
+    for (const [name, points] of Object.entries(prompt.a || {})) {
+      const identity = fogAnswerIdentity(name);
+      if (!identity || seenAnswers.has(identity) || ![10,15,30,60,85,100].includes(points)) continue;
+      seenAnswers.add(identity);
+      uniqueAnswers[name] = points;
+    }
+    prompt.a = uniqueAnswers;
+  }
 
   const fogTierNames = {10:'PLANKTON',15:'TOO CLEVER',30:'SCHOOLER',60:'RARE',85:'DEEP CUT',100:'ONE IN A KRILLION'};
   const fogStart = document.getElementById('fogStart');
