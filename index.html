@@ -870,6 +870,12 @@
   @media(max-width:680px) {.fog-depth-stamp{top:9%}.fog-play-ui{background:linear-gradient(180deg,#080b1166,transparent 30%,#080b1166);}}
   @media(prefers-reduced-motion:reduce) {.fog-entity-realm *,.fog-entity-realm *::before,.fog-entity-realm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;}}
 
+
+  .fog-gameplay {position:relative;isolation:isolate;background:transparent!important;}
+  .fog-entity-realm {z-index:0;}
+  .fog-play-ui {z-index:5;}
+  .fog-gameplay .fog-answer-form {position:relative;z-index:2;}
+
 </style>
 </head>
 <body>
