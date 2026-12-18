@@ -571,50 +571,82 @@
   }
 
 
-  /* Krillion landing screen — pixel-art ocean layout */
-  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) { background:#bce5ec; }
+  /* Original Dead by End Fog Dive title scene */
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) { background:#05070c; }
   body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) main { width:100%;max-width:none;margin:0;padding:0; }
   body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) #mini-games { margin:0; }
   body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) #mini-games > h2,
   body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) .mini-game-tabs { display:none; }
-  .fog-krillion-shell { min-height:100vh;overflow:hidden;background:#07111d;color:#eafaff;font-family:"Courier New",monospace; }
-  .fog-title-screen { min-height:100vh;display:flex;flex-direction:column;position:relative; }
-  .krillion-sky { height:56vh;min-height:390px;position:relative;overflow:hidden;text-align:center;color:#253e56;
-    background:repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 1px,transparent 1px 4px),linear-gradient(#b6e2eb,#e8f5f4 88%); }
-  .krillion-cloud { position:absolute;height:32px;background:#f4f8f5;opacity:.85;image-rendering:pixelated;clip-path:polygon(0 35%,10% 35%,10% 0,40% 0,40% 20%,75% 20%,75% 0,100% 0,100% 70%,88% 70%,88% 100%,15% 100%,15% 75%,0 75%); }
-  .cloud-one { width:38%;top:0;left:29%; }
-  .cloud-two { width:24%;top:20px;right:7%;opacity:.5; }
-  .krillion-brand { position:relative;margin:clamp(65px,12vh,110px) auto 0;color:#d8f5f6;font-size:clamp(42px,8vw,88px);font-weight:1000;letter-spacing:.13em;line-height:1;
-    text-shadow:-4px 3px #f05c88,4px -3px #47d7e8; }
-  .krillion-subtitle { margin-top:25px;color:#31b8cc;font-size:clamp(13px,2vw,22px);font-weight:900;letter-spacing:.38em; }
-  .krillion-tagline { margin:18px 12px 0;color:#536b87;font-size:clamp(10px,1.4vw,15px);font-weight:900;letter-spacing:.12em; }
-  .krillion-boat { position:absolute;left:10%;bottom:-4px;width:190px;height:125px; }
-  .boat-hull { position:absolute;bottom:4px;left:0;width:190px;height:34px;background:#101e2b;clip-path:polygon(5% 0,100% 0,90% 75%,76% 100%,13% 100%,0 65%); }
-  .boat-mast { position:absolute;left:83px;bottom:38px;width:7px;height:88px;background:#101e2b; }
-  .boat-flag { position:absolute;left:48px;bottom:113px;width:42px;height:32px;background:#ef557d;clip-path:polygon(100% 0,100% 100%,0 78%,15% 48%,0 24%); }
-  .boat-cabin { position:absolute;left:62px;bottom:38px;width:74px;height:30px;background:#101e2b;clip-path:polygon(0 100%,0 35%,25% 35%,25% 0,75% 0,75% 35%,100% 35%,100% 100%); }
-  .krillion-sea { flex:1;min-height:160px;position:relative;overflow:hidden;background:linear-gradient(#145276 0%,#0d3b5c 55%,#061629 100%); }
-  .krillion-waterline { position:absolute;top:-10px;left:-2%;width:104%;height:22px;background:#1a5875;clip-path:polygon(0 35%,12% 45%,25% 25%,40% 55%,54% 30%,68% 50%,82% 25%,100% 45%,100% 100%,0 100%); }
-  .krillion-sparkles { position:absolute;inset:0;opacity:.5;background-image:radial-gradient(#8de8f2 1px,transparent 1.5px),radial-gradient(#8de8f2 1px,transparent 1.5px);background-size:173px 89px,251px 131px;background-position:22px 20px,91px 47px; }
-  .krillion-krill { position:absolute;right:12%;top:34%;font-size:26px;filter:drop-shadow(0 0 8px #ff4c82);animation:krillFloat 3s ease-in-out infinite alternate; }
-  .krillion-start-area { position:relative;min-height:190px;margin-top:-1px;padding:18px 20px 28px;background:#06111f;display:flex;flex-direction:column;align-items:center;gap:12px; }
-  .krillion-how { width:min(610px,100%);font-size:10px;letter-spacing:.22em;color:#92a9bc;text-align:left; }
-  .krillion-event { width:min(350px,100%);padding:16px 12px;border:3px solid #45d9ee;background:#111d36;color:#e8f6ff;font-size:19px;font-weight:900;letter-spacing:.14em;box-shadow:4px 4px 0 #102b44; }
-  .krillion-event small { color:#8ea7c4;font-size:9px;letter-spacing:0; }
-  .krillion-begin { width:min(610px,100%);min-height:78px;border:3px solid #47d9ef;background:#111d36;color:#e9f7ff;font:900 clamp(16px,2vw,22px) "Courier New",monospace;letter-spacing:.2em;cursor:pointer;box-shadow:4px 4px 0 #0b3045; }
-  .krillion-begin:hover { background:#1a2c4b; }
-  .fog-gameplay { min-height:100vh;padding:22px 16px 50px;background:linear-gradient(#bce5ec 0 22%,#125078 22% 48%,#06111f 48%);text-align:center; }
+  .fog-krillion-shell { min-height:100vh;background:#05070c;color:#edf0f6;overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
+  .fog-title-screen { min-height:100vh;display:flex;flex-direction:column;background:#070a11; }
+  .fog-title-art { height:clamp(480px,72vh,760px);min-height:480px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#090d1a 0%,#171827 45%,#34202c 72%,#10141d 100%); }
+  .fog-title-art::before { content:"";position:absolute;inset:0;z-index:1;opacity:.22;pointer-events:none;background-image:radial-gradient(#fff 0.7px,transparent 1px);background-size:4px 4px;mask-image:linear-gradient(transparent,#000 30%,transparent); }
+  .fog-moon { position:absolute;width:clamp(115px,17vw,205px);aspect-ratio:1;border-radius:50%;right:17%;top:12%;background:radial-gradient(circle at 40% 38%,#f2a5a0 0,#b44b5d 45%,#55283e 72%,transparent 74%);box-shadow:0 0 55px #c84d6744,0 0 150px #b3425a33;animation:moonPulse 7s ease-in-out infinite; }
+  .fog-red-glow { position:absolute;width:50vw;height:35vw;max-height:390px;right:0;top:14%;background:#a32c4c;filter:blur(100px);opacity:.12;animation:glowBreathe 8s ease-in-out infinite alternate; }
+  .fog-title-copy { position:absolute;z-index:8;top:17%;left:5%;right:5%;text-align:center;animation:titleReveal 1.3s cubic-bezier(.2,.7,.2,1) both; }
+  .fog-title-kicker { display:flex;justify-content:center;align-items:center;gap:12px;color:#d17a88;font-size:10px;font-weight:850;letter-spacing:.28em; }
+  .fog-title-kicker span { width:30px;height:1px;background:#a83c58; }
+  .fog-main-logo { margin:20px 0 0;font-size:clamp(48px,9vw,108px);font-weight:1000;line-height:.95;letter-spacing:-.075em;text-transform:uppercase;color:#f0edf0;text-shadow:0 3px 0 #64283d,0 12px 45px #000b; }
+  .fog-main-logo em { color:#e24b68;font-style:normal;text-shadow:0 0 35px #d33b5a88,0 3px 0 #68253d; }
+  .fog-title-rule { width:90px;height:3px;margin:24px auto 16px;background:linear-gradient(90deg,transparent,#e24b68,transparent);box-shadow:0 0 20px #e24b6877; }
+  .fog-title-copy p { margin:0;color:#b9b6c2;font-size:clamp(9px,1.2vw,12px);font-weight:750;letter-spacing:.22em; }
+  .fog-branches { position:absolute;z-index:5;top:-10%;width:28%;height:76%;opacity:.85;background:#05070c;filter:drop-shadow(0 0 9px #000); }
+  .branch-left { left:-3%;clip-path:polygon(0 0,24% 0,34% 18%,58% 26%,45% 30%,80% 45%,62% 48%,100% 68%,76% 66%,100% 100%,55% 100%,36% 76%,20% 54%,0 40%); }
+  .branch-right { right:-4%;transform:scaleX(-1);clip-path:polygon(0 0,24% 0,34% 18%,58% 26%,45% 30%,80% 45%,62% 48%,100% 68%,76% 66%,100% 100%,55% 100%,36% 76%,20% 54%,0 40%); }
+  .fog-pines { position:absolute;left:0;right:0;bottom:14%;height:38%;background:#090b12; }
+  .pines-back { z-index:2;opacity:.65;clip-path:polygon(0 100%,0 68%,5% 68%,9% 16%,14% 68%,19% 40%,24% 100%,30% 52%,35% 100%,42% 20%,49% 100%,56% 48%,62% 100%,69% 15%,76% 100%,83% 44%,90% 100%,95% 30%,100% 100%); }
+  .pines-front { z-index:6;bottom:7%;height:36%;background:#05070b;clip-path:polygon(0 100%,0 55%,4% 55%,8% 0,13% 55%,18% 28%,23% 100%,30% 42%,36% 100%,43% 8%,50% 100%,57% 35%,64% 100%,72% 0,79% 100%,86% 30%,92% 100%,97% 18%,100% 100%); }
+  .fog-cliff { position:absolute;z-index:7;bottom:8%;left:0;width:100%;height:17%;background:linear-gradient(180deg,#15121a,#080b11);clip-path:polygon(0 75%,15% 45%,26% 62%,38% 18%,51% 54%,64% 40%,77% 72%,88% 32%,100% 60%,100% 100%,0 100%); }
+  .fog-lighthouse { position:absolute;z-index:4;bottom:21%;left:51%;width:26px;height:105px;background:linear-gradient(90deg,#25212a,#5c4851,#17151d);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);filter:drop-shadow(0 0 12px #e65d6b55); }
+  .fog-lighthouse i { position:absolute;top:3px;left:5px;width:16px;height:12px;background:#ffb6a2;box-shadow:0 0 30px 12px #ff786d99;animation:beacon 3s ease-in-out infinite; }
+  .fog-lighthouse b { position:absolute;top:-9px;left:2px;width:22px;height:10px;background:#17151d; }
+  .fog-water { position:absolute;z-index:8;bottom:0;left:-5%;width:110%;height:14%;background:linear-gradient(#25232f,#080b12);clip-path:polygon(0 25%,8% 15%,17% 24%,25% 12%,33% 27%,42% 10%,51% 23%,60% 8%,69% 25%,78% 11%,88% 25%,100% 8%,100% 100%,0 100%); }
+  .fog-water-shimmer { position:absolute;z-index:9;bottom:4%;left:-40%;width:40%;height:2px;background:#db6877;box-shadow:0 0 18px 3px #d84a6877;animation:shimmerTravel 8s linear infinite; }
+  .fog-mist { position:absolute;z-index:4;left:-40%;width:180%;height:22%;border-radius:50%;background:linear-gradient(90deg,transparent,#c5c4d01b,#e5dce01c,transparent);filter:blur(20px);pointer-events:none; }
+  .mist-a { top:48%;animation:mistDrift 19s linear infinite; }
+  .mist-b { top:63%;opacity:.75;animation:mistDrift 26s linear infinite reverse; }
+  .mist-c { top:76%;opacity:.5;animation:mistDrift 32s linear infinite; }
+  .fog-fireflies { position:absolute;z-index:7;inset:0;pointer-events:none; }
+  .fog-fireflies i { position:absolute;width:3px;height:3px;border-radius:50%;background:#ff8a9a;box-shadow:0 0 10px 3px #ff657766;animation:firefly 5s ease-in-out infinite; }
+  .fog-fireflies i:nth-child(1){left:14%;top:44%;animation-delay:-1s}.fog-fireflies i:nth-child(2){left:27%;top:62%;animation-delay:-3s}.fog-fireflies i:nth-child(3){left:78%;top:48%;animation-delay:-2s}.fog-fireflies i:nth-child(4){left:87%;top:67%;animation-delay:-4s}.fog-fireflies i:nth-child(5){left:62%;top:38%;animation-delay:-2.5s}.fog-fireflies i:nth-child(6){left:43%;top:70%;animation-delay:-.5s}.fog-fireflies i:nth-child(7){left:9%;top:76%;animation-delay:-3.5s}.fog-fireflies i:nth-child(8){left:70%;top:79%;animation-delay:-1.5s}.fog-fireflies i:nth-child(9){left:35%;top:49%;animation-delay:-4.5s}.fog-fireflies i:nth-child(10){left:93%;top:39%;animation-delay:-2.2s}.fog-fireflies i:nth-child(11){left:54%;top:58%;animation-delay:-3.2s}.fog-fireflies i:nth-child(12){left:19%;top:32%;animation-delay:-.8s}
+  .fog-title-bottom { position:relative;z-index:10;margin-top:-1px;min-height:190px;padding:22px max(20px,calc((100vw - 850px)/2)) 35px;background:linear-gradient(180deg,#090b12,#05070c);border-top:1px solid #8b344a55; }
+  .fog-how { display:flex;justify-content:center;flex-wrap:wrap;gap:15px;color:#8c8998;font-size:9px;font-weight:850;letter-spacing:.17em; }
+  .fog-how span { color:#e0526d; }
+  .fog-entry-row { width:min(760px,100%);margin:26px auto 0;display:flex;align-items:center;justify-content:space-between;gap:20px; }
+  .fog-entry-status { display:grid;grid-template-columns:10px 1fr;column-gap:9px;align-items:center;color:#ddd9e2;font-size:10px;font-weight:850;letter-spacing:.12em; }
+  .fog-entry-status small { grid-column:2;color:#777585;font-size:9px;letter-spacing:.13em;margin-top:4px; }
+  .fog-live-dot { width:7px;height:7px;border-radius:50%;background:#e34d68;box-shadow:0 0 0 0 #e34d6866;animation:livePulse 1.8s infinite; }
+  .fog-enter-button { display:flex;align-items:center;justify-content:space-between;gap:25px;min-width:min(310px,55vw);padding:17px 20px;border:1px solid #d54b65;background:linear-gradient(110deg,#321622,#17121b);color:#f8edf0;font-size:12px;font-weight:950;letter-spacing:.2em;cursor:pointer;box-shadow:0 0 25px #b12c4b1c;transition:transform .2s,box-shadow .2s,background .2s; }
+  .fog-enter-button b { color:#f36b80;font-size:20px;transition:transform .2s; }
+  .fog-enter-button:hover { transform:translateY(-3px);background:linear-gradient(110deg,#4a1c2b,#201722);box-shadow:0 8px 35px #c536583d; }
+  .fog-enter-button:hover b { transform:translate(4px,4px); }
+  .fog-gameplay { min-height:100vh;padding:22px 16px 50px;background:radial-gradient(ellipse at 50% 0,#263047,#0b101b 52%,#05070c);text-align:center; }
   .fog-gameplay[hidden],.fog-title-screen[hidden] { display:none !important; }
-  .fog-gameplay .fog-ocean { max-width:760px;height:190px;margin:0 auto 15px;border-radius:0; }
-  .fog-gameplay .fog-prompt { background:#111d36;border:2px solid #47d9ef;border-radius:0;color:#f1f8ff; }
-  .fog-gameplay .fog-answer-form input { border-radius:0 !important;background:#101d35 !important; }
-  .fog-gameplay .btn { border-radius:0; }
-  @keyframes krillFloat { from{transform:translateY(-7px)} to{transform:translateY(8px)} }
+  .fog-gameplay .fog-ocean { max-width:760px;height:190px;margin:0 auto 15px;border-radius:12px; }
+  .fog-gameplay .fog-prompt { background:#111d2c;border:1px solid #914253;border-radius:12px;color:#f1f1f6; }
+  .fog-gameplay .fog-answer-form input { border-radius:9px !important;background:#101522 !important; }
+  @keyframes moonPulse { 0%,100%{transform:scale(1);filter:brightness(.92)}50%{transform:scale(1.04);filter:brightness(1.12)} }
+  @keyframes glowBreathe { from{opacity:.08;transform:scale(.85)}to{opacity:.2;transform:scale(1.12)} }
+  @keyframes titleReveal { from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)} }
+  @keyframes mistDrift { from{transform:translateX(-8%)}to{transform:translateX(8%)} }
+  @keyframes firefly { 0%,100%{opacity:.12;transform:translate(0,0) scale(.7)}50%{opacity:1;transform:translate(10px,-16px) scale(1.5)} }
+  @keyframes beacon { 0%,100%{opacity:.65;box-shadow:0 0 20px 8px #ff786d66}50%{opacity:1;box-shadow:0 0 45px 22px #ff786dcc} }
+  @keyframes shimmerTravel { from{transform:translateX(0);opacity:0}20%{opacity:.8}to{transform:translateX(400%);opacity:0} }
+  @keyframes livePulse { 0%{box-shadow:0 0 0 0 #e34d6866}70%{box-shadow:0 0 0 9px #e34d6800}100%{box-shadow:0 0 0 0 #e34d6800} }
   @media(max-width:600px) {
-    .krillion-sky { height:51vh;min-height:340px; }
-    .krillion-boat { left:5%;transform:scale(.78);transform-origin:bottom left; }
-    .krillion-start-area { padding:16px 14px 24px; }
-    .krillion-event { font-size:15px; }
+    .fog-title-art { height:66vh;min-height:480px; }
+    .fog-title-copy { top:19%;left:4%;right:4%; }
+    .fog-title-kicker { font-size:8px;letter-spacing:.13em;gap:6px; }
+    .fog-title-kicker span { width:14px; }
+    .fog-main-logo { font-size:clamp(43px,12vw,70px); }
+    .fog-title-copy p { font-size:8px;line-height:1.8; }
+    .fog-lighthouse { left:57%;transform:scale(.8);transform-origin:bottom center; }
+    .fog-entry-row { align-items:stretch;flex-direction:column; }
+    .fog-enter-button { width:100%;min-width:0; }
+    .fog-how { gap:8px;font-size:8px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .fog-title-screen *,.fog-title-screen *::before,.fog-title-screen *::after { animation:none !important;transition:none !important; }
   }
 
 </style>
@@ -821,26 +853,29 @@
     <div class="mini-game-panel" data-game-panel="fog-dive" hidden>
       <div class="fog-krillion-shell">
         <div class="fog-title-screen" id="fogTitleScreen">
-          <div class="krillion-sky">
-            <div class="krillion-cloud cloud-one"></div>
-            <div class="krillion-cloud cloud-two"></div>
-            <div class="krillion-brand">KRILLION</div>
-            <div class="krillion-subtitle">THE DAILY DIVE</div>
-            <div class="krillion-tagline">7 prompts · 25 seconds each · rarer answers sink deeper</div>
-            <div class="krillion-boat" aria-hidden="true">
-              <span class="boat-flag"></span><span class="boat-mast"></span>
-              <span class="boat-cabin"></span><span class="boat-hull"></span>
+          <div class="fog-title-art" aria-hidden="true">
+            <div class="fog-moon"></div><div class="fog-branches branch-left"></div><div class="fog-branches branch-right"></div>
+            <div class="fog-pines pines-back"></div><div class="fog-pines pines-front"></div>
+            <div class="fog-red-glow"></div>
+            <div class="fog-mist mist-a"></div><div class="fog-mist mist-b"></div><div class="fog-mist mist-c"></div>
+            <div class="fog-fireflies"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="fog-title-copy">
+              <div class="fog-title-kicker"><span></span> DEAD BY DAYLIGHT · COMMUNITY CHALLENGE <span></span></div>
+              <div class="fog-main-logo">THE <em>FOG</em> DIVE</div>
+              <div class="fog-title-rule"></div>
+              <p>SEVEN QUESTIONS. ONE DESCENT. HOW DEEP CAN YOU GO?</p>
             </div>
+            <div class="fog-lighthouse"><i></i><b></b></div>
+            <div class="fog-cliff"></div>
+            <div class="fog-water"></div>
+            <div class="fog-water-shimmer"></div>
           </div>
-          <div class="krillion-sea">
-            <div class="krillion-waterline"></div>
-            <div class="krillion-sparkles"></div>
-            <div class="krillion-krill">🦐</div>
-          </div>
-          <div class="krillion-start-area">
-            <div class="krillion-how">▸ HOW TO PLAY</div>
-            <div class="krillion-event">🐡 PUFFER PARTY <small>● 11,484 playing</small></div>
-            <button class="krillion-begin" id="fogBegin" type="button">▼ BEGIN DESCENT ▼</button>
+          <div class="fog-title-bottom">
+            <div class="fog-how"><span>01</span> NAME THE ANSWER <span>02</span> BEAT THE CLOCK <span>03</span> SINK DEEPER</div>
+            <div class="fog-entry-row">
+              <div class="fog-entry-status"><span class="fog-live-dot"></span><span>THE ENTITY IS WAITING</span><small>7 ROUNDS · 25 SECONDS EACH</small></div>
+              <button class="fog-enter-button" id="fogBegin" type="button"><span>ENTER THE FOG</span><b>↘</b></button>
+            </div>
           </div>
         </div>
         <div class="fog-gameplay" id="fogGameplay" hidden>
