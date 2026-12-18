@@ -570,6 +570,53 @@
     .card:hover { border-color: #484044; }
   }
 
+
+  /* Krillion landing screen — pixel-art ocean layout */
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) { background:#bce5ec; }
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) main { width:100%;max-width:none;margin:0;padding:0; }
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) #mini-games { margin:0; }
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) #mini-games > h2,
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) .mini-game-tabs { display:none; }
+  .fog-krillion-shell { min-height:100vh;overflow:hidden;background:#07111d;color:#eafaff;font-family:"Courier New",monospace; }
+  .fog-title-screen { min-height:100vh;display:flex;flex-direction:column;position:relative; }
+  .krillion-sky { height:56vh;min-height:390px;position:relative;overflow:hidden;text-align:center;color:#253e56;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 1px,transparent 1px 4px),linear-gradient(#b6e2eb,#e8f5f4 88%); }
+  .krillion-cloud { position:absolute;height:32px;background:#f4f8f5;opacity:.85;image-rendering:pixelated;clip-path:polygon(0 35%,10% 35%,10% 0,40% 0,40% 20%,75% 20%,75% 0,100% 0,100% 70%,88% 70%,88% 100%,15% 100%,15% 75%,0 75%); }
+  .cloud-one { width:38%;top:0;left:29%; }
+  .cloud-two { width:24%;top:20px;right:7%;opacity:.5; }
+  .krillion-brand { position:relative;margin:clamp(65px,12vh,110px) auto 0;color:#d8f5f6;font-size:clamp(42px,8vw,88px);font-weight:1000;letter-spacing:.13em;line-height:1;
+    text-shadow:-4px 3px #f05c88,4px -3px #47d7e8; }
+  .krillion-subtitle { margin-top:25px;color:#31b8cc;font-size:clamp(13px,2vw,22px);font-weight:900;letter-spacing:.38em; }
+  .krillion-tagline { margin:18px 12px 0;color:#536b87;font-size:clamp(10px,1.4vw,15px);font-weight:900;letter-spacing:.12em; }
+  .krillion-boat { position:absolute;left:10%;bottom:-4px;width:190px;height:125px; }
+  .boat-hull { position:absolute;bottom:4px;left:0;width:190px;height:34px;background:#101e2b;clip-path:polygon(5% 0,100% 0,90% 75%,76% 100%,13% 100%,0 65%); }
+  .boat-mast { position:absolute;left:83px;bottom:38px;width:7px;height:88px;background:#101e2b; }
+  .boat-flag { position:absolute;left:48px;bottom:113px;width:42px;height:32px;background:#ef557d;clip-path:polygon(100% 0,100% 100%,0 78%,15% 48%,0 24%); }
+  .boat-cabin { position:absolute;left:62px;bottom:38px;width:74px;height:30px;background:#101e2b;clip-path:polygon(0 100%,0 35%,25% 35%,25% 0,75% 0,75% 35%,100% 35%,100% 100%); }
+  .krillion-sea { flex:1;min-height:160px;position:relative;overflow:hidden;background:linear-gradient(#145276 0%,#0d3b5c 55%,#061629 100%); }
+  .krillion-waterline { position:absolute;top:-10px;left:-2%;width:104%;height:22px;background:#1a5875;clip-path:polygon(0 35%,12% 45%,25% 25%,40% 55%,54% 30%,68% 50%,82% 25%,100% 45%,100% 100%,0 100%); }
+  .krillion-sparkles { position:absolute;inset:0;opacity:.5;background-image:radial-gradient(#8de8f2 1px,transparent 1.5px),radial-gradient(#8de8f2 1px,transparent 1.5px);background-size:173px 89px,251px 131px;background-position:22px 20px,91px 47px; }
+  .krillion-krill { position:absolute;right:12%;top:34%;font-size:26px;filter:drop-shadow(0 0 8px #ff4c82);animation:krillFloat 3s ease-in-out infinite alternate; }
+  .krillion-start-area { position:relative;min-height:190px;margin-top:-1px;padding:18px 20px 28px;background:#06111f;display:flex;flex-direction:column;align-items:center;gap:12px; }
+  .krillion-how { width:min(610px,100%);font-size:10px;letter-spacing:.22em;color:#92a9bc;text-align:left; }
+  .krillion-event { width:min(350px,100%);padding:16px 12px;border:3px solid #45d9ee;background:#111d36;color:#e8f6ff;font-size:19px;font-weight:900;letter-spacing:.14em;box-shadow:4px 4px 0 #102b44; }
+  .krillion-event small { color:#8ea7c4;font-size:9px;letter-spacing:0; }
+  .krillion-begin { width:min(610px,100%);min-height:78px;border:3px solid #47d9ef;background:#111d36;color:#e9f7ff;font:900 clamp(16px,2vw,22px) "Courier New",monospace;letter-spacing:.2em;cursor:pointer;box-shadow:4px 4px 0 #0b3045; }
+  .krillion-begin:hover { background:#1a2c4b; }
+  .fog-gameplay { min-height:100vh;padding:22px 16px 50px;background:linear-gradient(#bce5ec 0 22%,#125078 22% 48%,#06111f 48%);text-align:center; }
+  .fog-gameplay[hidden],.fog-title-screen[hidden] { display:none !important; }
+  .fog-gameplay .fog-ocean { max-width:760px;height:190px;margin:0 auto 15px;border-radius:0; }
+  .fog-gameplay .fog-prompt { background:#111d36;border:2px solid #47d9ef;border-radius:0;color:#f1f8ff; }
+  .fog-gameplay .fog-answer-form input { border-radius:0 !important;background:#101d35 !important; }
+  .fog-gameplay .btn { border-radius:0; }
+  @keyframes krillFloat { from{transform:translateY(-7px)} to{transform:translateY(8px)} }
+  @media(max-width:600px) {
+    .krillion-sky { height:51vh;min-height:340px; }
+    .krillion-boat { left:5%;transform:scale(.78);transform-origin:bottom left; }
+    .krillion-start-area { padding:16px 14px 24px; }
+    .krillion-event { font-size:15px; }
+  }
+
 </style>
 </head>
 <body>
@@ -772,40 +819,61 @@
     </div>
 
     <div class="mini-game-panel" data-game-panel="fog-dive" hidden>
-      <div class="card guess-game fog-dive-game">
-        <span class="eyebrow">DEAD BY DAYLIGHT · RARE ANSWER CHALLENGE</span>
-        <h3>The Fog Dive</h3>
-        <p class="guess-intro">7 prompts. 25 seconds each. Give a correct answer that other players might not think of. Rarer answers earn more depth.</p>
-        <div class="fog-ocean" id="fogOcean" aria-hidden="true">
-          <div class="fog-light"></div><div class="fog-sonar"></div>
-          <div class="fog-krill-cloud" id="fogKrillCloud">
-            <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
-            <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
-            <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
-            <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+      <div class="fog-krillion-shell">
+        <div class="fog-title-screen" id="fogTitleScreen">
+          <div class="krillion-sky">
+            <div class="krillion-cloud cloud-one"></div>
+            <div class="krillion-cloud cloud-two"></div>
+            <div class="krillion-brand">KRILLION</div>
+            <div class="krillion-subtitle">THE DAILY DIVE</div>
+            <div class="krillion-tagline">7 prompts · 25 seconds each · rarer answers sink deeper</div>
+            <div class="krillion-boat" aria-hidden="true">
+              <span class="boat-flag"></span><span class="boat-mast"></span>
+              <span class="boat-cabin"></span><span class="boat-hull"></span>
+            </div>
           </div>
-          <div class="fog-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="fog-ocean-label"><b id="fogOceanDepth">SURFACE</b><small>THE ENTITY'S ABYSS</small></div>
-          <div class="fog-seafloor"></div>
+          <div class="krillion-sea">
+            <div class="krillion-waterline"></div>
+            <div class="krillion-sparkles"></div>
+            <div class="krillion-krill">🦐</div>
+          </div>
+          <div class="krillion-start-area">
+            <div class="krillion-how">▸ HOW TO PLAY</div>
+            <div class="krillion-event">🐡 PUFFER PARTY <small>● 11,484 playing</small></div>
+            <button class="krillion-begin" id="fogBegin" type="button">▼ BEGIN DESCENT ▼</button>
+          </div>
         </div>
-        <div class="fog-dive-stats">
-          <div class="game-stat"><small>Depth</small><strong id="fogDepth">0 m</strong></div>
-          <div class="game-stat"><small>Prompt</small><strong id="fogRound">0 / 7</strong></div>
-          <div class="game-stat"><small>Time</small><strong id="fogTimer">25s</strong></div>
+        <div class="fog-gameplay" id="fogGameplay" hidden>
+          <div class="fog-ocean" id="fogOcean" aria-hidden="true">
+            <div class="fog-light"></div><div class="fog-sonar"></div>
+            <div class="fog-krill-cloud" id="fogKrillCloud">
+              <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+              <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+              <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+              <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+            </div>
+            <div class="fog-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="fog-ocean-label"><b id="fogOceanDepth">SURFACE</b><small>THE ENTITY'S ABYSS</small></div>
+            <div class="fog-seafloor"></div>
+          </div>
+          <div class="fog-dive-stats">
+            <div class="game-stat"><small>Depth</small><strong id="fogDepth">0 m</strong></div>
+            <div class="game-stat"><small>Prompt</small><strong id="fogRound">0 / 7</strong></div>
+            <div class="game-stat"><small>Time</small><strong id="fogTimer">25s</strong></div>
+          </div>
+          <div class="fog-progress"><span id="fogProgress"></span></div>
+          <p class="fog-prompt" id="fogPrompt">Ready to enter the Fog?</p>
+          <form id="fogAnswerForm" class="fog-answer-form">
+            <input id="fogAnswer" type="text" maxlength="60" autocomplete="off" placeholder="Type your answer..." aria-label="Your answer" disabled>
+            <button class="btn" id="fogSubmit" type="submit" disabled>Submit</button>
+          </form>
+          <p class="guess-feedback" id="fogFeedback" role="status">Start a dive to begin.</p>
+          <p class="fog-tier" id="fogTier">PLANKTON · 10 m to 100 m</p>
+          <div class="guess-footer">
+            <button class="btn alt" id="fogStart" type="button" hidden>Dive again</button>
+            <button class="btn" id="fogNext" type="button" hidden>Next prompt</button>
+          </div>
         </div>
-        <div class="fog-progress"><span id="fogProgress"></span></div>
-        <p class="fog-prompt" id="fogPrompt">Ready to enter the Fog?</p>
-        <form id="fogAnswerForm" class="fog-answer-form">
-          <input id="fogAnswer" type="text" maxlength="60" autocomplete="off" placeholder="Type your answer..." aria-label="Your answer" disabled>
-          <button class="btn" id="fogSubmit" type="submit" disabled>Submit</button>
-        </form>
-        <p class="guess-feedback" id="fogFeedback" role="status">Start a dive to begin.</p>
-        <p class="fog-tier" id="fogTier">PLANKTON · 10 m to 100 m</p>
-        <div class="guess-footer">
-          <button class="btn" id="fogStart" type="button">Start dive</button>
-          <button class="btn alt" id="fogNext" type="button" hidden>Next prompt</button>
-        </div>
-        <p class="fog-note">Original fan-made DBD trivia mode. Answer rarity tiers are curated for this minigame, not live player statistics.</p>
       </div>
     </div>
 
@@ -1755,10 +1823,17 @@
     fogEndRound('Correct: ' + entry[0] + '! You earned ' + (points * 10) + ' metres.', true);
   });
   fogNext.addEventListener('click', () => { fogIndex++; fogLoadPrompt(); });
+  const fogTitleScreen = document.getElementById('fogTitleScreen');
+  const fogGameplay = document.getElementById('fogGameplay');
+  document.getElementById('fogBegin').addEventListener('click', () => {
+    fogTitleScreen.hidden = true;
+    fogGameplay.hidden = false;
+    fogStart.click();
+  });
   fogStart.addEventListener('click', () => {
     clearInterval(fogClock); fogDeck = [...fogPrompts].sort(() => Math.random() - .5).slice(0,7);
     fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'SURFACE'; fogOcean.classList.remove('deep-water','swarm-burst'); fogOcean.classList.add('is-diving'); fogStart.hidden = true;
-    fogStart.textContent = 'Start dive'; fogLoadPrompt();
+    fogStart.textContent = 'Dive again'; fogLoadPrompt();
   });
 
   const survivorRoster = [
