@@ -2264,13 +2264,21 @@
 
   skillHitBtn.addEventListener('click', hitSkillCheck);
   window.addEventListener('keydown', event => {
-    if (event.code === 'Space' && location.hash === '#mini-games') {
-      event.preventDefault();
-      if (!skillRunning) {
-        skillStartBtn.click();
-      } else {
-        hitSkillCheck();
-      }
+    if (event.code !== 'Space' || location.hash !== '#mini-games') return;
+
+    // Never steal Space from text fields: Fog Dive needs it for normal spaces in answers.
+    const target = event.target;
+    if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+
+    // The Space shortcut belongs only to the Skill Check tab.
+    const skillPanel = document.querySelector('[data-game-panel="skill"]');
+    if (!skillPanel || skillPanel.hidden) return;
+
+    event.preventDefault();
+    if (!skillRunning) {
+      skillStartBtn.click();
+    } else {
+      hitSkillCheck();
     }
   });
 
