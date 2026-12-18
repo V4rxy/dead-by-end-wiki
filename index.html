@@ -949,6 +949,7 @@
   @media(prefers-reduced-motion:reduce) {
     .fog-entity-realm.answer-impact,.fog-entity-realm.answer-impact *,.fog-gameplay .fog-question-console.fog-correct-hit {animation-duration:.01ms!important;animation-iteration-count:1!important;}
     .fog-descent-scene::before,.fog-descent-scene::after {display:none!important;}
+    .fog-descent-scene,.fog-depth-darkness {transition:none!important;}
   }
 
 
@@ -1265,10 +1266,10 @@
 
   /* Keep the first prompt in the untouched shallows. A correct answer sends the world rushing past as the player dives lower. */
   .fog-descent-scene {position:absolute;inset:0;overflow:hidden;transform-origin:50% 48%;will-change:transform,filter;}
-  .fog-descent-scene::before {content:"";position:absolute;z-index:29;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
-    background:radial-gradient(ellipse at 50% 43%,#fff1e45c 0%,transparent 34%),linear-gradient(180deg,transparent 12%,#d85b7338 48%,#02050bd9 100%);}
+  .fog-descent-scene::before {content:"";position:absolute;z-index:29;inset:0;pointer-events:none;opacity:0;mix-blend-mode:multiply;
+    background:linear-gradient(180deg,transparent 5%,#080b13a8 42%,#02040af2 100%),radial-gradient(ellipse at 50% 45%,transparent 0%,#02040a88 100%);}
   .fog-descent-scene::after {content:"";position:absolute;z-index:30;inset:-110% -10%;pointer-events:none;opacity:0;mix-blend-mode:screen;
-    background:repeating-linear-gradient(180deg,transparent 0 4.5%,#e7e9f02c 4.8%,transparent 5.2% 9%),linear-gradient(180deg,transparent 0%,#ec718522 48%,transparent 100%);}
+    background:repeating-linear-gradient(180deg,transparent 0 5%,#d7e1ec18 5.2%,transparent 5.5% 10%);}
   .fog-entity-realm.dive-transition .fog-descent-scene {animation:fogCameraDive 1.85s cubic-bezier(.12,.78,.16,1) both;}
   .fog-entity-realm.dive-transition .fog-descent-scene::before {animation:fogDepthFlash 1.35s ease-out both;}
   .fog-entity-realm.dive-transition .fog-descent-scene::after {animation:fogDropStreaks 1.55s cubic-bezier(.2,.75,.2,1) both;}
@@ -1281,25 +1282,39 @@
   .fog-entity-realm.answer-impact .fog-rift {animation:riftFlash 1.15s cubic-bezier(.14,.82,.22,1) both;}
   .fog-gameplay .fog-question-console.fog-correct-hit {animation:correctConsoleHit .9s cubic-bezier(.15,.8,.2,1) both;}
   .fog-descent-scene {
-    transform:translate3d(0,var(--fog-background-offset,0%),0) scale(1.1);
+    transform:translate3d(0,var(--fog-background-offset,0%),0) scale(var(--fog-background-scale,1));
     filter:brightness(var(--fog-scene-brightness,1)) saturate(var(--fog-scene-saturation,1));
-    transition:transform 1.25s cubic-bezier(.2,.75,.2,1),filter 1.6s ease;
+    transition:transform 1.35s cubic-bezier(.18,.72,.2,1),filter 1.6s ease;
   }
   .fog-depth-darkness {
     position:absolute;z-index:25;inset:0;pointer-events:none;
     opacity:var(--fog-darkness,0);
-    background:linear-gradient(180deg,#02040a22 0%,#03050bd1 100%),radial-gradient(ellipse at 50% 42%,transparent 0%,#02040a99 100%);
-    transition:opacity 1.7s ease;
+    background:linear-gradient(180deg,#02040a35 0%,#03050bdc 100%),radial-gradient(ellipse at 50% 42%,transparent 0%,#02040ad9 100%);
+    transition:opacity 1.8s ease;
   }
-  .fog-entity-realm.dive-transition .fog-descent-scene {animation:fogCameraDive 2.15s cubic-bezier(.12,.78,.16,1) both;}
+  .fog-entity-realm.dive-transition .fog-descent-scene {animation:fogCameraDive 2.15s cubic-bezier(.18,.72,.2,1) both;}
+  .fog-entity-realm.dive-transition .fog-descent-scene::before {animation:fogShadeSweep 1.65s ease-in-out both;}
+  .fog-entity-realm.dive-transition .fog-descent-scene::after {animation:fogDropStreaks 1.55s cubic-bezier(.2,.75,.2,1) both;}
+  .fog-entity-realm.answer-impact .fog-forest {animation:none!important;}
+  .fog-entity-realm.answer-impact .fog-bank {animation-name:mistRoll!important;animation-duration:var(--fog-bank-speed,22s)!important;}
+  .fog-entity-realm.answer-impact .fog-horizon-glow {animation-name:horizonBreath!important;}
+  .fog-entity-realm.answer-impact .fog-ash i {animation-name:ashDrift!important;animation-duration:var(--ash-time)!important;}
+  .fog-entity-realm.swarm-burst .realm-backdrop {animation:none!important;}
+  .fog-gameplay .fog-question-console.fog-correct-hit {animation:correctConsoleHit .52s ease-out both;}
   @keyframes fogCameraDive {
-    0%{transform:translate3d(0,var(--fog-background-from,0%),0) scale(1.08);filter:brightness(1.08) saturate(1) blur(0)}
-    12%{transform:translate3d(0,calc(var(--fog-background-from,0%) + 5%),0) scale(1.14);filter:brightness(1.22) saturate(1.05) blur(0)}
-    34%{transform:translate3d(0,calc(var(--fog-background-offset,0%) + 13%),0) scale(1.28);filter:brightness(.78) saturate(.88) blur(2px)}
-    61%{transform:translate3d(0,calc(var(--fog-background-offset,0%) + 31%),0) scale(1.48);filter:brightness(.32) saturate(.62) blur(8px)}
-    82%{transform:translate3d(0,calc(var(--fog-background-offset,0%) + 13%),0) scale(1.25);filter:brightness(.43) saturate(.68) blur(3px)}
-    100%{transform:translate3d(0,var(--fog-background-offset,0%),0) scale(1.1);filter:brightness(var(--fog-scene-brightness,.78)) saturate(var(--fog-scene-saturation,.8)) blur(0)}
+    0%{transform:translate3d(0,var(--fog-background-from,0%),0) scale(var(--fog-background-scale-from,1));filter:brightness(var(--fog-scene-brightness-from,1)) saturate(1) blur(0)}
+    15%{transform:translate3d(0,calc(var(--fog-background-from,0%) + 1.4%),0) scale(calc(var(--fog-background-scale-from,1) + .025));filter:brightness(.96) saturate(.98) blur(0)}
+    48%{transform:translate3d(0,calc(var(--fog-background-offset,0%) + 2.5%),0) scale(calc(var(--fog-background-scale,1) + .035));filter:brightness(.62) saturate(.78) blur(2px)}
+    72%{transform:translate3d(0,calc(var(--fog-background-offset,0%) + 1.2%),0) scale(calc(var(--fog-background-scale,1) + .015));filter:brightness(.48) saturate(.68) blur(1px)}
+    100%{transform:translate3d(0,var(--fog-background-offset,0%),0) scale(var(--fog-background-scale,1));filter:brightness(var(--fog-scene-brightness,.42)) saturate(var(--fog-scene-saturation,.58)) blur(0)}
   }
+  @keyframes fogShadeSweep {0%{opacity:0}35%{opacity:.18}72%{opacity:.72}100%{opacity:.25}}
+  @keyframes fogDropStreaks {0%{transform:translateY(-35%);opacity:0}22%{opacity:.28}70%{opacity:.12}100%{transform:translateY(38%);opacity:0}}
+  @keyframes correctConsoleHit {
+    0%,100%{transform:translateY(0);box-shadow:0 25px 90px #0005,0 0 55px #53d3d114;border-color:#a66c774a}
+    42%{transform:translateY(-3px);box-shadow:0 0 42px #b65b6b33,0 25px 90px #0007;border-color:#d98a95}
+  }
+  .fog-next-button:disabled {opacity:.55;cursor:wait;filter:saturate(.6);box-shadow:none;transform:none;}
   @keyframes fogDepthFlash {
     0%{opacity:0}
     10%{opacity:.9}
@@ -3003,13 +3018,18 @@
 
     // Each cleared question pushes the scenery farther DOWN and permanently darkens the realm.
     const clearedCount = Math.min(7, fogIndex + 1);
-    const previousShift = Math.max(0, (clearedCount - 1) * 2.8);
-    const nextShift = clearedCount * 2.8;
+    const previousShift = Math.max(0, (clearedCount - 1) * 3.1);
+    const nextShift = clearedCount * 3.1;
+    const previousScale = 1 + (clearedCount - 1) * .07;
+    const nextScale = 1 + clearedCount * .07;
     fogOcean.style.setProperty('--fog-background-from', previousShift + '%');
     fogOcean.style.setProperty('--fog-background-offset', nextShift + '%');
-    fogOcean.style.setProperty('--fog-scene-brightness', Math.max(.4, 1 - clearedCount * .085).toFixed(3));
-    fogOcean.style.setProperty('--fog-scene-saturation', Math.max(.58, 1 - clearedCount * .055).toFixed(3));
-    fogOcean.style.setProperty('--fog-darkness', Math.min(.78, .20 + clearedCount * .075).toFixed(3));
+    fogOcean.style.setProperty('--fog-background-scale-from', previousScale.toFixed(3));
+    fogOcean.style.setProperty('--fog-background-scale', nextScale.toFixed(3));
+    fogOcean.style.setProperty('--fog-scene-brightness-from', Math.max(.42, 1 - (clearedCount - 1) * .085).toFixed(3));
+    fogOcean.style.setProperty('--fog-scene-brightness', Math.max(.38, 1 - clearedCount * .085).toFixed(3));
+    fogOcean.style.setProperty('--fog-scene-saturation', Math.max(.55, 1 - clearedCount * .06).toFixed(3));
+    fogOcean.style.setProperty('--fog-darkness', Math.min(.82, .18 + clearedCount * .085).toFixed(3));
 
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const consolePanel = fogGameplay.querySelector('.fog-question-console');
