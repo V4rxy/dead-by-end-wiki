@@ -1280,13 +1280,25 @@
   .fog-entity-realm.answer-impact .fog-ash i {animation:ashDive 1.4s ease-in both;}
   .fog-entity-realm.answer-impact .fog-rift {animation:riftFlash 1.15s cubic-bezier(.14,.82,.22,1) both;}
   .fog-gameplay .fog-question-console.fog-correct-hit {animation:correctConsoleHit .9s cubic-bezier(.15,.8,.2,1) both;}
+  .fog-descent-scene {
+    transform:translate3d(0,var(--fog-background-offset,0%),0) scale(1.1);
+    filter:brightness(var(--fog-scene-brightness,1)) saturate(var(--fog-scene-saturation,1));
+    transition:transform 1.25s cubic-bezier(.2,.75,.2,1),filter 1.6s ease;
+  }
+  .fog-depth-darkness {
+    position:absolute;z-index:25;inset:0;pointer-events:none;
+    opacity:var(--fog-darkness,0);
+    background:linear-gradient(180deg,#02040a22 0%,#03050bd1 100%),radial-gradient(ellipse at 50% 42%,transparent 0%,#02040a99 100%);
+    transition:opacity 1.7s ease;
+  }
+  .fog-entity-realm.dive-transition .fog-descent-scene {animation:fogCameraDive 2.15s cubic-bezier(.12,.78,.16,1) both;}
   @keyframes fogCameraDive {
-    0%{transform:translate3d(0,0,0) scale(1);filter:brightness(1) blur(0)}
-    9%{transform:translate3d(0,1.5%,0) scale(1.025);filter:brightness(1.5) blur(0)}
-    32%{transform:translate3d(0,-9%,0) scale(1.13);filter:brightness(1.08) blur(1px)}
-    58%{transform:translate3d(0,-27%,0) scale(1.32);filter:brightness(.42) blur(8px)}
-    76%{transform:translate3d(0,-14%,0) scale(1.2);filter:brightness(.58) blur(4px)}
-    100%{transform:translate3d(0,0,0) scale(1.07);filter:brightness(.78) blur(0)}
+    0%{transform:translate3d(0,var(--fog-background-from,0%),0) scale(1.08);filter:brightness(1.08) saturate(1) blur(0)}
+    12%{transform:translate3d(0,calc(var(--fog-background-from,0%) + 5%),0) scale(1.14);filter:brightness(1.22) saturate(1.05) blur(0)}
+    34%{transform:translate3d(0,calc(var(--fog-background-offset,0%) + 13%),0) scale(1.28);filter:brightness(.78) saturate(.88) blur(2px)}
+    61%{transform:translate3d(0,calc(var(--fog-background-offset,0%) + 31%),0) scale(1.48);filter:brightness(.32) saturate(.62) blur(8px)}
+    82%{transform:translate3d(0,calc(var(--fog-background-offset,0%) + 13%),0) scale(1.25);filter:brightness(.43) saturate(.68) blur(3px)}
+    100%{transform:translate3d(0,var(--fog-background-offset,0%),0) scale(1.1);filter:brightness(var(--fog-scene-brightness,.78)) saturate(var(--fog-scene-saturation,.8)) blur(0)}
   }
   @keyframes fogDepthFlash {
     0%{opacity:0}
@@ -1303,13 +1315,13 @@
   }
   @keyframes forestDiveParallax {
     0%{transform:translate3d(0,0,0) scale(1)}
-    50%{transform:translate3d(0,-13%,0) scale(1.18)}
-    100%{transform:translate3d(0,0,0) scale(1.06)}
+    50%{transform:translate3d(0,18%,0) scale(1.18)}
+    100%{transform:translate3d(0,2%,0) scale(1.06)}
   }
   @keyframes fogBankRush {
     0%{transform:translate3d(0,0,0) scale(1);opacity:.45;filter:blur(18px)}
-    46%{transform:translate3d(0,-24%,0) scale(1.35);opacity:1;filter:blur(38px)}
-    100%{transform:translate3d(0,-8%,0) scale(1.13);opacity:.82;filter:blur(26px)}
+    46%{transform:translate3d(0,25%,0) scale(1.35);opacity:1;filter:blur(38px)}
+    100%{transform:translate3d(0,4%,0) scale(1.13);opacity:.82;filter:blur(26px)}
   }
   @keyframes horizonDiveFlash {
     0%{transform:scale(.85);opacity:.35;filter:blur(42px)}
@@ -1318,8 +1330,8 @@
   }
   @keyframes ashDive {
     0%{transform:translate3d(0,0,0) scale(1);opacity:.2}
-    45%{transform:translate3d(var(--ash-x),-80px,0) scale(2.4);opacity:1}
-    100%{transform:translate3d(calc(var(--ash-x) * -1),-145px,0) scale(.25);opacity:0}
+    45%{transform:translate3d(var(--ash-x),80px,0) scale(2.4);opacity:1}
+    100%{transform:translate3d(calc(var(--ash-x) * -1),145px,0) scale(.25);opacity:0}
   }
   @keyframes correctConsoleHit {
     0%{transform:translateY(0) scale(1);filter:brightness(1);box-shadow:0 25px 90px #0005,0 0 55px #53d3d114}
@@ -1643,6 +1655,7 @@
             <div class="fog-surge fog-surge-left" aria-hidden="true"></div>
             <div class="fog-surge fog-surge-right" aria-hidden="true"></div>
             <div class="fog-ground-shadow"></div>
+            <div class="fog-depth-darkness" aria-hidden="true"></div>
             </div>
           </div>
 
@@ -2980,6 +2993,16 @@
     fogOcean.style.setProperty('--impact-duration', (1.5 - depthTier * .12) + 's');
     fogGameplay.dataset.depthTier = String(depthTier);
 
+    // Each cleared question pushes the scenery farther DOWN and permanently darkens the realm.
+    const clearedCount = Math.min(7, fogIndex + 1);
+    const previousShift = Math.max(0, (clearedCount - 1) * 2.8);
+    const nextShift = clearedCount * 2.8;
+    fogOcean.style.setProperty('--fog-background-from', previousShift + '%');
+    fogOcean.style.setProperty('--fog-background-offset', nextShift + '%');
+    fogOcean.style.setProperty('--fog-scene-brightness', Math.max(.4, 1 - clearedCount * .085).toFixed(3));
+    fogOcean.style.setProperty('--fog-scene-saturation', Math.max(.58, 1 - clearedCount * .055).toFixed(3));
+    fogOcean.style.setProperty('--fog-darkness', Math.min(.78, .20 + clearedCount * .075).toFixed(3));
+
     // Re-trigger the reward animation cleanly for every cleared prompt.
     const consolePanel = fogGameplay.querySelector('.fog-question-console');
     if (consolePanel) {
@@ -2991,7 +3014,7 @@
     fogImpactTimer = window.setTimeout(() => {
       fogOcean.classList.remove('swarm-burst','answer-impact','dive-transition');
       if (consolePanel) consolePanel.classList.remove('fog-correct-hit');
-    }, 1900);
+    }, 2250);
 
     fogProgress.style.width = ((fogIndex + 1) / 7 * 100) + '%';
     fogTierEl.textContent = fogTierNames[points] + ' · +' + metres + ' METRES';
@@ -3061,6 +3084,9 @@
     fogOcean.classList.remove('deep-water','swarm-burst','answer-impact','dive-transition','depth-tier-1','depth-tier-2','depth-tier-3','depth-tier-4','depth-tier-5','depth-tier-6');
     fogOcean.removeAttribute('data-depth-tier'); fogGameplay.removeAttribute('data-depth-tier');
     fogOcean.style.removeProperty('--impact-power'); fogOcean.style.removeProperty('--impact-duration');
+    fogOcean.style.removeProperty('--fog-background-from'); fogOcean.style.removeProperty('--fog-background-offset');
+    fogOcean.style.removeProperty('--fog-scene-brightness'); fogOcean.style.removeProperty('--fog-scene-saturation');
+    fogOcean.style.removeProperty('--fog-darkness');
     fogOcean.classList.add('is-diving'); fogStart.hidden = true;
     fogStart.textContent = 'DIVE AGAIN ↻'; fogGameplay.classList.remove('time-critical');
     fogLoadPrompt();
