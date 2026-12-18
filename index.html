@@ -1246,6 +1246,20 @@
     .card:hover,.btn:hover,.guess-answer:hover,.links a:hover,.glossary div:hover {transform:none;}
   }
 
+
+  /* Avoid duplicating the depth title behind the live HUD. */
+  .fog-gameplay .fog-depth-stamp,
+  .fog-gameplay .abyss-depth-stamp { display:none !important; }
+  .fog-play-ui { position:relative;z-index:5; }
+  .fog-hud { position:relative;z-index:6; margin-top:clamp(24px,4vh,40px); }
+  .fog-dive-progress,.fog-question-console { position:relative;z-index:6; }
+  @media(max-width:680px) {
+    .fog-hud { margin-top:22px; }
+    .fog-hud-cell { min-width:0; }
+    .fog-hud-cell>span { white-space:nowrap; }
+    .fog-hud-cell>b { white-space:nowrap; }
+  }
+
 </style>
 </head>
 <body>
