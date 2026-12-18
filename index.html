@@ -876,6 +876,61 @@
   .fog-play-ui {z-index:5;}
   .fog-gameplay .fog-answer-form {position:relative;z-index:2;}
 
+
+  /* Rarity-powered descent: each stronger answer pushes the Entity's fog deeper. */
+  .fog-entity-realm {--fog-speed:1;--fog-opacity:.5;--fog-scale:1;--rift-glow:0;--ash-speed:1;}
+  .fog-entity-realm .fog-bank {transition:opacity .9s ease,filter .9s ease,height .9s ease;}
+  .fog-entity-realm .fog-bank.bank-high {animation-duration:calc(28s / var(--fog-speed));}
+  .fog-entity-realm .fog-bank.bank-mid {animation-duration:calc(22s / var(--fog-speed));}
+  .fog-entity-realm .fog-bank.bank-low {animation-duration:calc(34s / var(--fog-speed));}
+  .fog-entity-realm .fog-ash i {animation-duration:calc(var(--ash-time) / var(--fog-speed));}
+  .fog-rift {position:absolute;z-index:3;left:50%;top:13%;width:2px;height:0;transform:translateX(-50%) rotate(4deg);opacity:0;
+    background:linear-gradient(180deg,transparent,#ff9ba0 16%,#8e3446 42%,#e77880 65%,transparent);
+    box-shadow:0 0 15px 5px #e4536955,0 0 65px 18px #b8294966;clip-path:polygon(48% 0,100% 18%,54% 36%,90% 51%,45% 72%,65% 100%,0 83%,39% 58%,5% 43%,42% 22%,0 8%); }
+  .fog-surge {position:absolute;z-index:2;top:26%;width:62%;height:55%;opacity:0;filter:blur(24px);pointer-events:none;
+    background:radial-gradient(ellipse at center,#d6d7df55 0%,#9ba5b633 38%,transparent 72%);}
+  .fog-surge-left {left:-55%;transform:rotate(-10deg);}
+  .fog-surge-right {right:-55%;transform:rotate(10deg);}
+  .fog-entity-realm.depth-tier-1 {--fog-speed:1.08;--fog-opacity:.56;--fog-scale:1.02;--rift-glow:.1;--ash-speed:1.1;}
+  .fog-entity-realm.depth-tier-1 .bank-mid {opacity:.76;}
+  .fog-entity-realm.depth-tier-2 {--fog-speed:1.22;--fog-opacity:.63;--fog-scale:1.04;--rift-glow:.2;--ash-speed:1.25;}
+  .fog-entity-realm.depth-tier-2 .fog-bank {filter:blur(29px);height:34%;}
+  .fog-entity-realm.depth-tier-2 .bank-mid {opacity:.82;}
+  .fog-entity-realm.depth-tier-3 {--fog-speed:1.42;--fog-opacity:.7;--fog-scale:1.06;--rift-glow:.35;--ash-speed:1.5;}
+  .fog-entity-realm.depth-tier-3 .fog-bank {filter:blur(34px);height:39%;}
+  .fog-entity-realm.depth-tier-3 .bank-mid {opacity:.9;}
+  .fog-entity-realm.depth-tier-3 .fog-depth-stamp span {color:#f0dadd;text-shadow:0 0 25px #d64d6c88;}
+  .fog-entity-realm.depth-tier-4 {--fog-speed:1.68;--fog-opacity:.78;--fog-scale:1.09;--rift-glow:.55;--ash-speed:1.8;}
+  .fog-entity-realm.depth-tier-4 .fog-bank {filter:blur(39px);height:44%;}
+  .fog-entity-realm.depth-tier-4 .fog-horizon-glow {background:radial-gradient(ellipse,#d15b703d,#6d38401e 40%,transparent 75%);}
+  .fog-entity-realm.depth-tier-4 .fog-rift {height:64%;opacity:.5;animation:riftOpen .75s ease-out both;}
+  .fog-entity-realm.depth-tier-5 {--fog-speed:2;--fog-opacity:.88;--fog-scale:1.13;--rift-glow:.8;--ash-speed:2.2;}
+  .fog-entity-realm.depth-tier-5 .fog-bank {filter:blur(46px);height:49%;}
+  .fog-entity-realm.depth-tier-5 .fog-horizon-glow {opacity:.9;background:radial-gradient(ellipse,#ec64754d,#862e471f 45%,transparent 78%);}
+  .fog-entity-realm.depth-tier-5 .fog-rift {height:83%;opacity:.74;animation:riftOpen .85s ease-out both;}
+  .fog-entity-realm.depth-tier-6 {--fog-speed:2.4;--fog-opacity:1;--fog-scale:1.18;--rift-glow:1;--ash-speed:2.7;}
+  .fog-entity-realm.depth-tier-6 .realm-backdrop {filter:brightness(.45) contrast(1.25) saturate(.75);}
+  .fog-entity-realm.depth-tier-6 .fog-bank {filter:blur(54px);height:56%;opacity:1;}
+  .fog-entity-realm.depth-tier-6 .fog-horizon-glow {opacity:1;background:radial-gradient(ellipse,#fc72805c,#a32d4c30 48%,transparent 80%);}
+  .fog-entity-realm.depth-tier-6 .fog-rift {height:100%;width:10px;opacity:1;animation:riftOpen 1s ease-out both;box-shadow:0 0 22px 8px #e4536988,0 0 110px 35px #b82949aa;}
+  .fog-entity-realm.answer-impact .fog-rift {animation:riftFlash .9s ease-out both;}
+  .fog-entity-realm.answer-impact .fog-surge-left {animation:fogSurgeLeft var(--impact-duration) cubic-bezier(.14,.82,.22,1) both;}
+  .fog-entity-realm.answer-impact .fog-surge-right {animation:fogSurgeRight var(--impact-duration) cubic-bezier(.14,.82,.22,1) both;}
+  .fog-entity-realm.answer-impact .fog-bank {animation-duration:calc(5.5s / var(--fog-speed));}
+  .fog-entity-realm.answer-impact .fog-ash i {animation-duration:calc(1.6s / var(--fog-speed));}
+  .fog-entity-realm.answer-impact .fog-depth-stamp {animation:depthStampHit .8s ease-out;}
+  .fog-entity-realm.depth-tier-4.answer-impact,.fog-entity-realm.depth-tier-5.answer-impact,.fog-entity-realm.depth-tier-6.answer-impact {animation:realmPulse .7s ease-out;}
+  .fog-entity-realm.depth-tier-5.answer-impact,.fog-entity-realm.depth-tier-6.answer-impact {filter:contrast(1.12);}
+  @keyframes riftOpen {0%{height:0;opacity:0;filter:blur(12px)}45%{opacity:1;filter:blur(3px)}100%{filter:blur(0)}}
+  @keyframes riftFlash {0%{transform:translateX(-50%) scaleY(.05) rotate(4deg);opacity:0}35%{opacity:1;filter:brightness(2.2)}100%{transform:translateX(-50%) scaleY(1) rotate(-3deg);opacity:calc(.18 + var(--rift-glow));}}
+  @keyframes fogSurgeLeft {0%{left:-60%;opacity:0;transform:translateX(-8%) scale(.75)}38%{opacity:calc(.3 + var(--fog-opacity) * .45)}100%{left:8%;opacity:0;transform:translateX(10%) scale(1.5)}}
+  @keyframes fogSurgeRight {0%{right:-60%;opacity:0;transform:translateX(8%) scale(.75)}38%{opacity:calc(.3 + var(--fog-opacity) * .45)}100%{right:8%;opacity:0;transform:translateX(-10%) scale(1.5)}}
+  @keyframes depthStampHit {0%{transform:scale(.8);filter:blur(6px);opacity:.25}35%{transform:scale(1.12);filter:blur(0);opacity:1}100%{transform:scale(1)}}
+  @keyframes realmPulse {0%,100%{filter:brightness(1)}35%{filter:brightness(1.42)}70%{filter:brightness(.76)}}
+  @media(prefers-reduced-motion:reduce) {
+    .fog-entity-realm.answer-impact,.fog-entity-realm.answer-impact * {animation-duration:.01ms!important;animation-iteration-count:1!important;}
+  }
+
 </style>
 </head>
 <body>
@@ -1128,6 +1183,9 @@
               <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
             <div class="fog-depth-stamp"><span id="fogOceanDepth">THE SHALLOWS</span><small>WITHIN THE ENTITY'S REALM</small></div>
+            <div class="fog-rift" aria-hidden="true"></div>
+            <div class="fog-surge fog-surge-left" aria-hidden="true"></div>
+            <div class="fog-surge fog-surge-right" aria-hidden="true"></div>
             <div class="fog-ground-shadow"></div>
           </div>
 
@@ -2315,11 +2373,22 @@
       fogFeedback.textContent = 'Not in this round’s answer list. Try another answer!';
       fogFeedback.className = 'guess-feedback bad'; fogInput.select(); return;
     }
-    const points = entry[1]; fogDepth += points * 10;
+    const points = entry[1];
+    fogDepth += points * 10;
     fogDepthEl.textContent = fogDepth.toLocaleString() + ' m';
     fogOceanDepth.textContent = fogDepth >= 5000 ? 'THE BLACK VEIL' : fogDepth >= 2500 ? 'THE HEART OF THE FOG' : fogDepth >= 1000 ? 'DEEP MIST' : 'DESCENDING';
-    fogOcean.classList.add('is-diving','deep-water','swarm-burst');
-    window.setTimeout(() => fogOcean.classList.remove('swarm-burst'), 1200);
+
+    // The rarer the accepted answer, the deeper and more violent the realm reacts.
+    const rarityTier = ({10:1,15:2,30:3,60:4,85:5,100:6})[points] || 1;
+    const cumulativeTier = Math.min(6, 1 + Math.floor(fogDepth / 650));
+    const depthTier = Math.max(rarityTier, cumulativeTier);
+    fogOcean.classList.remove('depth-tier-1','depth-tier-2','depth-tier-3','depth-tier-4','depth-tier-5','depth-tier-6','answer-impact');
+    fogOcean.classList.add('is-diving','deep-water','swarm-burst','depth-tier-' + depthTier,'answer-impact');
+    fogOcean.dataset.depthTier = String(depthTier);
+    fogOcean.style.setProperty('--impact-power', String(depthTier));
+    fogOcean.style.setProperty('--impact-duration', (1.5 - depthTier * .12) + 's');
+    fogGameplay.dataset.depthTier = String(depthTier);
+    window.setTimeout(() => fogOcean.classList.remove('swarm-burst','answer-impact'), 1500);
     fogProgress.style.width = ((fogIndex + 1) / 7 * 100) + '%';
     fogTierEl.textContent = fogTierNames[points] + ' · +' + (points * 10) + ' METRES';
     fogEndRound('Correct: ' + entry[0] + '! You earned ' + (points * 10) + ' metres.', true);
@@ -2372,7 +2441,11 @@
   });
   fogStart.addEventListener('click', () => {
     clearInterval(fogClock); fogDeck = fogChooseDeck();
-    fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'THE SHALLOWS'; fogOcean.classList.remove('deep-water','swarm-burst'); fogOcean.classList.add('is-diving'); fogStart.hidden = true;
+    fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'THE SHALLOWS';
+    fogOcean.classList.remove('deep-water','swarm-burst','answer-impact','depth-tier-1','depth-tier-2','depth-tier-3','depth-tier-4','depth-tier-5','depth-tier-6');
+    fogOcean.removeAttribute('data-depth-tier'); fogGameplay.removeAttribute('data-depth-tier');
+    fogOcean.style.removeProperty('--impact-power'); fogOcean.style.removeProperty('--impact-duration');
+    fogOcean.classList.add('is-diving'); fogStart.hidden = true;
     fogStart.textContent = 'Dive again'; fogLoadPrompt();
   });
 
