@@ -649,6 +649,49 @@
     .fog-title-screen *,.fog-title-screen *::before,.fog-title-screen *::after { animation:none !important;transition:none !important; }
   }
 
+
+  /* Descent sequence: the title scene sinks away before gameplay appears. */
+  .fog-descent-transition { position:fixed;inset:0;z-index:999;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#293044 0,#090d18 48%,#030509 100%);opacity:0; }
+  .fog-descent-transition[hidden] { display:none !important; }
+  .fog-descent-transition.is-active { animation:descentCurtain 1.25s cubic-bezier(.7,0,.2,1) both; }
+  .fog-transition-vignette { position:absolute;inset:-20%;background:radial-gradient(ellipse,transparent 10%,#03050aeF 78%);animation:vignetteClose 1.2s ease-in both; }
+  .fog-transition-ring { position:absolute;left:50%;top:50%;width:18vmax;height:18vmax;border:1px solid #e65c76aa;border-radius:50%;transform:translate(-50%,-50%) scale(.1);box-shadow:0 0 45px #df4d6a44,inset 0 0 35px #df4d6a22; }
+  .fog-descent-transition.is-active .ring-one { animation:ringDive 1.2s ease-out both; }
+  .fog-descent-transition.is-active .ring-two { animation:ringDive 1.2s .12s ease-out both; }
+  .fog-transition-title { position:relative;z-index:3;color:#f2e9ef;font-size:clamp(12px,2vw,19px);font-weight:950;letter-spacing:.34em;text-align:center;text-shadow:0 0 30px #e94e70;animation:descendText 1.2s ease-in-out both; }
+  .fog-transition-particles { position:absolute;inset:0; }
+  .fog-transition-particles i { position:absolute;left:calc((var(--i, 1) * 7.7%) + 2%);top:110%;width:3px;height:3px;border-radius:50%;background:#fa9bac;box-shadow:0 0 14px 4px #e24c70; }
+  .fog-transition-particles i:nth-child(1){left:4%;--rise:-1s}.fog-transition-particles i:nth-child(2){left:13%;--rise:-.3s}.fog-transition-particles i:nth-child(3){left:21%;--rise:-.8s}.fog-transition-particles i:nth-child(4){left:32%;--rise:-.1s}.fog-transition-particles i:nth-child(5){left:43%;--rise:-1.1s}.fog-transition-particles i:nth-child(6){left:54%;--rise:-.5s}.fog-transition-particles i:nth-child(7){left:63%;--rise:-.9s}.fog-transition-particles i:nth-child(8){left:74%;--rise:-.2s}.fog-transition-particles i:nth-child(9){left:83%;--rise:-.7s}.fog-transition-particles i:nth-child(10){left:92%;--rise:-.4s}.fog-transition-particles i:nth-child(11){left:38%;--rise:-.6s}.fog-transition-particles i:nth-child(12){left:68%;--rise:-1.2s}
+  .fog-descent-transition.is-active .fog-transition-particles i { animation:particleDive 1.05s var(--rise) ease-in both; }
+  .fog-title-screen.is-descending .fog-title-art { animation:titleSink 1.12s cubic-bezier(.6,0,.9,.4) both;transform-origin:50% 42%; }
+  .fog-title-screen.is-descending .fog-title-bottom { animation:bottomSink .82s ease-in both; }
+  .fog-title-screen.is-descending { overflow:hidden; }
+  .fog-lighthouse::after { content:"";position:absolute;left:50%;top:5px;width:min(62vw,650px);height:180px;transform:translateX(0);transform-origin:left top;background:linear-gradient(90deg,#ffc2a055,transparent 72%);clip-path:polygon(0 0,100% 35%,100% 70%,0 100%);filter:blur(8px);opacity:.45;animation:beaconSweep 5s ease-in-out infinite alternate; }
+  .fog-water::after { content:"";position:absolute;inset:0;background:repeating-linear-gradient(175deg,transparent 0 14px,#b95a7044 15px 16px,transparent 17px 31px);animation:waterTravel 7s linear infinite; }
+  .fog-title-art::after { content:"";position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#e6a1ae0b 48%,transparent 66%);transform:translateX(-100%);animation:sceneGlint 11s ease-in-out infinite; }
+  .fog-gameplay.is-arriving { animation:gameplayRise .9s cubic-bezier(.18,.75,.2,1) both; }
+  .fog-gameplay.is-arriving .fog-ocean { animation:oceanReveal 1.1s ease-out both; }
+  .fog-gameplay.is-arriving .fog-prompt { animation:promptReveal .65s .22s ease-out both; }
+  .fog-prompt.is-changing { animation:promptReveal .42s ease-out both; }
+  .fog-ocean.is-diving .fog-krill-cloud span { animation-duration:5.5s; }
+  @keyframes descentCurtain { 0%{opacity:0}12%{opacity:1}78%{opacity:1}100%{opacity:0} }
+  @keyframes vignetteClose { from{transform:scale(1.5);opacity:.1}to{transform:scale(.7);opacity:1} }
+  @keyframes ringDive { 0%{transform:translate(-50%,-50%) scale(.1);opacity:0}25%{opacity:.9}100%{transform:translate(-50%,-50%) scale(12);opacity:0} }
+  @keyframes descendText { 0%{opacity:0;transform:translateY(18px);letter-spacing:.65em}20%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateY(-14px);letter-spacing:.18em} }
+  @keyframes particleDive { from{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}to{transform:translateY(-115vh) scale(2);opacity:0} }
+  @keyframes titleSink { 0%{transform:scale(1);filter:brightness(1) blur(0)}45%{filter:brightness(1.8) blur(1px)}100%{transform:scale(1.16) translateY(5%);filter:brightness(.2) blur(12px);opacity:0} }
+  @keyframes bottomSink { to{transform:translateY(70px);opacity:0} }
+  @keyframes beaconSweep { from{opacity:.12;transform:rotate(-9deg)}to{opacity:.7;transform:rotate(9deg)} }
+  @keyframes waterTravel { from{transform:translateX(-9%)}to{transform:translateX(9%)} }
+  @keyframes sceneGlint { 0%,65%{transform:translateX(-100%)}82%,100%{transform:translateX(100%)} }
+  @keyframes gameplayRise { from{opacity:0;transform:translateY(50px);filter:blur(10px)}to{opacity:1;transform:translateY(0);filter:blur(0)} }
+  @keyframes oceanReveal { from{transform:scale(.96);filter:brightness(2)}to{transform:scale(1);filter:brightness(1)} }
+  @keyframes promptReveal { from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)} }
+  @media(prefers-reduced-motion:reduce) {
+    .fog-descent-transition,.fog-descent-transition *,.fog-title-screen.is-descending *,.fog-gameplay.is-arriving,
+    .fog-gameplay.is-arriving * { animation-duration:.01ms !important;animation-iteration-count:1 !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -877,6 +920,12 @@
               <button class="fog-enter-button" id="fogBegin" type="button"><span>ENTER THE FOG</span><b>↘</b></button>
             </div>
           </div>
+        </div>
+        <div class="fog-descent-transition" id="fogTransition" hidden aria-hidden="true">
+          <div class="fog-transition-vignette"></div>
+          <div class="fog-transition-ring ring-one"></div><div class="fog-transition-ring ring-two"></div>
+          <div class="fog-transition-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fog-transition-title">DESCENDING INTO THE FOG</div>
         </div>
         <div class="fog-gameplay" id="fogGameplay" hidden>
           <div class="fog-ocean" id="fogOcean" aria-hidden="true">
@@ -1791,6 +1840,137 @@
     'Fresh Bog Laurel','Rotten Oak Branch','MacMillan Phalanx Bone','Heart Locket','Charred Wedding Photograph',
     'Marys Letter','Strode Realty Key','Jigsaw Piece','Shattered Glasses','Dusty Noose','Last Mask'
   ]);
+
+  // Current chapter additions, plus focused question families built from the larger answer bank.
+  fogAddAnswers('Name a Dead by Daylight survivor.', ['Sienna Shaw','Aurora Stardotter','Shane Wiigwaas','Kwon Tae-Young','Dustin Henderson','Eleven']);
+  fogAddAnswers('Name a Dead by Daylight killer.', ['The Terrifier','The Judgment','The Slasher','The First','The Houndmaster','The Krasue','The Animatronic','The Ghoul']);
+  fogAddAnswers('Name a Dead by Daylight perk.', [
+    'Best Gift Ever','Boon Steadfast','Fruits of your Labor',"Salvation's Cry",'Deadline','Strength in Shadows',
+    'Friends Till the End','Lethal Pursuer','Barbecue and Chili','Nowhere to Hide','Pop Goes the Weasel',
+    'Corrupt Intervention','Deadlock','No Way Out','Bamboozle','Brutal Strength','Enduring','Sloppy Butcher',
+    'Scourge Hook: Pain Resonance','Forced Penance','Trail of Torment','Deathbound'
+  ]);
+
+  const fogVariantKey = value => value.toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ')
+    .trim().replace(/^the\s+/,'');
+  function fogAddVariant(question, sourceQuestion, names) {
+    const source = fogPrompts.find(prompt => prompt.q === sourceQuestion);
+    if (!source) return;
+    const index = new Map(Object.entries(source.a).map(([name, points]) => [fogVariantKey(name), {name, points}]));
+    const answers = {};
+    names.forEach(name => {
+      const found = index.get(fogVariantKey(name));
+      if (found) answers[found.name] = found.points;
+    });
+    if (Object.keys(answers).length >= 4) fogPrompts.push({q:question,a:answers});
+  }
+  const fogSurvivorBase = 'Name a Dead by Daylight survivor.';
+  const fogKillerBase = 'Name a Dead by Daylight killer.';
+  const fogPerkBase = 'Name a Dead by Daylight perk.';
+  const fogMapBase = 'Name a Dead by Daylight map.';
+  const fogItemBase = 'Name an item a survivor can bring into a trial.';
+  const fogStatusBase = 'Name a Dead by Daylight status effect.';
+  const fogRealmBase = 'Name a realm in Dead by Daylight.';
+  const fogPowerBase = 'Name a killer power or signature ability.';
+  const fogOfferingBase = 'Name a Dead by Daylight offering.';
+
+  fogAddVariant('Name an original Survivor.',fogSurvivorBase,[
+    'Dwight Fairfield','Meg Thomas','Claudette Morel','Jake Park','Nea Karlsson','Feng Min','David King','Kate Denson','Adam Francis','Jeff Johansen','Yui Kimura','Zarina Kassir','Felix Richter','Elodie Rakoto','Jonah Vasquez','Vittorio Toscano','Gabriel Soma','Sable Ward','Haddie Kaur','Thalita Lyra','Renato Lyra','Taurie Cain','Orela Rose','Shane Wiigwaas','Aurora Stardotter'
+  ]);
+  fogAddVariant('Name a licensed Survivor.',fogSurvivorBase,[
+    'Laurie Strode','Quentin Smith','Ash Williams','David Tapp','Nancy Wheeler','Steve Harrington','Cheryl Mason','Leon S Kennedy','Jill Valentine','Ada Wong','Rebecca Chambers','Ellen Ripley','Alan Wake','Lara Croft','Trevor Belmont','Rick Grimes','Michonne Grimes','Dustin Henderson','Eleven','Sienna Shaw'
+  ]);
+  fogAddVariant('Name a Resident Evil character who is a Survivor.',fogSurvivorBase,['Leon S Kennedy','Jill Valentine','Ada Wong','Rebecca Chambers']);
+  fogAddVariant('Name a Stranger Things Survivor.',fogSurvivorBase,['Nancy Wheeler','Steve Harrington','Dustin Henderson','Eleven']);
+  fogAddVariant('Name a Walking Dead Survivor.',fogSurvivorBase,['Rick Grimes','Michonne Grimes']);
+  fogAddVariant('Name a Survivor added in a recent chapter.',fogSurvivorBase,['Kwon Tae-Young','Orela Rose','Vee Boonyasak','Rick Grimes','Michonne Grimes','Dustin Henderson','Eleven','Shane Wiigwaas','Aurora Stardotter','Sienna Shaw']);
+  fogAddVariant('Name a female Survivor.',fogSurvivorBase,['Meg Thomas','Claudette Morel','Nea Karlsson','Feng Min','Kate Denson','Jane Romero','Yui Kimura','Zarina Kassir','Elodie Rakoto','Yun-Jin Lee','Mikaela Reid','Cheryl Mason','Jill Valentine','Ada Wong','Rebecca Chambers','Ellen Ripley','Lara Croft','Sable Ward','Taurie Cain','Sienna Shaw','Aurora Stardotter']);
+  fogAddVariant('Name a male Survivor.',fogSurvivorBase,['Dwight Fairfield','Jake Park','David King','Adam Francis','Jeff Johansen','Ace Visconti','Bill Overbeck','Felix Richter','Jonah Vasquez','Vittorio Toscano','Gabriel Soma','Leon S Kennedy','Ash Williams','Alan Wake','Trevor Belmont','Rick Grimes','Shane Wiigwaas','Dustin Henderson']);
+
+  fogAddVariant('Name an original Killer.',fogKillerBase,[
+    'The Trapper','The Wraith','The Hillbilly','The Nurse','The Hag','The Doctor','The Huntress','The Clown','The Spirit','The Legion','The Plague','The Oni','The Deathslinger','The Blight','The Twins','The Trickster','The Artist','The Knight','The Skull Merchant','The Singularity','The Dredge','The Unknown','The Houndmaster','The Krasue','The Judgment'
+  ]);
+  fogAddVariant('Name a licensed Killer.',fogKillerBase,[
+    'The Shape','The Nightmare','The Pig','The Cannibal','The Demogorgon','The Executioner','The Cenobite','The Nemesis','The Mastermind','The Onryo','The Xenomorph','The Good Guy','The Lich','The Dark Lord','The First','The Slasher','The Terrifier','Springtrap','The Ghoul'
+  ]);
+  fogAddVariant('Name a Killer from a horror movie or series.',fogKillerBase,[
+    'The Shape','The Nightmare','The Pig','The Cannibal','The Demogorgon','The Cenobite','The Executioner','The Onryo','The Xenomorph','The Good Guy','The First','The Slasher','The Terrifier','Ghost Face','Springtrap'
+  ]);
+  fogAddVariant('Name a Killer from a video game.',fogKillerBase,[
+    'The Executioner','The Nemesis','The Mastermind','The Lich','The Dark Lord','The First','The Slasher','Springtrap','The Ghoul'
+  ]);
+  fogAddVariant('Name a Killer with a stealth-focused power.',fogKillerBase,[
+    'The Wraith','The Shape','The Pig','The Ghost Face','The Spirit','The Legion','The Onryo','The Dredge','The Unknown','The Good Guy'
+  ]);
+  fogAddVariant('Name a Killer who can set traps or place hazards.',fogKillerBase,[
+    'The Trapper','The Hag','The Pig','The Nightmare','The Executioner','The Knight','The Skull Merchant','The Singularity','The Unknown','The First'
+  ]);
+  fogAddVariant('Name a Killer with a ranged attack.',fogKillerBase,[
+    'The Huntress','The Deathslinger','The Trickster','The Plague','The Artist','The Executioner','The Nemesis','The Xenomorph','The Unknown','The Terrifier'
+  ]);
+  fogAddVariant('Name a Killer with a mobility or teleport ability.',fogKillerBase,[
+    'The Nurse','The Spirit','The Hag','The Dredge','The Blight','The Mastermind','The Singularity','The Dark Lord','The First','The Unknown'
+  ]);
+  fogAddVariant('Name a Killer from a chapter released in 2025 or 2026.',fogKillerBase,[
+    'The Krasue','The First','Springtrap','The Slasher','The Judgment','The Terrifier'
+  ]);
+  fogAddVariant('Name a Killer known by a licensed character name.',fogKillerBase,[
+    'The Shape','Freddy Krueger','Pyramid Head','Pinhead','Wesker','Vecna','Chucky','Sadako','Michael Myers','Jason Voorhees','Ken Kaneki','Springtrap'
+  ]);
+
+  fogAddVariant('Name an Exhaustion perk.',fogPerkBase,[
+    'Sprint Burst','Lithe','Dead Hard','Balanced Landing','Overcome','Smash Hit','Head On','Background Player','Finesse','Dramaturgy'
+  ]);
+  fogAddVariant('Name a perk that helps Survivors heal.',fogPerkBase,[
+    'Self-Care','Botany Knowledge',"A Nurse's Calling",'We'll Make It','Empathy','Reactive Healing','Resurgence','Solidarity','Strength in Shadows','Aftercare','Boon Circle of Healing','Boon Steadfast'
+  ]);
+  fogAddVariant('Name a perk that reveals an aura.',fogPerkBase,[
+    'Bond','Empathy','Kindred','Alert','Windows of Opportunity','Lethal Pursuer','Barbecue and Chili',"A Nurse's Calling",'Nowhere to Hide','Wiretap','Fogwise','Object of Obsession','Detectives Hunch','Deja Vu'
+  ]);
+  fogAddVariant('Name a perk that helps a Survivor stay hidden.',fogPerkBase,[
+    'Iron Will','Urban Evasion','Lightweight','Dance With Me','Quick and Quiet','Distortion','Off the Record','Lucky Break','Calm Spirit','Low Profile','Self Preservation','Light-Footed'
+  ]);
+  fogAddVariant('Name a perk that helps with generator progress.',fogPerkBase,[
+    'Prove Thyself','Deja Vu','Technician','Fast Track','Hyperfocus','Overzealous','Corrective Action','Potential Energy','Friendly Competition','Built to Last','Scavenger'
+  ]);
+  fogAddVariant('Name a perk that can help against tunnelling.',fogPerkBase,[
+    'Decisive Strike','Off the Record','Dead Hard','Borrowed Time','Reassurance','Deliverance','Unbreakable','Soul Guard','Deadlock','Reassurance'
+  ]);
+  fogAddVariant('Name a Killer perk.',fogPerkBase,[
+    'Agitation','A Nurses Calling','Fearmonger','Friends Till the End','Lethal Pursuer','Barbecue and Chili','Nowhere to Hide','Pop Goes the Weasel','Corrupt Intervention','Deadlock','No Way Out','Bamboozle','Brutal Strength','Enduring','Sloppy Butcher','Scourge Hook Pain Resonance','Forced Penance','Trail of Torment','Deathbound','Starstruck'
+  ]);
+  fogAddVariant('Name a Hex or Boon perk.',fogPerkBase,[
+    'Boon Circle of Healing','Boon Exponential','Boon Shadow Step','Boon Dark Theory','Boon Steadfast','Hex Ruin','Hex Devour Hope','Hex No One Escapes Death','Hex Undying','Hex Pentimento','Hex Plaything','Hex Haunted Ground','Hex Blood Favor','Hex Crowd Control'
+  ]);
+  fogAddVariant('Name a Teamwork, Invocation, or cooperative perk.',fogPerkBase,[
+    'Teamwork Power of Two','Teamwork Collective Stealth','Teamwork Toughen Up','Teamwork Throw Down','Teamwork Soft-Spoken','Invocation Weaving Spiders','Invocation Treacherous Crows','Friendly Competition','Prove Thyself','Better Together','Aftercare','Blood Pact','Reassurance','Come and Get Me'
+  ]);
+
+  fogAddVariant('Name a map from MacMillan Estate.',fogMapBase,['Coal Tower','Ironworks of Misery','Suffocation Pit','Shelter Woods','The Storehouse']);
+  fogAddVariant('Name a map from Autohaven Wreckers.',fogMapBase,['Wretched Shop','Blood Lodge','Gas Heaven','Wreckers Yard','Azarovs Resting Place']);
+  fogAddVariant('Name a map from Coldwind Farm.',fogMapBase,['Fractured Cowshed','Rancid Abattoir','Rotten Fields','Thompson House','Torment Creek']);
+  fogAddVariant('Name a map from a licensed realm.',fogMapBase,['Lampkin Lane','Haddonfield','Midwich Elementary','Hawkins National Laboratory','Raccoon City Police Station East Wing','Raccoon City Police Station West Wing','Nostromo Wreckage']);
+  fogAddVariant('Name a map added from a recent chapter.',fogMapBase,['Forgotten Ruins','Greenville Square','Toba Landing','Nostromo Wreckage','Shattered Square','The Tricksters Delusion','Hartshorne Mall']);
+  fogAddVariant('Name a Dead by Daylight realm.',fogRealmBase,['MacMillan Estate','Autohaven Wreckers','Coldwind Farm','Crotus Prenn Asylum','Backwater Swamp','Red Forest','Springwood','Yamaoka Estate','Ormond','Forsaken Boneyard','The Decimated Borgo','Withered Isle','Dvarkas Resting Place']);
+  fogAddVariant('Name a Survivor item type.',fogItemBase,['Med-Kit','Toolbox','Flashlight','Map','Key','Firecracker','Flashbang','Fog Vial']);
+  fogAddVariant('Name a Med-Kit add-on.',fogItemBase,['Gel Dressings','Styptic Agent','Anti-Hemorrhagic Syringe','Butterfly Tape','Bandages','Medical Scissors']);
+  fogAddVariant('Name a Toolbox add-on.',fogItemBase,['Brand New Part','Wire Spool','Socket Swivels','Clean Rag','Scraps','Instructions']);
+  fogAddVariant('Name a Flashlight add-on.',fogItemBase,['Odd Bulb','Power Bulb','High-End Sapphire Lens','Low Amp Filament','Intense Halogen','Battery']);
+  fogAddVariant('Name a Key or Map add-on.',fogItemBase,['Blood Amber','Black Silk Cord','Prayer Beads','Odd Stamp','Map of the Realm','Rainbow Map']);
+  fogAddVariant('Name a status effect that can affect a Survivor.',fogStatusBase,[
+    'Blindness','Cursed','Endurance','Exhausted','Haste','Hindered','Mangled','Oblivious','Undetectable','Haemorrhage','Incapacitated','Deep Wound','Broken','Exposed','Madness'
+  ]);
+  fogAddVariant('Name a Killer power.',fogPowerBase,[
+    'Spencers Last Breath','Evil Within','Blackened Catalyst','Carters Spark','Hunting Hatchets','Bubbas Chainsaw','Dream Demon','Jigsaws Baptism','Afterpiece Tonic','Yamaokas Haunting','Feral Frenzy','Vile Purge','The Redeemer','Punishment of the Damned','The Blighted Corruption','Virulent Bound','Lament Configuration','Night Shroud','Uroboros','Hallucinations','Biopods','UVX','Blink','Bear Traps','Wailing Bell','Raven Flock','Nightfall','Scent of Blood'
+  ]);
+  fogAddVariant('Name an offering that can affect Bloodpoints or rewards.',fogOfferingBase,[
+    'Bloody Party Streamers','Escape Cake','Anniversary Cake','Ghastly Gateau','Survivor Pudding','Hollow Shell','Mystery Box','Vigos Jar of Salty Lips'
+  ]);
+  fogAddVariant('Name an offering that changes a trial or its rules.',fogOfferingBase,[
+    'Shroud of Binding','Shroud of Separation','Shroud of Union','Shroud of Veil','Annotated Blueprint','Black Ward','White Ward','Hazy Reagent','Clear Reagent','Faint Reagent','Murky Reagent'
+  ]);
+
   const fogTierNames = {10:'PLANKTON',15:'TOO CLEVER',30:'SCHOOLER',60:'RARE',85:'DEEP CUT',100:'ONE IN A KRILLION'};
   const fogStart = document.getElementById('fogStart');
   const fogNext = document.getElementById('fogNext');
@@ -1828,7 +2008,11 @@
       return;
     }
     const item = fogDeck[fogIndex]; fogSeconds = 25; fogLocked = false;
-    fogPromptEl.textContent = item.q; fogRoundEl.textContent = (fogIndex + 1) + ' / 7';
+    fogPromptEl.classList.remove('is-changing');
+    void fogPromptEl.offsetWidth;
+    fogPromptEl.textContent = item.q;
+    fogPromptEl.classList.add('is-changing');
+    fogRoundEl.textContent = (fogIndex + 1) + ' / 7';
     fogTimerEl.textContent = '25s'; fogProgress.style.width = (fogIndex / 7 * 100) + '%';
     fogInput.value = ''; fogInput.disabled = false; fogSubmit.disabled = false; fogInput.focus();
     fogFeedback.textContent = 'Think beyond the obvious answer.'; fogFeedback.className = 'guess-feedback';
@@ -1860,13 +2044,51 @@
   fogNext.addEventListener('click', () => { fogIndex++; fogLoadPrompt(); });
   const fogTitleScreen = document.getElementById('fogTitleScreen');
   const fogGameplay = document.getElementById('fogGameplay');
-  document.getElementById('fogBegin').addEventListener('click', () => {
-    fogTitleScreen.hidden = true;
-    fogGameplay.hidden = false;
-    fogStart.click();
+  const fogBegin = document.getElementById('fogBegin');
+  const fogTransition = document.getElementById('fogTransition');
+  let fogTransitionBusy = false;
+  function fogShuffle(items) {
+    const shuffled = [...items];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+  function fogChooseDeck() {
+    const key = 'deadByEndFogRecentPromptsV3';
+    let recent = [];
+    try { recent = JSON.parse(localStorage.getItem(key) || '[]'); } catch { recent = []; }
+    let available = fogPrompts.filter(prompt => !recent.includes(prompt.q));
+    if (available.length < 7) { recent = []; available = [...fogPrompts]; }
+    const deck = fogShuffle(available).slice(0, 7);
+    try { localStorage.setItem(key, JSON.stringify([...recent, ...deck.map(prompt => prompt.q)].slice(-18))); } catch {}
+    return deck;
+  }
+  fogBegin.addEventListener('click', () => {
+    if (fogTransitionBusy) return;
+    fogTransitionBusy = true;
+    fogBegin.disabled = true;
+    fogTitleScreen.classList.add('is-descending');
+    fogTransition.hidden = false;
+    requestAnimationFrame(() => fogTransition.classList.add('is-active'));
+    window.setTimeout(() => {
+      fogTitleScreen.hidden = true;
+      fogTitleScreen.classList.remove('is-descending');
+      fogGameplay.hidden = false;
+      fogGameplay.classList.add('is-arriving');
+      fogStart.click();
+      window.setTimeout(() => fogTransition.classList.remove('is-active'), 60);
+      window.setTimeout(() => {
+        fogTransition.hidden = true;
+        fogGameplay.classList.remove('is-arriving');
+        fogTransitionBusy = false;
+        fogBegin.disabled = false;
+      }, 1250);
+    }, 1120);
   });
   fogStart.addEventListener('click', () => {
-    clearInterval(fogClock); fogDeck = [...fogPrompts].sort(() => Math.random() - .5).slice(0,7);
+    clearInterval(fogClock); fogDeck = fogChooseDeck();
     fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'SURFACE'; fogOcean.classList.remove('deep-water','swarm-burst'); fogOcean.classList.add('is-diving'); fogStart.hidden = true;
     fogStart.textContent = 'Dive again'; fogLoadPrompt();
   });
