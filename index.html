@@ -1260,6 +1260,25 @@
     .fog-hud-cell>b { white-space:nowrap; }
   }
 
+
+  /* Keep the first prompt in the untouched shallows. A correct answer sends the world rushing past as the player dives lower. */
+  .fog-descent-scene {position:absolute;inset:0;overflow:hidden;transform-origin:50% 48%;will-change:transform,filter;}
+  .fog-descent-scene::after {content:"";position:absolute;z-index:30;inset:-110% -10%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+    background:repeating-linear-gradient(180deg,transparent 0 6%,#dce5ef16 6.25%,transparent 6.7% 12.5%);}
+  .fog-entity-realm.dive-transition .fog-descent-scene {animation:fogSceneDrop 1.35s cubic-bezier(.15,.78,.18,1) both;}
+  .fog-entity-realm.dive-transition .fog-descent-scene::after {animation:fogDropStreaks 1.2s ease-in both;}
+  @keyframes fogSceneDrop {
+    0%{transform:translateY(0) scale(1);filter:brightness(1) blur(0)}
+    18%{transform:translateY(4%) scale(1.035);filter:brightness(1.2) blur(1px)}
+    66%{transform:translateY(-17%) scale(1.16);filter:brightness(.58) blur(5px)}
+    100%{transform:translateY(0) scale(1);filter:brightness(.88) blur(0)}
+  }
+  @keyframes fogDropStreaks {
+    0%{transform:translateY(-58%);opacity:0}
+    18%{opacity:.78}
+    100%{transform:translateY(72%);opacity:0}
+  }
+
 </style>
 </head>
 <body>
@@ -1497,6 +1516,7 @@
         </div>
         <div class="fog-gameplay" id="fogGameplay" hidden>
           <div class="fog-entity-realm" id="fogOcean" aria-hidden="true">
+            <div class="fog-descent-scene">
             <div class="realm-backdrop"></div>
             <div class="fog-horizon-glow"></div>
             <div class="fog-forest forest-distant"></div>
@@ -1516,6 +1536,7 @@
             <div class="fog-surge fog-surge-left" aria-hidden="true"></div>
             <div class="fog-surge fog-surge-right" aria-hidden="true"></div>
             <div class="fog-ground-shadow"></div>
+            </div>
           </div>
 
           <div class="fog-play-ui">
@@ -2719,13 +2740,13 @@
     const rarityTier = ({10:1,15:2,30:3,60:4,85:5,100:6})[points] || 1;
     const cumulativeTier = Math.min(6, 1 + Math.floor(fogDepth / 650));
     const depthTier = Math.max(rarityTier, cumulativeTier);
-    fogOcean.classList.remove('depth-tier-1','depth-tier-2','depth-tier-3','depth-tier-4','depth-tier-5','depth-tier-6','answer-impact');
-    fogOcean.classList.add('is-diving','deep-water','swarm-burst','depth-tier-' + depthTier,'answer-impact');
+    fogOcean.classList.remove('depth-tier-1','depth-tier-2','depth-tier-3','depth-tier-4','depth-tier-5','depth-tier-6','answer-impact','dive-transition');
+    fogOcean.classList.add('is-diving','deep-water','swarm-burst','depth-tier-' + depthTier,'answer-impact','dive-transition');
     fogOcean.dataset.depthTier = String(depthTier);
     fogOcean.style.setProperty('--impact-power', String(depthTier));
     fogOcean.style.setProperty('--impact-duration', (1.5 - depthTier * .12) + 's');
     fogGameplay.dataset.depthTier = String(depthTier);
-    window.setTimeout(() => fogOcean.classList.remove('swarm-burst','answer-impact'), 1500);
+    window.setTimeout(() => fogOcean.classList.remove('swarm-burst','answer-impact','dive-transition'), 1500);
     fogProgress.style.width = ((fogIndex + 1) / 7 * 100) + '%';
     fogTierEl.textContent = fogTierNames[points] + ' · +' + (points * 10) + ' METRES';
     fogEndRound('Correct: ' + entry[0] + '! You earned ' + (points * 10) + ' metres.', true);
@@ -2779,7 +2800,7 @@
   fogStart.addEventListener('click', () => {
     clearInterval(fogClock); fogDeck = fogChooseDeck();
     fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'THE SHALLOWS';
-    fogOcean.classList.remove('deep-water','swarm-burst','answer-impact','depth-tier-1','depth-tier-2','depth-tier-3','depth-tier-4','depth-tier-5','depth-tier-6');
+    fogOcean.classList.remove('deep-water','swarm-burst','answer-impact','dive-transition','depth-tier-1','depth-tier-2','depth-tier-3','depth-tier-4','depth-tier-5','depth-tier-6');
     fogOcean.removeAttribute('data-depth-tier'); fogGameplay.removeAttribute('data-depth-tier');
     fogOcean.style.removeProperty('--impact-power'); fogOcean.style.removeProperty('--impact-duration');
     fogOcean.classList.add('is-diving'); fogStart.hidden = true;
