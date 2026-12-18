@@ -355,6 +355,32 @@
     footer { padding: 22px 14px; }
   }
 
+
+  .mini-game-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+  .mini-game-tab { border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:11px; padding:10px 15px; font-weight:800; cursor:pointer; }
+  .mini-game-tab.active { color:#fff; border-color:#a78bfa; background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(225,59,88,.16)); }
+  .mini-game-panel[hidden] { display:none !important; }
+  .guess-game { text-align:center; }
+  .guess-game h3 { margin:7px 0; font-size:25px; }
+  .guess-intro { color:var(--muted); margin:0 0 15px; }
+  .mystery-portrait { width:min(100%,270px); height:180px; margin:18px auto; border:1px solid rgba(179,154,255,.3); border-radius:16px; display:grid; place-content:center; gap:3px; background:radial-gradient(circle at 50% 35%,rgba(139,92,246,.28),transparent 55%),linear-gradient(145deg,#171522,#090a11); box-shadow:inset 0 0 40px #0008,0 12px 35px #0005; }
+  .mystery-portrait span { font-size:76px; line-height:1; font-weight:950; color:#d8ccff; text-shadow:0 0 28px #9b75ff88; }
+  .mystery-portrait small { font-size:10px; letter-spacing:.2em; color:var(--muted); font-weight:900; }
+  .killer-portrait { background:radial-gradient(circle at 50% 35%,rgba(225,59,88,.3),transparent 55%),linear-gradient(145deg,#21131b,#090a11); }
+  .killer-portrait span { color:#ffb1bd; text-shadow:0 0 28px #e13b5888; }
+  .guess-clue { min-height:58px; max-width:620px; margin:12px auto 18px; padding:14px 16px; border-radius:13px; background:var(--surface-2); border:1px solid var(--line); font-weight:700; }
+  .guess-answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:620px; margin:0 auto; }
+  .guess-answer { min-height:48px; padding:10px 12px; border:1px solid var(--line); border-radius:11px; color:var(--text); background:var(--surface-2); font-weight:800; cursor:pointer; }
+  .guess-answer:hover:not(:disabled) { border-color:#a78bfa; background:var(--surface-3); }
+  .guess-answer:disabled { cursor:default; opacity:1; }
+  .guess-answer.correct { border-color:#43d98a; background:rgba(67,217,138,.14); }
+  .guess-answer.wrong { border-color:#e13b58; background:rgba(225,59,88,.14); }
+  .guess-feedback { min-height:26px; margin:14px 0 4px; font-weight:800; }
+  .guess-feedback.good { color:#43d98a; } .guess-feedback.bad { color:#ff7188; }
+  .guess-footer { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:8px; color:var(--muted); }
+  .guess-footer .btn { margin:0; }
+  @media(max-width:480px) { .guess-answers { grid-template-columns:1fr; } .mini-game-tab { flex:1 1 100%; } }
+
 </style>
 </head>
 <body>
@@ -507,26 +533,69 @@
 
   <section id="mini-games">
     <h2>Mini Games</h2>
-    <div class="card skill-game">
-      <span class="eyebrow">DEAD BY DAYLIGHT · REACTION TRAINER</span>
-      <h3 style="font-size:25px;margin:8px 0">Skill Check</h3>
-      <p id="skillMessage" style="color:var(--muted)">Start a check, then press SPACE or HIT when the needle enters the success zone.</p>
-      <div class="skill-dial-wrap">
-        <div class="skill-dial" id="skillTarget" aria-label="Skill check dial">
-          <div class="skill-zone"></div>
-          <div class="skill-dial-center"></div>
-          <div class="skill-needle" id="skillNeedle"></div>
-          <div class="skill-dial-label" id="skillTargetText">READY</div>
+    <div class="mini-game-tabs" role="tablist" aria-label="Mini games">
+      <button class="mini-game-tab active" type="button" data-game-tab="skill">Skill Check</button>
+      <button class="mini-game-tab" type="button" data-game-tab="survivor">Guess the Survivor</button>
+      <button class="mini-game-tab" type="button" data-game-tab="killer">Guess the Killer</button>
+    </div>
+
+    <div class="mini-game-panel" data-game-panel="skill">
+      <div class="card skill-game">
+        <span class="eyebrow">DEAD BY DAYLIGHT · REACTION TRAINER</span>
+        <h3 style="font-size:25px;margin:8px 0">Skill Check</h3>
+        <p id="skillMessage" style="color:var(--muted)">Start a check, then press SPACE or HIT when the needle enters the success zone.</p>
+        <div class="skill-dial-wrap">
+          <div class="skill-dial" id="skillTarget" aria-label="Skill check dial">
+            <div class="skill-zone"></div><div class="skill-dial-center"></div>
+            <div class="skill-needle" id="skillNeedle"></div>
+            <div class="skill-dial-label" id="skillTargetText">READY</div>
+          </div>
+        </div>
+        <div class="skill-controls">
+          <button class="btn" id="skillStartBtn" type="button">Start skill check</button>
+          <button class="btn alt" id="skillHitBtn" type="button" disabled>HIT! <span class="skill-key">SPACE</span></button>
+        </div>
+        <div class="game-stats">
+          <div class="game-stat"><small>Score</small><strong id="skillScore">0</strong></div>
+          <div class="game-stat"><small>Best</small><strong id="skillBest">0</strong></div>
+          <div class="game-stat"><small>Misses</small><strong id="skillMisses">0</strong></div>
         </div>
       </div>
-      <div class="skill-controls">
-        <button class="btn" id="skillStartBtn" type="button">Start skill check</button>
-        <button class="btn alt" id="skillHitBtn" type="button" disabled>HIT! <span class="skill-key">SPACE</span></button>
+    </div>
+
+    <div class="mini-game-panel" data-game-panel="survivor" hidden>
+      <div class="card guess-game">
+        <span class="eyebrow">IDENTIFY THE ESCAPEE</span>
+        <h3>Guess the Survivor</h3>
+        <p class="guess-intro">Read the clues and pick the survivor.</p>
+        <div class="mystery-portrait survivor-portrait"><span>?</span><small>SURVIVOR FILE</small></div>
+        <p class="guess-clue" id="survivorClue">Press start to get your first character.</p>
+        <div class="guess-answers" id="survivorAnswers"></div>
+        <p class="guess-feedback" id="survivorFeedback" role="status">Ready when you are.</p>
+        <div class="guess-footer">
+          <span>Score: <b id="survivorScore">0</b></span>
+          <span>Streak: <b id="survivorStreak">0</b></span>
+          <button class="btn" id="survivorStart" type="button">Start game</button>
+          <button class="btn alt" id="survivorNext" type="button" hidden>Next character</button>
+        </div>
       </div>
-      <div class="game-stats">
-        <div class="game-stat"><small>Score</small><strong id="skillScore">0</strong></div>
-        <div class="game-stat"><small>Best</small><strong id="skillBest">0</strong></div>
-        <div class="game-stat"><small>Misses</small><strong id="skillMisses">0</strong></div>
+    </div>
+
+    <div class="mini-game-panel" data-game-panel="killer" hidden>
+      <div class="card guess-game">
+        <span class="eyebrow">IDENTIFY THE THREAT</span>
+        <h3>Guess the Killer</h3>
+        <p class="guess-intro">Read the clues and pick the killer.</p>
+        <div class="mystery-portrait killer-portrait"><span>?</span><small>KILLER FILE</small></div>
+        <p class="guess-clue" id="killerClue">Press start to get your first character.</p>
+        <div class="guess-answers" id="killerAnswers"></div>
+        <p class="guess-feedback" id="killerFeedback" role="status">Ready when you are.</p>
+        <div class="guess-footer">
+          <span>Score: <b id="killerScore">0</b></span>
+          <span>Streak: <b id="killerStreak">0</b></span>
+          <button class="btn" id="killerStart" type="button">Start game</button>
+          <button class="btn alt" id="killerNext" type="button" hidden>Next character</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1270,6 +1339,148 @@
       sendNumberBtn.disabled = false;
     }
   });
+
+
+  // Mini-game navigation and character quizzes.
+  document.querySelectorAll('[data-game-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-game-tab]').forEach(item => item.classList.toggle('active', item === tab));
+      document.querySelectorAll('[data-game-panel]').forEach(panel => {
+        panel.hidden = panel.dataset.gamePanel !== tab.dataset.gameTab;
+      });
+    });
+  });
+
+  const survivorRoster = [
+    {name:'Dwight Fairfield',clue:'A nervous leader who can help teammates work together. His perks include Bond and Prove Thyself.'},
+    {name:'Meg Thomas',clue:'A fast runner whose perks include Sprint Burst and Adrenaline.'},
+    {name:'Claudette Morel',clue:'A biology student known for her healing-focused perks, including Empathy and Botany Knowledge.'},
+    {name:'Jake Park',clue:'A solitary outdoorsman whose perks include Iron Will and Calm Spirit.'},
+    {name:'Nea Karlsson',clue:'A street artist and urban explorer. Her perks include Balanced Landing and Urban Evasion.'},
+    {name:'Feng Min',clue:'A competitive gamer. Her perks include Lithe and Alert.'},
+    {name:'David King',clue:'A tough brawler from Manchester. His perks include Dead Hard and We’re Gonna Live Forever.'},
+    {name:'Kate Denson',clue:'A country singer whose perks include Dance With Me and Windows of Opportunity.'},
+    {name:'Adam Francis',clue:'A teacher from Jamaica. His perks include Deliverance and Diversion.'},
+    {name:'Jane Romero',clue:'A television host whose perks include Poised and Head On.'},
+    {name:'Jeff Johansen',clue:'A quiet artist and musician. His perks include Aftercare and Distortion.'},
+    {name:'Yui Kimura',clue:'A Japanese motorcycle racer. Her perks include Any Means Necessary and Breakout.'},
+    {name:'Zarina Kassir',clue:'A documentary filmmaker. Her perks include Off the Record and For the People.'},
+    {name:'Cheryl Mason',clue:'A character from Silent Hill, also known as Heather. Her perks include Soul Guard and Repressed Alliance.'},
+    {name:'Leon S. Kennedy',clue:'A rookie police officer from Resident Evil. His perks include Bite the Bullet and Flashbang.'},
+    {name:'Jill Valentine',clue:'A S.T.A.R.S. officer from Resident Evil. Her perks include Blast Mine and Counterforce.'},
+    {name:'Mikaela Reid',clue:'A writer with a love of the supernatural. Her perks include Boon: Circle of Healing.'},
+    {name:'Ada Wong',clue:'A mysterious Resident Evil spy. Her perks include Wiretap and Reactive Healing.'},
+    {name:'Rebecca Chambers',clue:'A former S.T.A.R.S. medic from Resident Evil. Her perks include Reassurance and Hyperfocus.'},
+    {name:'Nicolas Cage',clue:'A famous actor playing a version of himself. His perks include Dramaturgy and Scene Partner.'},
+    {name:'Ellen Ripley',clue:'The iconic survivor from the Alien universe. Her perks include Chemical Trap and Light-Footed.'},
+    {name:'Alan Wake',clue:'A writer from a supernatural horror story. His perks include Champion of Light and Deadline.'},
+    {name:'Lara Croft',clue:'An adventurous archaeologist known for exploring dangerous tombs. Her perks include Finesse and Hardened.'},
+    {name:'Trevor Belmont',clue:'A monster hunter from Castlevania. His perks include Eyes of Belmont and Exultation.'}
+  ];
+  const killerRoster = [
+    {name:'The Trapper',clue:'A brutal hunter who places bear traps around the trial.'},
+    {name:'The Wraith',clue:'Can cloak and become nearly invisible using a bell.'},
+    {name:'The Hillbilly',clue:'Uses a chainsaw to sprint at high speed and down survivors.'},
+    {name:'The Nurse',clue:'Teleports through obstacles with her power, Spencer’s Last Breath.'},
+    {name:'The Shape',clue:'A quiet stalker from Halloween who grows stronger by watching survivors.'},
+    {name:'The Hag',clue:'Sets magical traps that let her teleport when they are triggered.'},
+    {name:'The Doctor',clue:'Uses electrical shocks to build madness in survivors.'},
+    {name:'The Huntress',clue:'A masked hunter who throws hatchets across the map.'},
+    {name:'The Cannibal',clue:'A chainsaw-wielding killer from The Texas Chain Saw Massacre.'},
+    {name:'The Nightmare',clue:'A dream demon from A Nightmare on Elm Street.'},
+    {name:'The Pig',clue:'A Jigsaw-inspired killer who can place reverse bear traps.'},
+    {name:'The Clown',clue:'Uses bottles of gas to intoxicate and slow survivors.'},
+    {name:'The Spirit',clue:'Phases out of sight and reappears to surprise survivors.'},
+    {name:'The Legion',clue:'A group of masked teenagers whose power is called Feral Frenzy.'},
+    {name:'The Plague',clue:'Can infect survivors and objects with vile corruption.'},
+    {name:'The Ghost Face',clue:'A stealthy masked killer who stalks survivors and marks them.'},
+    {name:'The Oni',clue:'A powerful samurai who absorbs blood orbs to enter a furious state.'},
+    {name:'The Deathslinger',clue:'A western bounty hunter who reels survivors in with a spear gun.'},
+    {name:'The Executioner',clue:'A monstrous figure from Silent Hill who can create trails of torment.'},
+    {name:'The Blight',clue:'A fast-moving alchemist who bounces off obstacles.'},
+    {name:'The Twins',clue:'A killer pair who can separate, with Victor pouncing on survivors.'},
+    {name:'The Trickster',clue:'A K-pop star who throws a barrage of sharp blades.'},
+    {name:'The Nemesis',clue:'A Resident Evil monster who uses tentacle strikes and can infect survivors.'},
+    {name:'The Cenobite',clue:'A puzzle-box hunter from Hellraiser who summons chains.'},
+    {name:'The Artist',clue:'Creates birds that can fly across the map and reveal survivors.'},
+    {name:'The Onryō',clue:'A cursed spirit from Ringu who uses TVs and videotapes.'},
+    {name:'The Dredge',clue:'A nightmarish creature that can teleport between lockers.'},
+    {name:'The Mastermind',clue:'Albert Wesker from Resident Evil, who can dash and grab survivors.'},
+    {name:'The Knight',clue:'Can summon guards to patrol, hunt, and pressure survivors.'},
+    {name:'The Skull Merchant',clue:'Uses radar drones to detect and track survivors.'},
+    {name:'The Singularity',clue:'An advanced AI that uses biopods to watch and teleport.'},
+    {name:'The Xenomorph',clue:'An alien creature that travels through tunnels and uses a tail attack.'},
+    {name:'The Good Guy',clue:'A small doll possessed by a serial killer, also known as Chucky.'},
+    {name:'The Unknown',clue:'A strange entity that fires bouncing projectiles called UVX.'},
+    {name:'The Lich',clue:'Vecna from Dungeons & Dragons, with spells and magical abilities.'},
+    {name:'The Dark Lord',clue:'Dracula from Castlevania, able to transform into different forms.'}
+  ];
+
+  function setupGuessGame(kind, roster) {
+    const cap = kind[0].toUpperCase() + kind.slice(1);
+    const clue = document.getElementById(kind + 'Clue');
+    const answers = document.getElementById(kind + 'Answers');
+    const feedback = document.getElementById(kind + 'Feedback');
+    const scoreEl = document.getElementById(kind + 'Score');
+    const streakEl = document.getElementById(kind + 'Streak');
+    const startBtn = document.getElementById(kind + 'Start');
+    const nextBtn = document.getElementById(kind + 'Next');
+    let score = 0, streak = 0, current = null, answered = false, used = [];
+
+    function newQuestion() {
+      if (used.length >= roster.length) used = [];
+      const available = roster.filter(person => !used.includes(person.name));
+      current = available[Math.floor(Math.random() * available.length)];
+      used.push(current.name);
+      const wrong = roster.filter(person => person.name !== current.name)
+        .sort(() => Math.random() - 0.5).slice(0, 3);
+      const choices = [current, ...wrong].sort(() => Math.random() - 0.5);
+      clue.textContent = current.clue;
+      answers.replaceChildren();
+      feedback.textContent = 'Choose your answer.';
+      feedback.className = 'guess-feedback';
+      answered = false;
+      choices.forEach(person => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'guess-answer';
+        button.textContent = person.name;
+        button.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          answers.querySelectorAll('button').forEach(option => {
+            option.disabled = true;
+            if (option.textContent === current.name) option.classList.add('correct');
+          });
+          if (person.name === current.name) {
+            score++; streak++;
+            feedback.textContent = 'Correct! That’s ' + current.name + '.';
+            feedback.classList.add('good');
+          } else {
+            streak = 0;
+            button.classList.add('wrong');
+            feedback.textContent = 'Not quite — it was ' + current.name + '.';
+            feedback.classList.add('bad');
+          }
+          scoreEl.textContent = score;
+          streakEl.textContent = streak;
+          nextBtn.hidden = false;
+        });
+        answers.appendChild(button);
+      });
+    }
+
+    startBtn.addEventListener('click', () => {
+      score = 0; streak = 0; used = [];
+      scoreEl.textContent = '0'; streakEl.textContent = '0';
+      startBtn.hidden = true; nextBtn.hidden = true;
+      newQuestion();
+    });
+    nextBtn.addEventListener('click', newQuestion);
+  }
+
+  setupGuessGame('survivor', survivorRoster);
+  setupGuessGame('killer', killerRoster);
 
 </script>
 </body>
