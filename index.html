@@ -1285,8 +1285,9 @@
   body {background-image:radial-gradient(ellipse at 12% 8%,#b64b5b12,transparent 34rem),radial-gradient(ellipse at 88% 28%,#6d879411,transparent 38rem),linear-gradient(180deg,#0b1017 0%,#090c11 52%,#080b10 100%);}
   body::after {opacity:.38;animation:siteDrift 24s linear infinite,siteAtmosphere 9s ease-in-out infinite alternate;}
   @keyframes siteAtmosphere {from{opacity:.2;filter:blur(0)}to{opacity:.42;filter:blur(1.5px)}}
-  header {position:sticky;isolation:isolate;overflow:hidden;}
-  header::after {content:"";position:absolute;z-index:-1;left:-35%;bottom:0;width:28%;height:1px;background:linear-gradient(90deg,transparent,#df7888,#9bc5d2,transparent);box-shadow:0 0 14px #d96b7b88;animation:headerScan 8s ease-in-out infinite;}
+  header {isolation:isolate;overflow:hidden;}
+  header > * {position:relative;z-index:2;}
+  header::after {content:"";position:absolute;z-index:1;left:-35%;bottom:0;width:28%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#df7888,#9bc5d2,transparent);box-shadow:0 0 14px #d96b7b88;animation:headerScan 8s ease-in-out infinite;}
   @keyframes headerScan {0%,15%{transform:translateX(0);opacity:0}35%{opacity:1}85%,100%{transform:translateX(520%);opacity:0}}
   .brand::before {animation:brandPulse 4.8s ease-in-out infinite;}
   @keyframes brandPulse {0%,100%{filter:brightness(.94);box-shadow:0 0 0 #d45c7000}50%{filter:brightness(1.2);box-shadow:0 0 24px #d45c7055}}
