@@ -1412,6 +1412,55 @@
     .card,.grid > *, .stats > *, .glossary > *, .links > *,button:not(:disabled),.clip-roulette-card,.fan-gallery img,.fan-gallery video {transition:none!important;transform:none!important;animation:none!important;}
   }
 
+
+  /* Entity wisp cursor — desktop pointer ambience, never intercepts clicks. */
+  #entityCursorWisp {
+    position:fixed;z-index:99999;top:0;left:0;width:46px;height:46px;
+    pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);
+    will-change:transform,opacity;transition:opacity .22s ease,filter .25s ease;
+    filter:drop-shadow(0 0 12px #c5435d66);
+  }
+  #entityCursorWisp.is-visible {opacity:1;}
+  #entityCursorWisp::before {
+    content:"";position:absolute;inset:0;border-radius:50%;
+    border:1px solid #e77b8b55;
+    background:radial-gradient(circle at 48% 48%,#f5a2ac30 0 7%,#ad3e5c25 24%,#601f3a17 48%,transparent 72%);
+    box-shadow:inset 0 0 16px #d55b7430,0 0 20px #b43c5b30;
+    animation:entityWispBreathe 3.2s ease-in-out infinite;
+  }
+  #entityCursorWisp::after {
+    content:"";position:absolute;inset:8px;border:1px solid #ed9ba64a;border-left-color:transparent;
+    border-radius:50%;transform:rotate(-28deg);animation:entityWispOrbit 5.5s linear infinite;
+  }
+  #entityCursorWisp span {
+    position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;
+    transform:translate(-50%,-50%);background:#ffd9dd;
+    box-shadow:0 0 7px 2px #e86c83,0 0 18px 6px #a83257a8;
+  }
+  #entityCursorWisp i {
+    position:absolute;left:50%;top:-2px;width:3px;height:11px;border-radius:50%;
+    transform:translateX(-50%) rotate(25deg);background:linear-gradient(180deg,transparent,#e8778b99,transparent);
+    filter:blur(.4px);animation:entityWispTendril 2.3s ease-in-out infinite alternate;
+  }
+  #entityCursorWisp.is-hovering {filter:drop-shadow(0 0 18px #e96b8266);}
+  #entityCursorWisp.is-hovering::before {
+    inset:-8px;border-color:#f0a0ad8a;
+    background:radial-gradient(circle,#f2a3ad28 0 10%,#ad3e5c26 30%,#601f3a12 62%,transparent 75%);
+  }
+  #entityCursorWisp.is-hovering::after {inset:3px;border-color:#f1b0ba77;border-right-color:transparent;}
+  @keyframes entityWispBreathe {
+    0%,100%{transform:scale(.88);opacity:.62}
+    50%{transform:scale(1.12);opacity:1}
+  }
+  @keyframes entityWispOrbit {to{transform:rotate(332deg)}}
+  @keyframes entityWispTendril {
+    from{opacity:.35;translate:0 2px;scale:.8 .8}
+    to{opacity:.95;translate:2px -4px;scale:1.2 1.25}
+  }
+  @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce) {
+    #entityCursorWisp {display:none!important;}
+  }
+
 </style>
 </head>
 <body>
@@ -3324,6 +3373,58 @@
     });
   }, {threshold:0.08,rootMargin:'0px 0px -6% 0px'});
   targets.forEach(node => observer.observe(node));
+})();
+</script>
+
+<script>
+(() => {
+  const supportsMouse = window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const prefersReduced = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!supportsMouse || prefersReduced) return;
+
+  const wisp = document.createElement('div');
+  wisp.id = 'entityCursorWisp';
+  wisp.setAttribute('aria-hidden', 'true');
+  const core = document.createElement('span');
+  const tendril = document.createElement('i');
+  wisp.append(core, tendril);
+  document.body.appendChild(wisp);
+
+  let frame = 0;
+  let latestX = -100;
+  let latestY = -100;
+  const interactive = 'a,button,input,textarea,select,summary,[role="button"],label';
+
+  const moveWisp = event => {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    latestX = event.clientX;
+    latestY = event.clientY;
+    if (!wisp.classList.contains('is-visible')) wisp.classList.add('is-visible');
+    wisp.classList.toggle('is-hovering', !!(event.target instanceof Element && event.target.closest(interactive)));
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      wisp.style.transform =
+        'translate3d(' + latestX + 'px,' + latestY + 'px,0) translate(-50%,-50%)';
+    });
+  };
+
+  const hideWisp = () => {
+    wisp.classList.remove('is-visible','is-hovering');
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  };
+
+  document.addEventListener('pointermove', moveWisp, {passive:true});
+  document.documentElement.addEventListener('mouseleave', hideWisp);
+  window.addEventListener('blur', hideWisp);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hideWisp();
+  });
 })();
 </script>
 </body>
