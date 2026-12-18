@@ -1704,7 +1704,11 @@
   const fogOcean = document.getElementById('fogOcean');
   const fogOceanDepth = document.getElementById('fogOceanDepth');
   let fogDeck = [], fogIndex = 0, fogDepth = 0, fogSeconds = 25, fogClock = null, fogLocked = true;
-  function fogNormalize(value) { return value.toLowerCase().trim().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," "); }
+  function fogNormalize(value) {
+    return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .trim().replace(/[’'’.]/g,'').replace(/[^a-z0-9 ]/g,'')
+      .replace(/\s+/g,' ').replace(/^the\s+/,'');
+  }
   function fogEndRound(message, good) {
     clearInterval(fogClock); fogLocked = true; fogInput.disabled = true; fogSubmit.disabled = true;
     fogFeedback.textContent = message; fogFeedback.className = 'guess-feedback ' + (good ? 'good' : 'bad');
