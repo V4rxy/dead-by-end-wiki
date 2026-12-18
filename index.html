@@ -1586,13 +1586,108 @@
     {q:'Name a Dead by Daylight killer.',a:{'the trapper':10,'the wraith':10,'the hillbilly':10,'the nurse':10,'the huntress':10,'the shape':15,'the hag':15,'the doctor':15,'the spirit':15,'the legion':15,'the plague':30,'the oni':30,'the deathslinger':30,'the executioner':30,'the blight':30,'the twins':60,'the trickster':60,'the artist':60,'the dredge':60,'the singularity':85,'the unknown':85,'the lich':85,'the dark lord':100}},
     {q:'Name a Dead by Daylight perk.',a:{'dead hard':10,'sprint burst':10,'self care':10,'borrowed time':10,'decisive strike':10,'adrenaline':15,'windows of opportunity':15,'kindred':15,'bond':15,'lightweight':15,'lithe':30,'unbreakable':30,'off the record':30,'deliverance':30,'distortion':30,'hyperfocus':60,'dramaturgy':60,'chemical trap':60,'background player':60,'made for this':85,'strength in shadows':85,'friends till the end':100}},
     {q:'Name a Dead by Daylight map.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'springwood':10,'yamaoka estate':15,'ormond':15,'the swamp':15,'red forest':15,'midwich elementary school':30,'raccoon city police station':30,'silent hill':30,'eeyrie of crows':60,'the game':60,'nostromo wreckage':60,'toba landing':85,'forsaken boneyard':85,'greenville square':100}},
-    {q:'Name an item a survivor can bring into a trial.',a:{'med-kit':10,'medkit':10,'toolbox':10,'flashlight':10,'map':10,'key':15,'firecracker':15,'flashbang':30,'fragile flashlight':60,'rainbow map':60,'broken key':30,'dull key':15,'skeleton key':85,'odd bulb':85,'haddie kaur':100}},
-    {q:'Name a Dead by Daylight status effect.',a:{'exposed':10,'haste':10,'exhausted':10,'broken':10,'deep wound':15,'hemorrhage':15,'mangled':15,'blindness':15,'oblivious':30,'undetectable':30,'endurance':30,' hindered':30,'incapacitated':60,'haemorrhage':60,'killer instinct':60,'screeching':85,'cursed':85,'suppress the pain':100}},
+    {q:'Name an item a survivor can bring into a trial.',a:{'med-kit':10,'medkit':10,'toolbox':10,'flashlight':10,'map':10,'key':15,'firecracker':15,'flashbang':30,'fragile flashlight':60,'rainbow map':60,'broken key':30,'dull key':15,'skeleton key':85,'odd bulb':85,'haddie kaur':60}},
+    {q:'Name a Dead by Daylight status effect.',a:{'exposed':10,'haste':10,'exhausted':10,'broken':10,'deep wound':15,'hemorrhage':15,'mangled':15,'blindness':15,'oblivious':30,'undetectable':30,'endurance':30,'hindered':30,'incapacitated':60,'haemorrhage':60,'killer instinct':60,'screeching':85,'cursed':85,'suppress the pain':100}},
     {q:'Name a realm in Dead by Daylight.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'crotus prenn asylum':15,'haddonfield':15,'backwater swamp':15,'red forest':15,'springwood':30,'yamaoka estate':30,'ormond':60,'forsaken boneyard':85,'the decimated borgo':100,'forsaken boneyard':85,'dvorak’s resting place':85,'the decimated borgo':100}},
     {q:'Name a killer power or signature ability.',a:{'bear traps':10,'wailing bell':10,'chainsaw':10,'blink':15,'hatchets':15,'phasing':15,'reverse bear trap':30,'plague vomit':30,'demon dash':30,'redeemer':60,'raven flock':60,'nightfall':60,'biopods':85,'hallucinations':85,'world of darkness':100}},
     {q:'Name a Dead by Daylight offering.',a:{'bloody party streamers':10,'escape cake':10,'survivor pudding':10,'hollow shell':15,'mystery box':15,'shroud of binding':30,'shroud of separation':30,'annotated blueprint':60,'black ward':60,'white ward':60,'raven wreath':85,'moldy oak':85,'hazy reagent':100}},
     {q:'Name a survivor who is from another game or movie universe.',a:{'leon s kennedy':10,'jill valentine':10,'ada wong':15,'rebecca chambers':15,'cheryl mason':15,'ash williams':15,'nicolas cage':30,'ellen ripley':30,'alan wake':30,'lara croft':60,'trevor belmont':85,'quentin smith':100}}
   ];
+
+  // Expanded answer bank with additional characters, aliases, perks, maps, items and offerings.
+  const fogAddAnswers = (promptText, entries) => {
+    const target = fogPrompts.find(p => p.q === promptText);
+    if (!target) return;
+    entries.forEach((name, index) => {
+      const tier = [10,15,30,60,85,100][Math.min(5,Math.floor(index / Math.max(1,Math.ceil(entries.length / 6))))];
+      target.a[name] = tier;
+    });
+  };
+  fogAddAnswers('Name a Dead by Daylight survivor.', [
+    'Laurie Strode','Ace Visconti','Bill Overbeck','David Tapp','Jane Romero','Nancy Wheeler','Steve Harrington',
+    'Mikaela Reid','Yoichi Asakawa','Thalita Lyra','Renato Lyra','Aestri Yazar','Baermar Uraz','The Troupe',
+    'Taurie Cain','Orela Rose','Rick Grimes','Michonne Grimes','Vee Boonyasak','Dustin Henderson','Eleven',
+    'Kwon Tae-young','Shane Wiigwaas','Aurora Stardotter','Sienna Shaw','William Bill Overbeck','Jeffrey Jeff Johansen',
+    'Yun Jin Lee','Yun-Jin Lee','Leon','Jill','Cheryl','Tapp','Quentin','Ash','Nicolas Cage','Lara','Trevor',
+    'Rick','Michonne','Dustin','Eleven','Sable','Vittorio','Gabriel','Haddie','Rebecca','Ada','Ellen','Alan'
+  ]);
+  fogAddAnswers('Name a Dead by Daylight killer.', [
+    'The Cannibal','The Nightmare','The Pig','The Clown','The Xenomorph','The Demogorgon','The Onryo',
+    'The Mastermind','The Knight','The Skull Merchant','The Good Guy','The Cenobite','The Nemesis',
+    'The Krasue','The First','The Animatronic','The Ghoul','The Slasher','The Judgment','The Terrifier',
+    'The Houndmaster','The Singularity','The Trickster','The Twins','The Deathslinger','The Blight',
+    'The Plague','The Spirit','The Legion','The Doctor','The Hag','The Shape','The Huntress','The Nurse',
+    'The Hillbilly','The Wraith','The Trapper','Pyramid Head','Pinhead','Chucky','Freddy Krueger',
+    'Ghost Face','Michael Myers','Sadako','Wesker','Vecna','Springtrap','Jason Voorhees','Kaneki'
+  ]);
+  fogAddAnswers('Name a Dead by Daylight perk.', [
+    'A Nurses Calling','Agitation','Alert','All-Shaking Thunder','Any Means Necessary','Appraisal','Aftercare',
+    'Adrenaline','Background Player','Balanced Landing','Bardic Inspiration','Bite the Bullet','Blast Mine',
+    'Blood Pact','Bond','Botany Knowledge','Breakdown','Breakout','Built to Last','Calm Spirit','Chemical Trap',
+    'Clairvoyance','Corrective Action','Counterforce','Cut Loose','Dance With Me','Dark Sense','Dead Hard',
+    'Deception','Decisive Strike','Déjà Vu','Deliverance','Detectives Hunch','Distortion','Diversion','Empathy',
+    'Empathic Connection','Exultation','Eyes of Belmont','Fast Track','Fearmonger','Finesse','Fixated','Flip-Flop',
+    'Fogwise','For the People','Friendly Competition','Head On','Hope','Hyperfocus','Inner Focus','Inner Strength',
+    'Iron Will','Kindred','Lithe','Lucky Break','Made for This','Mettle of Man','No Mither','No One Left Behind',
+    'Off the Record','Open-Handed','Overcome','Overzealous','Pharmacy','Plot Twist','Poised','Potential Energy',
+    'Premonition','Prove Thyself','Quick Gambit','Quick and Quiet','Reactive Healing','Reassurance','Red Herring',
+    'Repressed Alliance','Resilience','Resurgence','Saboteur','Scavenger','Scene Partner','Self-Care',
+    'Self Preservation','Slippery Meat','Smash Hit','Small Game','Solidarity','Soul Guard','Spine Chill',
+    'Sprint Burst','Stake Out','Streetwise','Technician','Tenacity','This Is Not Happening','Troubleshooter',
+    'Unbreakable','Urban Evasion','Vigil','Wake Up','Well Make It','Windows of Opportunity','Wiretap',
+    'Boon Circle of Healing','Boon Exponential','Boon Shadow Step','Boon Dark Theory','Invocation Weaving Spiders',
+    'Invocation Treacherous Crows','Teamwork Power of Two','Teamwork Collective Stealth','Teamwork Toughen Up',
+    'Teamwork Throw Down','Teamwork Soft-Spoken','A Place For Us','Better Together','Better Than New',
+    'Champion of Light','Come and Get Me','Conviction','Do No Harm','Five Moves Ahead','Flow State','Ghost Notes',
+    'Hardened','Last Stand','Light-Footed','Low Profile','Lucky Star','Moment of Glory','Road Life','Still Sight',
+    'Will to Live','Best Gift Ever','A Nurses Calling'
+  ]);
+  fogAddAnswers('Name an item a survivor can bring into a trial.', [
+    'Emergency Med-Kit','First Aid Kit','Camping Aid Kit','Ranger Med-Kit','Commodious Toolbox','Mechanics Toolbox',
+    'Engineer Toolbox','Alexs Toolbox','Sport Flashlight','Utility Flashlight','Tactical Flashlight','Will O Wisp',
+    'Broken Key','Dull Key','Skeleton Key','Black Silk Cord','Blood Amber','Prayer Beads','Map of the Realm',
+    'Rainbow Map','Black Maps','Odd Stamp','Gel Dressings','Styptic Agent','Anti-Hemorrhagic Syringe',
+    'Brand New Part','Wire Spool','Socket Swivels','Firecracker','Chinese Firecracker','Flashbang','Fog Vial'
+  ]);
+  fogAddAnswers('Name a Dead by Daylight map.', [
+    'Lampkin Lane','Haddonfield','Disturbed Ward','Crotus Prenn Asylum','Father Campbells Chapel',
+    'Treatment Theatre','Lerys Memorial Institute','The Pale Rose','Grim Pantry','Mothers Dwelling',
+    'Temple of Purgation','Family Residence','Mount Ormond Resort','Badham Preschool','Gideon Meat Plant',
+    'The Underground Complex','Hawkins National Laboratory','Dead Dawg Saloon','Sanctum of Wrath',
+    'Eyrie of Crows','Garden of Joy','Shattered Square','The Decimated Borgo','Toba Landing','Nostromo Wreckage',
+    'Greenville Square','Forgotten Ruins','Ormond Lake Mine','Raccoon City Police Station East Wing',
+    'Raccoon City Police Station West Wing','Midwich Elementary','Coal Tower','Ironworks of Misery',
+    'Suffocation Pit','Shelter Woods','Wretched Shop','Blood Lodge','Gas Heaven','Wreckers Yard',
+    'Fractured Cowshed','Rancid Abattoir','Rotten Fields','Thompson House','Torment Creek'
+  ]);
+  fogAddAnswers('Name a Dead by Daylight status effect.', [
+    'Blindness','Cursed','Endurance','Exhausted','Haste','Hindered','Mangled','Oblivious','Undetectable',
+    'Haemorrhage','Hemorrhage','Incapacitated','Madness','Deep Wound','Broken','Exposed','Killer Instinct',
+    'Sleep','Weakened','Elusive'
+  ]);
+  fogAddAnswers('Name a realm in Dead by Daylight.', [
+    'Crotus Prenn Asylum','Haddonfield','Backwater Swamp','Lerys Memorial Institute','Red Forest','Springwood',
+    'Gideon Meat Plant','Yamaoka Estate','Ormond','Autohaven Wreckers','MacMillan Estate','Coldwind Farm',
+    'Hawkins National Laboratory','Badham Preschool','Forsaken Boneyard','Withered Isle','The Decimated Borgo',
+    'Dvarkas Resting Place'
+  ]);
+  fogAddAnswers('Name a killer power or signature ability.', [
+    'Spencers Last Breath','Evil Within','Blackened Catalyst','Carters Spark','Hunting Hatchets',
+    'Bubbas Chainsaw','Dream Demon','Jigsaws Baptism','Afterpiece Tonic','Yamaokas Haunting','Feral Frenzy',
+    'Vile Purge','The Redeemer','Punishment of the Damned','The Blighted Corruption','Vile Darkness',
+    'Vampiric Shift','Scent of Blood','One-Eyed Terror','Fazbears Fright','Virulent Bound','T Virus',
+    'Xenomorph Tail Attack','Of the Abyss','Sadakos Projection','Lament Configuration','Dream Projection',
+    'Night Shroud','Uroboros','Hallucinations','Biopods','UVX','Blink','Bear Traps','Wailing Bell','Chainsaw',
+    'Phasing','Reverse Bear Trap','Plague Vomit','Demon Dash','Raven Flock','Nightfall','World of Darkness'
+  ]);
+  fogAddAnswers('Name a Dead by Daylight offering.', [
+    'Bloody Party Streamers','Escape Cake','Anniversary Cake','Ghastly Gateau','Survivor Pudding','Hollow Shell',
+    'Mystery Box','Shroud of Binding','Shroud of Separation','Shroud of Union','Shroud of Veil',
+    'Annotated Blueprint','Black Ward','White Ward','Raven Wreath','Moldy Oak','Hazy Reagent','Clear Reagent',
+    'Faint Reagent','Murky Reagent','Vigos Jar of Salty Lips','Tanager Wreath','Cattle Tag 28',
+    'Fresh Bog Laurel','Rotten Oak Branch','MacMillan Phalanx Bone','Heart Locket','Charred Wedding Photograph',
+    'Marys Letter','Strode Realty Key','Jigsaw Piece','Shattered Glasses','Dusty Noose','Last Mask'
+  ]);
   const fogTierNames = {10:'PLANKTON',15:'TOO CLEVER',30:'SCHOOLER',60:'RARE',85:'DEEP CUT',100:'ONE IN A KRILLION'};
   const fogStart = document.getElementById('fogStart');
   const fogNext = document.getElementById('fogNext');
