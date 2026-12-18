@@ -692,6 +692,133 @@
     .fog-gameplay.is-arriving * { animation-duration:.01ms !important;animation-iteration-count:1 !important; }
   }
 
+
+  /* Full-screen Abyss gameplay UI: no inset aquarium or stacked generic cards. */
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) { background:#06121b; }
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) main { width:100%;max-width:none;margin:0;padding:0; }
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) #mini-games { margin:0; }
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) #mini-games > h2,
+  body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) .mini-game-tabs { display:none; }
+  .fog-gameplay { position:relative;isolation:isolate;min-height:100vh;overflow:hidden;padding:0;text-align:center;background:#06121b; }
+  .fog-gameplay[hidden] { display:none !important; }
+  .fog-full-ocean { position:absolute;z-index:-2;inset:0;width:100%;height:100%;max-width:none;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden;background:#061b2a;box-shadow:none; }
+  .abyss-gradient { position:absolute;inset:0;background:
+    radial-gradient(ellipse at 48% 18%,#24647a 0%,#123c50 27%,#0a2637 54%,#06121d 83%,#02080e 100%);transition:filter 1.2s ease,background 1.2s ease; }
+  .fog-full-ocean.deep-water .abyss-gradient { filter:brightness(.68) saturate(1.25); }
+  .abyss-lightshaft { position:absolute;top:-22%;width:34%;height:86%;background:linear-gradient(180deg,#b2f4ff26,transparent 80%);filter:blur(30px);transform-origin:top center;opacity:.55;mix-blend-mode:screen; }
+  .shaft-a {left:8%;transform:rotate(18deg);animation:shaftSway 11s ease-in-out infinite alternate;}
+  .shaft-b {left:39%;width:25%;opacity:.35;transform:rotate(-8deg);animation:shaftSway 14s ease-in-out infinite alternate-reverse;}
+  .shaft-c {right:5%;width:21%;opacity:.3;transform:rotate(-22deg);animation:shaftSway 13s ease-in-out infinite alternate;}
+  .abyss-caustics {position:absolute;inset:-20%;opacity:.18;background:repeating-conic-gradient(from 25deg at 48% 22%,transparent 0deg 7deg,#a2eaff22 8deg 9deg,transparent 10deg 17deg);filter:blur(12px);animation:causticMove 18s linear infinite;}
+  .fog-full-ocean .fog-krill-cloud {position:absolute;inset:0;overflow:hidden;}
+  .fog-full-ocean .fog-krill-cloud span {position:absolute;left:var(--x);top:var(--y);font-size:var(--size);line-height:1;opacity:var(--alpha,.8);filter:drop-shadow(0 0 8px #f4a76c99);animation:krillCurrent var(--duration) var(--delay) ease-in-out infinite alternate;will-change:transform; }
+  .fog-full-ocean .fog-krill-cloud span:nth-child(3n) {filter:drop-shadow(0 0 9px #a2f3ecaa) hue-rotate(22deg);}
+  .fog-full-ocean .fog-krill-cloud span:nth-child(5n) {animation-name:krillDart;}
+  .fog-full-ocean .fog-krill-cloud span:nth-child(7n) {z-index:2;filter:drop-shadow(0 0 10px #f8d6a5aa);}
+  .fog-sonar {position:absolute;left:50%;top:49%;width:clamp(220px,36vw,520px);aspect-ratio:1;border:1px solid #9cefff2c;border-radius:50%;transform:translate(-50%,-50%) scale(.55);opacity:0;box-shadow:0 0 70px #6ddcf51a,inset 0 0 55px #7cecff0b;}
+  .sonar-a {animation:sonarSweep 7s ease-out infinite;}
+  .sonar-b {animation:sonarSweep 7s 2.3s ease-out infinite;}
+  .sonar-c {animation:sonarSweep 7s 4.6s ease-out infinite;}
+  .fog-bubbles i {position:absolute;bottom:-30px;left:var(--x);width:var(--bubble-size);height:var(--bubble-size);border:1px solid #c9f8ff66;border-radius:50%;background:#bbf5ff0b;box-shadow:inset 0 0 5px #b7f9ff44;animation:bubbleRise var(--bubble-time) var(--bubble-delay) linear infinite;}
+  .abyss-particles {position:absolute;inset:0;pointer-events:none;}
+  .abyss-particles i {position:absolute;left:var(--px);top:var(--py);width:2px;height:2px;border-radius:50%;background:#c2f6ff;opacity:.55;box-shadow:0 0 8px 2px #75d7ed77;animation:particleDrift var(--pt) ease-in-out infinite alternate;}
+  .abyss-depth-stamp {position:absolute;z-index:4;left:0;right:0;top:12%;display:grid;gap:5px;text-align:center;pointer-events:none;text-shadow:0 3px 16px #00111c;}
+  .abyss-depth-stamp span {font-size:clamp(23px,4vw,48px);font-weight:1000;letter-spacing:.2em;color:#e4faff;text-transform:uppercase;}
+  .abyss-depth-stamp small {font-size:9px;font-weight:900;letter-spacing:.36em;color:#8bd4df;}
+  .abyss-floor {position:absolute;bottom:-9%;left:-8%;width:116%;height:24%;background:radial-gradient(ellipse at 50% 0%,#557d7a55,transparent 64%),linear-gradient(transparent,#02080ee8);filter:blur(9px);}
+  .fog-full-ocean.swarm-burst .fog-krill-cloud span {animation:krillBurst 1.2s cubic-bezier(.12,.7,.3,1) both!important;}
+  .fog-full-ocean.swarm-burst .abyss-gradient {animation:abyssFlash .85s ease-out;}
+  .fog-full-ocean.swarm-burst .fog-sonar {animation:sonarImpact .9s ease-out 1;}
+  .fog-play-ui {position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;width:min(1180px,100%);margin:0 auto;padding:clamp(18px,3vw,36px) clamp(16px,4vw,52px) 20px;}
+  .fog-play-header {display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:20px;border-bottom:1px solid #a8e9f12b;}
+  .fog-play-brand {display:flex;align-items:center;gap:12px;text-align:left;}
+  .fog-brand-mark {width:38px;height:38px;display:grid;place-items:center;border:1px solid #8ee8ee66;background:#0b2937cc;color:#b1f3ef;font-size:22px;font-weight:1000;box-shadow:0 0 22px #5dd4d51c;}
+  .fog-play-brand b {display:block;color:#e6faff;font-size:13px;letter-spacing:.2em;}
+  .fog-play-brand small {display:block;margin-top:3px;color:#83bac4;font-size:8px;font-weight:800;letter-spacing:.16em;}
+  .fog-live-status {display:flex;align-items:center;gap:9px;color:#a9d9df;font-size:9px;font-weight:900;letter-spacing:.18em;}
+  .fog-live-status i,.fog-play-footer i {width:7px;height:7px;display:inline-block;border-radius:50%;background:#72e9cf;box-shadow:0 0 14px #72e9cf;animation:livePulse 1.8s infinite;}
+  .fog-hud {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,18px);width:min(800px,100%);margin:clamp(28px,5vh,52px) auto 16px;}
+  .fog-hud-cell {position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:86px;padding:13px 8px 15px;background:linear-gradient(145deg,#0b2534b8,#061722c9);border-top:1px solid #a4e6e944;border-bottom:1px solid #a4e6e91c;box-shadow:0 9px 30px #0002;backdrop-filter:blur(8px);}
+  .fog-hud-cell::before,.fog-hud-cell::after {content:"";position:absolute;top:0;width:16px;height:100%;border-top:1px solid #a4e6e955;border-bottom:1px solid #a4e6e922;}
+  .fog-hud-cell::before {left:0;border-left:1px solid #a4e6e955;}.fog-hud-cell::after {right:0;border-right:1px solid #a4e6e955;}
+  .fog-hud-cell>span {color:#8ab5c1;font-size:9px;font-weight:900;letter-spacing:.2em;}
+  .fog-hud-cell>b {font-size:clamp(22px,3vw,30px);line-height:1;color:#f0fbff;font-variant-numeric:tabular-nums;text-shadow:0 0 16px #6edbf044;}
+  .fog-hud-cell>b small {font-size:12px;color:#8acdd5;}
+  .fog-clock-cell b {color:#ffc1a1;}
+  .fog-clock-cell.is-urgent b {color:#ff687c;animation:urgentTick .55s steps(2,end) infinite;}
+  .fog-dive-progress {width:min(800px,100%);margin:0 auto;}
+  .fog-dive-progress .fog-progress {height:4px;margin:0;max-width:none;border-radius:0;background:#b5e9ed28;overflow:hidden;}
+  .fog-dive-progress .fog-progress span {height:100%;background:linear-gradient(90deg,#52c7c9,#a4f5e4);box-shadow:0 0 14px #58f1dc99;transition:width .45s cubic-bezier(.2,.8,.2,1);}
+  .fog-progress-caption {display:flex;justify-content:space-between;gap:8px;margin-top:9px;color:#85b8c3;font-size:8px;font-weight:900;letter-spacing:.17em;}
+  .fog-question-console {width:min(800px,100%);margin:clamp(28px,5vh,54px) auto 0;padding:clamp(20px,3.5vw,38px);text-align:left;background:linear-gradient(140deg,#071a27d9,#06131fe8);border:1px solid #75cbd34a;box-shadow:0 25px 90px #0005,0 0 55px #53d3d114;backdrop-filter:blur(16px);position:relative;}
+  .fog-question-console::before {content:"";position:absolute;inset:5px;border:1px solid #a2e7ec15;pointer-events:none;}
+  .fog-question-console::after {content:"";position:absolute;top:-1px;left:24px;width:90px;height:2px;background:#6ee5d4;box-shadow:0 0 16px #6ee5d4; }
+  .fog-console-top {display:flex;align-items:center;gap:10px;color:#82b7c1;font-size:9px;font-weight:950;letter-spacing:.2em;}
+  .console-pulse {width:7px;height:7px;border-radius:50%;background:#ea6178;box-shadow:0 0 12px #ea6178;animation:livePulse 1.7s infinite;}
+  .console-separator {height:1px;flex:1;background:linear-gradient(90deg,#75cad344,transparent);}
+  .fog-console-top #fogPromptIndex {color:#d5a2a9;}
+  .fog-gameplay .fog-prompt {min-height:98px;display:flex;align-items:center;margin:20px 0 18px;padding:8px 0;background:transparent;border:0;border-radius:0;color:#f1fbff;font-size:clamp(24px,4vw,38px);font-weight:900;line-height:1.15;letter-spacing:-.035em;text-align:left;text-shadow:0 2px 18px #0007;}
+  .fog-answer-form {display:flex;gap:10px;max-width:none;margin:0;}
+  .fog-input-wrap {display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:0 16px;background:#03101abf;border:1px solid #7fcad14c;transition:border-color .18s,box-shadow .18s;}
+  .fog-input-wrap:focus-within {border-color:#6ae3d3;box-shadow:0 0 0 3px #64e1d622,0 0 28px #4ee1d51a;}
+  .fog-input-wrap>span {color:#59d6c5;font-size:24px;font-weight:800;}
+  .fog-input-wrap input {width:100%;min-width:0;height:58px;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;color:#eaffff!important;font-family:inherit;font-size:14px;letter-spacing:.04em;box-shadow:none!important;}
+  .fog-input-wrap input::placeholder {color:#688d9b;letter-spacing:.13em;font-size:10px;}
+  .fog-submit {display:flex;align-items:center;justify-content:space-between;gap:22px;min-width:140px;padding:0 18px;border:1px solid #67dccc;background:linear-gradient(120deg,#1d716f,#154d5b);color:#eaffff;font-size:10px;font-weight:1000;letter-spacing:.18em;cursor:pointer;transition:transform .18s,filter .18s,box-shadow .18s;}
+  .fog-submit b {font-size:20px;color:#a8fff0;transition:transform .18s;}
+  .fog-submit:hover:not(:disabled) {transform:translateY(-2px);filter:brightness(1.18);box-shadow:0 9px 30px #35bda933;}
+  .fog-submit:hover:not(:disabled) b {transform:translate(3px,-3px);}
+  .fog-submit:disabled {opacity:.4;cursor:not-allowed;}
+  .fog-response-row {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;}
+  .fog-gameplay .guess-feedback {min-height:24px;margin:0;color:#a7c6cc;font-size:12px;font-weight:700;text-align:left;}
+  .fog-gameplay .guess-feedback.good {color:#7ef0c8;}.fog-gameplay .guess-feedback.bad {color:#ff8b9c;}
+  .fog-answer-hint {color:#5f8998;font-size:8px;font-weight:900;letter-spacing:.16em;white-space:nowrap;}
+  .fog-tier {min-height:0;margin:8px 0 0;color:#9de6db;font-size:9px;font-weight:900;letter-spacing:.18em;}
+  .fog-console-controls {display:flex;justify-content:flex-end;gap:8px;margin-top:10px;}
+  .fog-next-button,.fog-restart-button {padding:10px 14px;border:1px solid #a1eee0;background:#123a43;color:#eafffb;font-size:9px;font-weight:950;letter-spacing:.15em;cursor:pointer;}
+  .fog-next-button b {margin-left:10px;color:#75e4d2;font-size:17px;}
+  .fog-play-footer {display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:24px;color:#6795a0;font-size:8px;font-weight:900;letter-spacing:.15em;}
+  .fog-play-footer span:first-child {display:flex;align-items:center;gap:8px;}
+  .fog-gameplay.time-critical .fog-clock-cell {border-color:#ff687c88;box-shadow:0 0 25px #fa5c711e;}
+  .fog-gameplay.time-critical .fog-clock-cell b {color:#ff637c;}
+  .fog-prompt.is-changing {animation:questionMaterialize .5s cubic-bezier(.15,.85,.25,1) both;}
+  .fog-full-ocean.is-diving .fog-krill-cloud span {animation-duration:var(--duration); }
+  .fog-full-ocean.deep-water .abyss-depth-stamp {filter:drop-shadow(0 0 18px #e76b7c99);}
+  @keyframes krillCurrent {0%{transform:translate3d(-2vw,0,0) rotate(-12deg)}30%{transform:translate3d(var(--dx),-22px,0) rotate(5deg)}70%{transform:translate3d(calc(var(--dx) * -.35),24px,0) rotate(-7deg)}100%{transform:translate3d(2vw,-8px,0) rotate(12deg)}}
+  @keyframes krillDart {0%{transform:translate3d(0,0,0) rotate(0) scale(.8)}45%{transform:translate3d(var(--dx),-28px,0) rotate(26deg) scale(1.22)}100%{transform:translate3d(calc(var(--dx) * -.7),18px,0) rotate(-18deg) scale(.9)}}
+  @keyframes krillBurst {0%{transform:translate3d(0,0,0) scale(.55);opacity:.2}35%{opacity:1}100%{transform:translate3d(var(--burst-x),var(--burst-y),0) scale(1.8) rotate(90deg);opacity:0}}
+  @keyframes sonarSweep {0%{transform:translate(-50%,-50%) scale(.35);opacity:0}20%{opacity:.5}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
+  @keyframes bubbleRise {0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.65}100%{transform:translate3d(35px,-115vh,0) scale(1.4);opacity:0}}
+  @keyframes particleDrift {from{transform:translate3d(-6px,0,0);opacity:.15}to{transform:translate3d(13px,-28px,0);opacity:.85}}
+  @keyframes shaftSway {from{translate:-12px 0;rotate:-4deg}to{translate:16px 0;rotate:5deg}}
+  @keyframes causticMove {from{transform:rotate(0) scale(1)}to{transform:rotate(360deg) scale(1.15)}}
+  @keyframes abyssFlash {0%,100%{filter:brightness(1)}45%{filter:brightness(1.8)}}
+  @keyframes sonarImpact {0%{transform:translate(-50%,-50%) scale(.3);opacity:.8}100%{transform:translate(-50%,-50%) scale(2.8);opacity:0}}
+  @keyframes urgentTick {50%{opacity:.45;transform:scale(1.08)}}
+  @keyframes questionMaterialize {from{opacity:0;transform:translateY(22px);filter:blur(8px);letter-spacing:.08em}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  @media(max-width:680px) {
+    .fog-play-ui {padding:14px 14px 16px;}
+    .fog-play-header {padding-bottom:14px;}
+    .fog-play-brand b {font-size:11px;}
+    .fog-play-brand small {font-size:7px;}
+    .fog-live-status {font-size:7px;letter-spacing:.1em;}
+    .fog-hud {margin:22px auto 13px;gap:6px;}
+    .fog-hud-cell {min-height:72px;padding:11px 5px;}
+    .fog-hud-cell>span {font-size:7px;letter-spacing:.1em;}
+    .fog-question-console {margin:25px auto 0;padding:19px 16px;}
+    .fog-gameplay .fog-prompt {min-height:92px;font-size:clamp(22px,6vw,30px);}
+    .fog-answer-form {flex-direction:column;}
+    .fog-input-wrap input {height:54px;}
+    .fog-submit {min-height:50px;justify-content:center;}
+    .fog-response-row {align-items:flex-start;flex-direction:column;}
+    .fog-answer-hint {display:none;}
+    .fog-play-footer {font-size:6px;letter-spacing:.07em;flex-wrap:wrap;}
+    .abyss-depth-stamp {top:10%;}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .fog-gameplay *,.fog-gameplay *::before,.fog-gameplay *::after {animation-duration:.01ms!important;animation-iteration-count:1!important;}
+  }
+
 </style>
 </head>
 <body>
@@ -928,39 +1055,49 @@
           <div class="fog-transition-title">DESCENDING INTO THE FOG</div>
         </div>
         <div class="fog-gameplay" id="fogGameplay" hidden>
-          <div class="fog-ocean" id="fogOcean" aria-hidden="true">
-            <div class="fog-light"></div><div class="fog-sonar"></div>
-            <div class="fog-krill-cloud" id="fogKrillCloud">
-              <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
-              <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
-              <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
-              <span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span><span>🦐</span>
+          <div class="fog-ocean fog-full-ocean" id="fogOcean" aria-hidden="true">
+            <div class="abyss-gradient"></div>
+            <div class="abyss-lightshaft shaft-a"></div><div class="abyss-lightshaft shaft-b"></div><div class="abyss-lightshaft shaft-c"></div>
+            <div class="abyss-caustics"></div>
+            <div class="fog-sonar sonar-a"></div><div class="fog-sonar sonar-b"></div><div class="fog-sonar sonar-c"></div>
+            <div class="fog-krill-cloud" id="fogKrillCloud"></div>
+            <div class="fog-bubbles" id="fogBubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="abyss-particles" id="abyssParticles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="abyss-depth-stamp"><span id="fogOceanDepth">SURFACE</span><small>THE ENTITY'S ABYSS</small></div>
+            <div class="abyss-floor"></div>
+          </div>
+
+          <div class="fog-play-ui">
+            <header class="fog-play-header">
+              <div class="fog-play-brand"><span class="fog-brand-mark">F</span><div><b>THE FOG DIVE</b><small>DEAD BY DAYLIGHT · DEEP SEA CHALLENGE</small></div></div>
+              <div class="fog-live-status"><i></i> DIVE IN PROGRESS</div>
+            </header>
+
+            <div class="fog-hud">
+              <div class="fog-hud-cell"><span>DEPTH REACHED</span><b id="fogDepth">0 <small>m</small></b><i class="hud-depth-line"></i></div>
+              <div class="fog-hud-cell"><span>QUESTION</span><b id="fogRound">1 <small>/ 7</small></b><i class="hud-round-line"></i></div>
+              <div class="fog-hud-cell fog-clock-cell"><span>OXYGEN</span><b id="fogTimer">25s</b><i class="hud-clock-line"></i></div>
             </div>
-            <div class="fog-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="fog-ocean-label"><b id="fogOceanDepth">SURFACE</b><small>THE ENTITY'S ABYSS</small></div>
-            <div class="fog-seafloor"></div>
-          </div>
-          <div class="fog-dive-stats">
-            <div class="game-stat"><small>Depth</small><strong id="fogDepth">0 m</strong></div>
-            <div class="game-stat"><small>Prompt</small><strong id="fogRound">0 / 7</strong></div>
-            <div class="game-stat"><small>Time</small><strong id="fogTimer">25s</strong></div>
-          </div>
-          <div class="fog-progress"><span id="fogProgress"></span></div>
-          <p class="fog-prompt" id="fogPrompt">Ready to enter the Fog?</p>
-          <form id="fogAnswerForm" class="fog-answer-form">
-            <input id="fogAnswer" type="text" maxlength="60" autocomplete="off" placeholder="Type your answer..." aria-label="Your answer" disabled>
-            <button class="btn" id="fogSubmit" type="submit" disabled>Submit</button>
-          </form>
-          <p class="guess-feedback" id="fogFeedback" role="status">Start a dive to begin.</p>
-          <p class="fog-tier" id="fogTier">PLANKTON · 10 m to 100 m</p>
-          <div class="guess-footer">
-            <button class="btn alt" id="fogStart" type="button" hidden>Dive again</button>
-            <button class="btn" id="fogNext" type="button" hidden>Next prompt</button>
+
+            <div class="fog-dive-progress"><div class="fog-progress"><span id="fogProgress"></span></div><div class="fog-progress-caption"><span>DIVE SEQUENCE</span><span id="fogTier">RARITY = MORE DEPTH</span></div></div>
+
+            <section class="fog-question-console" aria-live="polite">
+              <div class="fog-console-top"><span class="console-pulse"></span><span>INCOMING TRANSMISSION</span><span class="console-separator"></span><span id="fogPromptIndex">01 / 07</span></div>
+              <p class="fog-prompt" id="fogPrompt">Name a Dead by Daylight killer.</p>
+              <form id="fogAnswerForm" class="fog-answer-form">
+                <div class="fog-input-wrap"><span>›</span><input id="fogAnswer" type="text" maxlength="60" autocomplete="off" placeholder="ENTER YOUR ANSWER..." aria-label="Your answer" disabled></div>
+                <button class="fog-submit" id="fogSubmit" type="submit" disabled><span>SUBMIT</span><b>↗</b></button>
+              </form>
+              <div class="fog-response-row"><p class="guess-feedback" id="fogFeedback" role="status">The ocean is waiting. Make your move.</p><span class="fog-answer-hint">ONE ANSWER PER DIVE</span></div>
+              <div class="fog-console-controls">
+                <button class="fog-next-button" id="fogNext" type="button" hidden>CONTINUE DESCENT <b>↓</b></button>
+                <button class="fog-restart-button" id="fogStart" type="button" hidden>DIVE AGAIN ↻</button>
+              </div>
+            </section>
+
+            <footer class="fog-play-footer"><span><i></i> SIGNAL STABLE</span><span>THE FOG IS DEEPER THAN IT LOOKS</span><span>50+ CREATURES IN THE CURRENT</span></footer>
           </div>
         </div>
-      </div>
-    </div>
-
     <div class="mini-game-panel" data-game-panel="killer" hidden>
       <div class="card guess-game">
         <span class="eyebrow">IDENTIFY THE THREAT</span>
@@ -2022,18 +2159,43 @@
   const fogOcean = document.getElementById('fogOcean');
   const fogOceanDepth = document.getElementById('fogOceanDepth');
   const fogKrillCloud = document.getElementById('fogKrillCloud');
-  // Build a full 50-krill swarm, with staggered lanes, sizes and swim timing.
+  // Generate a dense field of individually drifting krill, bubbles and suspended particles.
   if (fogKrillCloud) {
-    for (let i = fogKrillCloud.children.length; i < 50; i++) {
+    fogKrillCloud.replaceChildren();
+    for (let i = 0; i < 92; i++) {
       const krill = document.createElement('span');
       krill.textContent = '🦐';
       krill.setAttribute('aria-hidden', 'true');
-      krill.style.setProperty('--y', ((i * 37) % 88 + 4) + '%');
-      krill.style.setProperty('--size', (12 + (i * 7) % 15) + 'px');
-      krill.style.setProperty('--duration', (8 + (i * 11) % 9) + 's');
-      krill.style.setProperty('--delay', (-((i * 13) % 17)) + 's');
+      krill.style.setProperty('--x', (Math.random() * 106 - 3).toFixed(1) + '%');
+      krill.style.setProperty('--y', (Math.random() * 94 + 2).toFixed(1) + '%');
+      krill.style.setProperty('--size', (16 + Math.random() * 22).toFixed(0) + 'px');
+      krill.style.setProperty('--duration', (5 + Math.random() * 9).toFixed(1) + 's');
+      krill.style.setProperty('--delay', (-Math.random() * 12).toFixed(1) + 's');
+      krill.style.setProperty('--dx', ((Math.random() * 34) - 17).toFixed(0) + 'vw');
+      krill.style.setProperty('--burst-x', ((Math.random() * 150) - 75).toFixed(0) + 'vw');
+      krill.style.setProperty('--burst-y', ((Math.random() * 130) - 65).toFixed(0) + 'vh');
+      krill.style.setProperty('--alpha', (.42 + Math.random() * .52).toFixed(2));
       fogKrillCloud.appendChild(krill);
     }
+  }
+  const fogBubbles = document.getElementById('fogBubbles');
+  if (fogBubbles) {
+    for (let i = fogBubbles.children.length; i < 30; i++) {
+      const bubble = document.createElement('i');
+      bubble.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
+      bubble.style.setProperty('--bubble-size', (2 + Math.random() * 8).toFixed(0) + 'px');
+      bubble.style.setProperty('--bubble-time', (7 + Math.random() * 10).toFixed(1) + 's');
+      bubble.style.setProperty('--bubble-delay', (-Math.random() * 14).toFixed(1) + 's');
+      fogBubbles.appendChild(bubble);
+    }
+  }
+  const abyssParticles = document.getElementById('abyssParticles');
+  if (abyssParticles) {
+    [...abyssParticles.children].forEach((particle, i) => {
+      particle.style.setProperty('--px', (Math.random() * 100).toFixed(1) + '%');
+      particle.style.setProperty('--py', (Math.random() * 100).toFixed(1) + '%');
+      particle.style.setProperty('--pt', (2.5 + Math.random() * 6).toFixed(1) + 's');
+    });
   }
   let fogDeck = [], fogIndex = 0, fogDepth = 0, fogSeconds = 25, fogClock = null, fogLocked = true;
   function fogNormalize(value) {
@@ -2062,6 +2224,8 @@
     fogPromptEl.textContent = item.q;
     fogPromptEl.classList.add('is-changing');
     fogRoundEl.textContent = (fogIndex + 1) + ' / 7';
+    const promptIndex = document.getElementById('fogPromptIndex');
+    if (promptIndex) promptIndex.textContent = String(fogIndex + 1).padStart(2,'0') + ' / 07';
     fogTimerEl.textContent = '25s'; fogProgress.style.width = (fogIndex / 7 * 100) + '%';
     fogInput.value = ''; fogInput.disabled = false; fogSubmit.disabled = false; fogInput.focus();
     fogFeedback.textContent = 'Think beyond the obvious answer.'; fogFeedback.className = 'guess-feedback';
@@ -2069,6 +2233,9 @@
     clearInterval(fogClock);
     fogClock = setInterval(() => {
       fogSeconds--; fogTimerEl.textContent = fogSeconds + 's';
+      const clockCell = document.querySelector('.fog-clock-cell');
+      if (clockCell) clockCell.classList.toggle('is-urgent', fogSeconds <= 7);
+      fogGameplay.classList.toggle('time-critical', fogSeconds <= 7);
       if (fogSeconds <= 0) { fogEndRound('Time is up! No depth gained this round.', false); }
     }, 1000);
   }
