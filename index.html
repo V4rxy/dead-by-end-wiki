@@ -360,6 +360,17 @@
   .mini-game-tab { border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:11px; padding:10px 15px; font-weight:800; cursor:pointer; }
   .mini-game-tab.active { color:#fff; border-color:#a78bfa; background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(225,59,88,.16)); }
   .mini-game-panel[hidden] { display:none !important; }
+  .fog-dive-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; max-width:620px; margin:18px auto 12px; }
+  .fog-dive-stats .game-stat { padding:11px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); }
+  .fog-progress { height:7px; max-width:620px; margin:0 auto 18px; overflow:hidden; border-radius:20px; background:var(--surface-3); }
+  .fog-progress span { display:block; width:0; height:100%; background:#a8a8a8; transition:width .2s linear; }
+  .fog-prompt { max-width:620px; min-height:64px; margin:12px auto; padding:18px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); font-size:clamp(19px,3vw,25px); font-weight:900; }
+  .fog-answer-form { display:flex; gap:9px; max-width:620px; margin:0 auto; }
+  .fog-answer-form input { flex:1; min-width:0; }
+  .fog-tier { min-height:20px; color:var(--muted); font-size:12px; font-weight:900; letter-spacing:.12em; }
+  .fog-note { margin:18px auto 0; max-width:620px; color:var(--muted); font-size:12px; }
+  @media(max-width:480px) { .fog-answer-form { flex-direction:column; } .fog-dive-stats { gap:6px; } }
+
   .guess-game { text-align:center; }
   .guess-game h3 { margin:7px 0; font-size:25px; }
   .guess-intro { color:var(--muted); margin:0 0 15px; }
@@ -667,6 +678,7 @@
       <button class="mini-game-tab active" type="button" data-game-tab="skill">Skill Check</button>
       <button class="mini-game-tab" type="button" data-game-tab="survivor">Guess the Survivor</button>
       <button class="mini-game-tab" type="button" data-game-tab="killer">Guess the Killer</button>
+      <button class="mini-game-tab" type="button" data-game-tab="fog-dive">The Fog Dive</button>
     </div>
 
     <div class="mini-game-panel" data-game-panel="skill">
@@ -708,6 +720,32 @@
           <button class="btn" id="survivorStart" type="button">Start game</button>
           <button class="btn alt" id="survivorNext" type="button" hidden>Next character</button>
         </div>
+      </div>
+    </div>
+
+    <div class="mini-game-panel" data-game-panel="fog-dive" hidden>
+      <div class="card guess-game fog-dive-game">
+        <span class="eyebrow">DEAD BY DAYLIGHT · RARE ANSWER CHALLENGE</span>
+        <h3>The Fog Dive</h3>
+        <p class="guess-intro">7 prompts. 25 seconds each. Give a correct answer that other players might not think of. Rarer answers earn more depth.</p>
+        <div class="fog-dive-stats">
+          <div class="game-stat"><small>Depth</small><strong id="fogDepth">0 m</strong></div>
+          <div class="game-stat"><small>Prompt</small><strong id="fogRound">0 / 7</strong></div>
+          <div class="game-stat"><small>Time</small><strong id="fogTimer">25s</strong></div>
+        </div>
+        <div class="fog-progress"><span id="fogProgress"></span></div>
+        <p class="fog-prompt" id="fogPrompt">Ready to enter the Fog?</p>
+        <form id="fogAnswerForm" class="fog-answer-form">
+          <input id="fogAnswer" type="text" maxlength="60" autocomplete="off" placeholder="Type your answer..." aria-label="Your answer" disabled>
+          <button class="btn" id="fogSubmit" type="submit" disabled>Submit</button>
+        </form>
+        <p class="guess-feedback" id="fogFeedback" role="status">Start a dive to begin.</p>
+        <p class="fog-tier" id="fogTier">PLANKTON · 10 m to 100 m</p>
+        <div class="guess-footer">
+          <button class="btn" id="fogStart" type="button">Start dive</button>
+          <button class="btn alt" id="fogNext" type="button" hidden>Next prompt</button>
+        </div>
+        <p class="fog-note">Original fan-made DBD trivia mode. Answer rarity tiers are curated for this minigame, not live player statistics.</p>
       </div>
     </div>
 
@@ -1480,6 +1518,83 @@
         panel.hidden = panel.dataset.gamePanel !== tab.dataset.gameTab;
       });
     });
+  });
+
+  // The Fog Dive: original rare-answer trivia inspired by the format of daily dive games.
+  const fogPrompts = [
+    {q:'Name a Dead by Daylight survivor.',a:{'dwight fairfield':10,'meg thomas':10,'claudette morel':10,'jake park':10,'nea karlsson':10,'feng min':10,'david king':10,'kate denson':25,'adam francis':25,'jeff johansen':25,'yui kimura':25,'zarina kassir':25,'quentin smith':40,'ash williams':40,'felix richter':40,'elodie rakoto':40,'yun-jin lee':40,'jonah vasquez':60,'vittorio toscano':60,'gabriel soma':60,'sable ward':80,'lara croft':80,'trevor belmont':100}},
+    {q:'Name a Dead by Daylight killer.',a:{'the trapper':10,'the wraith':10,'the hillbilly':10,'the nurse':10,'the huntress':10,'the shape':25,'the hag':25,'the doctor':25,'the spirit':25,'the legion':25,'the plague':40,'the oni':40,'the deathslinger':40,'the executioner':40,'the blight':40,'the twins':60,'the trickster':60,'the artist':60,'the dredge':60,'the singularity':80,'the unknown':80,'the lich':80,'the dark lord':100}},
+    {q:'Name a Dead by Daylight perk.',a:{'dead hard':10,'sprint burst':10,'self care':10,'borrowed time':10,'decisive strike':10,'adrenaline':25,'windows of opportunity':25,'kindred':25,'bond':25,'lightweight':25,'lithe':40,'unbreakable':40,'off the record':40,'deliverance':40,'distortion':40,'hyperfocus':60,'dramaturgy':60,'chemical trap':60,'background player':60,'made for this':80,'strength in shadows':80,'friends till the end':100}},
+    {q:'Name a Dead by Daylight map.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'springwood':10,'yamaoka estate':25,'ormond':25,'the swamp':25,'red forest':25,'midwich elementary school':40,'raccoon city police station':40,'silent hill':40,'eeyrie of crows':60,'the game':60,'nostromo wreckage':60,'toba landing':80,'forsaken boneyard':80,'greenville square':100}},
+    {q:'Name an item a survivor can bring into a trial.',a:{'med-kit':10,'medkit':10,'toolbox':10,'flashlight':10,'map':10,'key':25,'firecracker':25,'flashbang':40,'fragile flashlight':60,'rainbow map':60,'broken key':40,'dull key':25,'skeleton key':80,'odd bulb':80,'haddie kaur charm':100}},
+    {q:'Name a Dead by Daylight status effect.',a:{'exposed':10,'haste':10,'exhausted':10,'broken':10,'deep wound':25,'hemorrhage':25,'mangled':25,'blindness':25,'oblivious':40,'undetectable':40,'endurance':40,' hindered':40,'incapacitated':60,'haemorrhage':60,'killer instinct':60,'screeching':80,'cursed':80,'suppress the pain':100}},
+    {q:'Name a realm in Dead by Daylight.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'crotus prenn asylum':25,'haddonfield':25,'backwater swamp':25,'red forest':25,'springwood':40,'yamaoka estate':40,'or mond':60,'or mond':60,'withering blight':60,'forsaken boneyard':80,'dvorak’s resting place':80,'the decimated borgo':100}},
+    {q:'Name a killer power or signature ability.',a:{'bear traps':10,'wailing bell':10,'chainsaw':10,'blink':25,'hatchets':25,'phasing':25,'reverse bear trap':40,'plague vomit':40,'demon dash':40,'redeemer':60,'raven flock':60,'nightfall':60,'biopods':80,'hallucinations':80,'world of darkness':100}},
+    {q:'Name a Dead by Daylight offering.',a:{'bloody party streamers':10,'escape cake':10,'survivor pudding':10,'hollow shell':25,'mystery box':25,'shroud of binding':40,'shroud of separation':40,'annotated blueprint':60,'black ward':60,'white ward':60,'raven wreath':80,'moldy oak':80,'hazy reagent':100}},
+    {q:'Name a survivor who is from another game or movie universe.',a:{'leon s kennedy':10,'jill valentine':10,'ada wong':25,'rebecca chambers':25,'cheryl mason':25,'ash williams':25,'nicolas cage':40,'ellen ripley':40,'alan wake':40,'lara croft':60,'trevor belmont':80,'quentin smith':100}}
+  ];
+  const fogTierNames = {10:'PLANKTON',25:'SCHOOLER',40:'UNCOMMON',60:'RARE',80:'DEEP CUT',100:'ONE IN A KRILLION'};
+  const fogStart = document.getElementById('fogStart');
+  const fogNext = document.getElementById('fogNext');
+  const fogForm = document.getElementById('fogAnswerForm');
+  const fogInput = document.getElementById('fogAnswer');
+  const fogSubmit = document.getElementById('fogSubmit');
+  const fogPromptEl = document.getElementById('fogPrompt');
+  const fogFeedback = document.getElementById('fogFeedback');
+  const fogTimerEl = document.getElementById('fogTimer');
+  const fogDepthEl = document.getElementById('fogDepth');
+  const fogRoundEl = document.getElementById('fogRound');
+  const fogProgress = document.getElementById('fogProgress');
+  const fogTierEl = document.getElementById('fogTier');
+  let fogDeck = [], fogIndex = 0, fogDepth = 0, fogSeconds = 25, fogClock = null, fogLocked = true;
+  function fogNormalize(value) { return value.toLowerCase().trim().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\\s+/g," "); }
+  function fogEndRound(message, good) {
+    clearInterval(fogClock); fogLocked = true; fogInput.disabled = true; fogSubmit.disabled = true;
+    fogFeedback.textContent = message; fogFeedback.className = 'guess-feedback ' + (good ? 'good' : 'bad');
+    fogNext.hidden = false; fogStart.hidden = true;
+  }
+  function fogLoadPrompt() {
+    if (fogIndex >= fogDeck.length) {
+      fogPromptEl.textContent = 'Dive complete!';
+      fogFeedback.textContent = 'Final depth: ' + fogDepth + ' metres. Great run in the Fog.';
+      fogFeedback.className = 'guess-feedback good';
+      fogRoundEl.textContent = '7 / 7'; fogProgress.style.width = '100%';
+      fogNext.hidden = true; fogStart.hidden = false; fogStart.textContent = 'Dive again';
+      fogTierEl.textContent = 'FINAL DEPTH · ' + fogDepth + ' METRES';
+      return;
+    }
+    const item = fogDeck[fogIndex]; fogSeconds = 25; fogLocked = false;
+    fogPromptEl.textContent = item.q; fogRoundEl.textContent = (fogIndex + 1) + ' / 7';
+    fogTimerEl.textContent = '25s'; fogProgress.style.width = (fogIndex / 7 * 100) + '%';
+    fogInput.value = ''; fogInput.disabled = false; fogSubmit.disabled = false; fogInput.focus();
+    fogFeedback.textContent = 'Think beyond the obvious answer.'; fogFeedback.className = 'guess-feedback';
+    fogTierEl.textContent = 'RARITY = MORE DEPTH'; fogNext.hidden = true; fogStart.hidden = true;
+    clearInterval(fogClock);
+    fogClock = setInterval(() => {
+      fogSeconds--; fogTimerEl.textContent = fogSeconds + 's';
+      if (fogSeconds <= 0) { fogEndRound('Time is up! No depth gained this round.', false); }
+    }, 1000);
+  }
+  fogForm.addEventListener('submit', event => {
+    event.preventDefault(); if (fogLocked) return;
+    const answer = fogNormalize(fogInput.value);
+    if (!answer) return;
+    const item = fogDeck[fogIndex]; const entry = Object.entries(item.a).find(([name]) => fogNormalize(name) === answer);
+    if (!entry) {
+      fogFeedback.textContent = 'Not in this round’s answer list. Try another answer!';
+      fogFeedback.className = 'guess-feedback bad'; fogInput.select(); return;
+    }
+    const points = entry[1]; fogDepth += points * 10;
+    fogDepthEl.textContent = fogDepth.toLocaleString() + ' m';
+    fogProgress.style.width = ((fogIndex + 1) / 7 * 100) + '%';
+    fogTierEl.textContent = fogTierNames[points] + ' · +' + (points * 10) + ' METRES';
+    fogEndRound('Correct: ' + entry[0] + '! You earned ' + (points * 10) + ' metres.', true);
+  });
+  fogNext.addEventListener('click', () => { fogIndex++; fogLoadPrompt(); });
+  fogStart.addEventListener('click', () => {
+    clearInterval(fogClock); fogDeck = [...fogPrompts].sort(() => Math.random() - .5).slice(0,7);
+    fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogStart.hidden = true;
+    fogStart.textContent = 'Start dive'; fogLoadPrompt();
   });
 
   const survivorRoster = [
