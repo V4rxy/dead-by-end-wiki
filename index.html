@@ -1280,6 +1280,62 @@
     100%{transform:translateY(72%);opacity:0}
   }
 
+
+  /* SWARM MOTION SYSTEM — movement, atmosphere and reveal effects across the whole hub. */
+  body {background-image:radial-gradient(ellipse at 12% 8%,#b64b5b12,transparent 34rem),radial-gradient(ellipse at 88% 28%,#6d879411,transparent 38rem),linear-gradient(180deg,#0b1017 0%,#090c11 52%,#080b10 100%);}
+  body::after {opacity:.38;animation:siteDrift 24s linear infinite,siteAtmosphere 9s ease-in-out infinite alternate;}
+  @keyframes siteAtmosphere {from{opacity:.2;filter:blur(0)}to{opacity:.42;filter:blur(1.5px)}}
+  header {position:sticky;isolation:isolate;overflow:hidden;}
+  header::after {content:"";position:absolute;z-index:-1;left:-35%;bottom:0;width:28%;height:1px;background:linear-gradient(90deg,transparent,#df7888,#9bc5d2,transparent);box-shadow:0 0 14px #d96b7b88;animation:headerScan 8s ease-in-out infinite;}
+  @keyframes headerScan {0%,15%{transform:translateX(0);opacity:0}35%{opacity:1}85%,100%{transform:translateX(520%);opacity:0}}
+  .brand::before {animation:brandPulse 4.8s ease-in-out infinite;}
+  @keyframes brandPulse {0%,100%{filter:brightness(.94);box-shadow:0 0 0 #d45c7000}50%{filter:brightness(1.2);box-shadow:0 0 24px #d45c7055}}
+  nav a {position:relative;overflow:hidden;}
+  nav a::after {content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#d75b70,#9cc4d0);transition:transform .28s ease;}
+  nav a:hover::after,nav a:focus-visible::after {transform:scaleX(1);}
+  main > section > h2 {position:relative;width:fit-content;max-width:100%;padding-bottom:12px;}
+  main > section > h2::after {content:"";position:absolute;left:0;bottom:0;width:62px;height:2px;background:linear-gradient(90deg,#d45b70,transparent);box-shadow:0 0 14px #c84e6544;transform-origin:left;animation:headingPulse 4s ease-in-out infinite alternate;}
+  @keyframes headingPulse {from{transform:scaleX(.65);opacity:.55}to{transform:scaleX(1.55);opacity:1}}
+  .card {transition:transform .34s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,background-position .5s;will-change:transform;}
+  .card:hover {transform:translateY(-5px) scale(1.006);border-color:#bd687755;box-shadow:0 18px 46px #0007,0 0 24px #c4556812;}
+  .grid > *,.stats > *,.glossary > *, .links > * {transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s,border-color .3s;}
+  .grid > *:hover,.stats > *:hover,.glossary > *:hover,.links > *:hover {transform:translateY(-4px);}
+  .stats .stat {animation:statDrift 6.5s ease-in-out infinite alternate;animation-delay:calc(var(--float-order,0) * -.7s);}
+  .stats .stat:nth-child(2){--float-order:1}.stats .stat:nth-child(3){--float-order:2}.stats .stat:nth-child(4){--float-order:3}
+  @keyframes statDrift {from{translate:0 0}to{translate:0 -4px}}
+  button:not(:disabled) {transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s,box-shadow .25s,border-color .2s;}
+  button:not(:disabled):hover {filter:brightness(1.12);box-shadow:0 8px 25px #0005;transform:translateY(-2px);}
+  button:not(:disabled):active {transform:translateY(1px) scale(.975);filter:brightness(.96);}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {outline:2px solid #e17889;outline-offset:3px;}
+  input,textarea,select {transition:border-color .22s,box-shadow .22s,background-color .22s;}
+  input:focus,textarea:focus,select:focus {border-color:#c76a7b!important;box-shadow:0 0 0 3px #c75b701a,0 0 24px #c75b7018!important;}
+  .clip-roulette-card,.fan-gallery img,.fan-gallery video {transition:transform .38s cubic-bezier(.2,.8,.2,1),filter .3s,border-color .3s,box-shadow .3s;}
+  .clip-roulette-card:hover,.fan-gallery img:hover,.fan-gallery video:hover {transform:translateY(-5px) scale(1.018);filter:saturate(1.12) brightness(1.07);}
+  .mini-game-tab {position:relative;overflow:hidden;}
+  .mini-game-tab.active {animation:tabLockIn .42s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes tabLockIn {from{transform:translateY(4px) scale(.97);filter:brightness(.8)}to{transform:translateY(0) scale(1);filter:brightness(1)}}
+  .mini-game-panel:not([hidden]) {animation:gamePanelEnter .55s cubic-bezier(.16,.8,.24,1) both;}
+  @keyframes gamePanelEnter {from{opacity:0;transform:translateY(16px) scale(.99);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+  .faq details[open] {animation:faqBloom .35s ease both;}
+  @keyframes faqBloom {from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  .site-reveal {opacity:0;transform:translateY(24px) scale(.99);filter:blur(4px);transition:opacity .78s cubic-bezier(.16,.8,.24,1),transform .78s cubic-bezier(.16,.8,.24,1),filter .78s ease;transition-delay:var(--reveal-delay,0ms);}
+  .site-reveal.is-visible {opacity:1;transform:none;filter:none;}
+  .site-reveal.is-visible.card:hover {transform:translateY(-5px) scale(1.006);}
+  .site-reveal.is-visible.grid-item:hover,.site-reveal.is-visible.stat:hover {transform:translateY(-4px);}
+  .fog-input-wrap.is-wrong {animation:fogInputShake .34s ease;border-color:#ff7188;box-shadow:0 0 0 3px #ff718822,0 0 28px #ff526822;}
+  .fog-input-wrap.is-correct {animation:fogInputGlow .48s ease;border-color:#6ae3d3;box-shadow:0 0 0 3px #64e1d622,0 0 30px #4ee1d544;}
+  @keyframes fogInputShake {0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+  @keyframes fogInputGlow {0%{transform:scale(1)}45%{transform:scale(1.012);filter:brightness(1.22)}100%{transform:scale(1);filter:brightness(1)}}
+  .fog-krill-cloud span {text-shadow:0 0 12px #8eeadd88;}
+  .fog-gameplay .fog-question-console {animation:consoleSettle .7s cubic-bezier(.16,.8,.24,1) both;}
+  @keyframes consoleSettle {from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  @media(prefers-reduced-motion:reduce) {
+    html {scroll-behavior:auto;}
+    body::after,header::after,.brand::before,main > section > h2::after,.stats .stat,.mini-game-tab.active {animation:none!important;}
+    .site-reveal {opacity:1!important;transform:none!important;filter:none!important;transition:none!important;}
+    .card,.grid > *, .stats > *, .glossary > *, .links > *,button:not(:disabled),.clip-roulette-card,.fan-gallery img,.fan-gallery video {transition:none!important;transform:none!important;animation:none!important;}
+  }
+
 </style>
 </head>
 <body>
@@ -1562,7 +1618,7 @@
                 <div class="fog-input-wrap"><span>›</span><input id="fogAnswer" type="text" maxlength="60" autocomplete="off" placeholder="ENTER YOUR ANSWER..." aria-label="Your answer" disabled></div>
                 <button class="fog-submit" id="fogSubmit" type="submit" disabled><span>SUBMIT</span><b>↗</b></button>
               </form>
-              <div class="fog-response-row"><p class="guess-feedback" id="fogFeedback" role="status">The Fog is waiting. Make your move.</p><span class="fog-answer-hint">FIND AS MANY AS YOU CAN</span></div>
+              <div class="fog-response-row"><p class="guess-feedback" id="fogFeedback" role="status">The Fog is waiting. Make your move.</p><span class="fog-answer-hint" id="fogAnswerHint">0 FOUND · KEEP GUESSING</span></div>
               <div class="fog-console-controls">
                 <button class="fog-next-button" id="fogNext" type="button" hidden>CONTINUE DESCENT <b>↓</b></button>
                 <button class="fog-restart-button" id="fogStart" type="button" hidden>DIVE AGAIN ↻</button>
@@ -2359,7 +2415,7 @@
     {q:'Name a Dead by Daylight killer.',a:{'the trapper':10,'the wraith':10,'the hillbilly':10,'the nurse':10,'the huntress':10,'the shape':15,'the hag':15,'the doctor':15,'the spirit':15,'the legion':15,'the plague':30,'the oni':30,'the deathslinger':30,'the executioner':30,'the blight':30,'the twins':60,'the trickster':60,'the artist':60,'the dredge':60,'the singularity':85,'the unknown':85,'the lich':85,'the dark lord':100}},
     {q:'Name a Dead by Daylight perk.',a:{'dead hard':10,'sprint burst':10,'self care':10,'borrowed time':10,'decisive strike':10,'adrenaline':15,'windows of opportunity':15,'kindred':15,'bond':15,'lightweight':15,'lithe':30,'unbreakable':30,'off the record':30,'deliverance':30,'distortion':30,'hyperfocus':60,'dramaturgy':60,'chemical trap':60,'background player':60,'made for this':85,'strength in shadows':85,'friends till the end':100}},
     {q:'Name a Dead by Daylight map.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'springwood':10,'yamaoka estate':15,'ormond':15,'the swamp':15,'red forest':15,'midwich elementary school':30,'raccoon city police station':30,'silent hill':30,'eeyrie of crows':60,'the game':60,'nostromo wreckage':60,'toba landing':85,'forsaken boneyard':85,'greenville square':100}},
-    {q:'Name an item a survivor can bring into a trial.',a:{'med-kit':10,'medkit':10,'toolbox':10,'flashlight':10,'map':10,'key':15,'firecracker':15,'flashbang':30,'fragile flashlight':60,'rainbow map':60,'broken key':30,'dull key':15,'skeleton key':85,'odd bulb':85,'haddie kaur':60}},
+    {q:'Name an item a survivor can bring into a trial.',a:{'med-kit':10,'medkit':10,'toolbox':10,'flashlight':10,'map':10,'key':15,'firecracker':15,'flashbang':30,'fragile flashlight':60,'rainbow map':60,'broken key':30,'dull key':15,'skeleton key':85,'odd bulb':85,}},
     {q:'Name a Dead by Daylight status effect.',a:{'exposed':10,'haste':10,'exhausted':10,'broken':10,'deep wound':15,'hemorrhage':15,'mangled':15,'blindness':15,'oblivious':30,'undetectable':30,'endurance':30,'hindered':30,'incapacitated':60,'haemorrhage':60,'killer instinct':60,'screeching':85,'cursed':85,'suppress the pain':100}},
     {q:'Name a realm in Dead by Daylight.',a:{'macmillan estate':10,'autohaven wreckers':10,'coldwind farm':10,'crotus prenn asylum':15,'haddonfield':15,'backwater swamp':15,'red forest':15,'springwood':30,'yamaoka estate':30,'ormond':60,'forsaken boneyard':85,'the decimated borgo':100,'forsaken boneyard':85,'dvorak’s resting place':85,'the decimated borgo':100}},
     {q:'Name a killer power or signature ability.',a:{'bear traps':10,'wailing bell':10,'chainsaw':10,'blink':15,'hatchets':15,'phasing':15,'reverse bear trap':30,'plague vomit':30,'demon dash':30,'redeemer':60,'raven flock':60,'nightfall':60,'biopods':85,'hallucinations':85,'world of darkness':100}},
@@ -2640,6 +2696,7 @@
   const fogRoundEl = document.getElementById('fogRound');
   const fogProgress = document.getElementById('fogProgress');
   const fogTierEl = document.getElementById('fogTier');
+  const fogAnswerHint = document.getElementById('fogAnswerHint');
   const fogOcean = document.getElementById('fogOcean');
   const fogOceanDepth = document.getElementById('fogOceanDepth');
   const fogKrillCloud = document.getElementById('fogKrillCloud');
@@ -2683,6 +2740,7 @@
     });
   }
   let fogDeck = [], fogIndex = 0, fogDepth = 0, fogSeconds = 25, fogClock = null, fogLocked = true;
+  let fogFoundAnswers = new Set(), fogPromptPoints = 0, fogTotalAnswers = 0, fogImpactTimer = null, fogAdvanceBusy = false;
   function fogNormalize(value) {
     return String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
       .replace(/&/g,' and ').replace(/['’]/g,'')
@@ -2698,16 +2756,18 @@
     'oni':'the oni','deathslinger':'the deathslinger','executioner':'the executioner',
     'pyramid head':'the executioner','blight':'the blight','twins':'the twins',
     'trickster':'the trickster','artist':'the artist','dredge':'the dredge',
-    'singularity':'the singularity','unknown':'the unknown','lich':'the lich','vecna':'the lich',
+    'singularity':'the singularity','unknown':'the unknown','lich':'the lich',
     'dark lord':'the dark lord','dracula':'the dark lord','demogorgon':'the demogorgon',
     'demo':'the demogorgon','freddy':'the nightmare','freddy krueger':'the nightmare',
     'pig':'the pig','cannibal':'the cannibal','bubba':'the cannibal','pinhead':'the cenobite',
     'cenobite':'the cenobite','wesker':'the mastermind','mastermind':'the mastermind',
     'sadako':'the onryo','onryo':'the onryo','xeno':'the xenomorph','xenomorph':'the xenomorph',
-    'chucky':'the good guy','good guy':'the good guy','springtrap':'springtrap','kaneki':'the ghoul',
-    'med kit':'medkit','medkit':'medkit','tool box':'toolbox','flash light':'flashlight',
+    'chucky':'the good guy','good guy':'the good guy','springtrap':'springtrap','animatronic':'springtrap',
+    'jason':'the slasher','jason voorhees':'the slasher','slasher':'the slasher','art the clown':'the terrifier',
+    'henry creel':'the first','kaneki':'the ghoul','ken kaneki':'the ghoul',
+    'medkit':'med kit','tool box':'toolbox','flash light':'flashlight',
     'rpd':'raccoon city police station','midwich':'midwich elementary school',
-    'eyrie of crows':'eeyrie of crows','nurses calling':'a nurses calling',
+    'eeyrie of crows':'eyrie of crows','nurses calling':'a nurses calling',
     'barbecue and chilli':'barbecue and chili','barbecue chili':'barbecue and chili',
     'windows of opp':'windows of opportunity'
   };
@@ -2747,20 +2807,60 @@
     }
     return candidates.length===1 ? candidates[0] : null;
   }
-  let fogFoundAnswers = new Set(), fogPromptPoints = 0;
   function fogEndRound(message, good) {
-    clearInterval(fogClock); fogLocked = true; fogInput.disabled = true; fogSubmit.disabled = true;
-    fogFeedback.textContent = message; fogFeedback.className = 'guess-feedback ' + (good ? 'good' : 'bad');
+    clearInterval(fogClock); fogClock = null; fogLocked = true;
+    fogInput.disabled = true; fogSubmit.disabled = true;
+    fogGameplay.classList.remove('time-critical');
+    const clockCell = document.querySelector('.fog-clock-cell');
+    if (clockCell) clockCell.classList.remove('is-urgent');
+    fogFeedback.textContent = message;
+    fogFeedback.className = 'guess-feedback ' + (good ? 'good' : 'bad');
+    fogNext.innerHTML = 'NEXT QUESTION <b>↓</b>';
     fogNext.hidden = false; fogStart.hidden = true;
   }
+  function fogKeepGuessing(message, kind) {
+    if (fogLocked || fogSeconds <= 0 || fogIndex >= fogDeck.length) return;
+    fogLocked = false;
+    fogInput.value = '';
+    fogInput.disabled = false;
+    fogSubmit.disabled = false;
+    fogFeedback.textContent = message;
+    fogFeedback.className = 'guess-feedback ' + kind;
+    if (fogAnswerHint) fogAnswerHint.textContent = fogFoundAnswers.size + ' FOUND · KEEP GUESSING';
+    const inputWrap = fogInput.closest('.fog-input-wrap');
+    if (inputWrap) {
+      inputWrap.classList.remove('is-wrong','is-correct');
+      void inputWrap.offsetWidth;
+      inputWrap.classList.add(kind === 'bad' ? 'is-wrong' : 'is-correct');
+    }
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        if (!fogLocked && fogSeconds > 0) {
+          try { fogInput.focus({preventScroll:true}); } catch { fogInput.focus(); }
+        }
+      });
+    } else {
+      fogInput.focus();
+    }
+  }
   function fogLoadPrompt() {
+    clearInterval(fogClock); fogClock = null;
     if (fogIndex >= fogDeck.length) {
-      fogPromptEl.textContent = 'Dive complete!';
-      fogFeedback.textContent = 'Final depth: ' + fogDepth + ' metres. Great run in the Fog.';
+      fogLocked = true;
+      fogInput.value = ''; fogInput.disabled = true; fogSubmit.disabled = true;
+      fogPromptEl.textContent = 'DIVE COMPLETE';
+      fogFeedback.textContent = 'FINAL DEPTH: ' + fogDepth.toLocaleString() + ' METRES · ' + fogTotalAnswers + ' UNIQUE ANSWERS FOUND.';
       fogFeedback.className = 'guess-feedback good';
       fogRoundEl.textContent = '7 / 7'; fogProgress.style.width = '100%';
-      fogNext.hidden = true; fogStart.hidden = false; fogStart.textContent = 'Dive again';
-      fogTierEl.textContent = 'FINAL DEPTH · ' + fogDepth + ' METRES';
+      const promptIndex = document.getElementById('fogPromptIndex');
+      if (promptIndex) promptIndex.textContent = 'COMPLETE';
+      fogTimerEl.textContent = '—';
+      fogGameplay.classList.remove('time-critical');
+      const clockCell = document.querySelector('.fog-clock-cell');
+      if (clockCell) clockCell.classList.remove('is-urgent');
+      fogNext.hidden = true; fogStart.hidden = false; fogStart.textContent = 'DIVE AGAIN ↻';
+      fogTierEl.textContent = 'FINAL DEPTH · ' + fogDepth.toLocaleString() + ' METRES';
+      if (fogAnswerHint) fogAnswerHint.textContent = fogTotalAnswers + ' UNIQUE ANSWERS';
       return;
     }
     const item = fogDeck[fogIndex]; fogSeconds = 25; fogLocked = false; fogFoundAnswers = new Set(); fogPromptPoints = 0;
@@ -2772,50 +2872,58 @@
     const promptIndex = document.getElementById('fogPromptIndex');
     if (promptIndex) promptIndex.textContent = String(fogIndex + 1).padStart(2,'0') + ' / 07';
     fogTimerEl.textContent = '25s'; fogProgress.style.width = (fogIndex / 7 * 100) + '%';
-    fogInput.value = ''; fogInput.disabled = false; fogSubmit.disabled = false; fogInput.focus();
+    fogInput.value = ''; fogInput.disabled = false; fogSubmit.disabled = false;
     fogFeedback.textContent = 'Think beyond the obvious answer.'; fogFeedback.className = 'guess-feedback';
+    if (fogAnswerHint) fogAnswerHint.textContent = '0 FOUND · KEEP GUESSING';
+    const inputWrap = fogInput.closest('.fog-input-wrap');
+    if (inputWrap) inputWrap.classList.remove('is-wrong','is-correct');
     fogTierEl.textContent = 'RARITY = MORE DEPTH'; fogNext.hidden = true; fogStart.hidden = true;
-    clearInterval(fogClock);
+    fogNext.innerHTML = 'NEXT QUESTION <b>↓</b>';
+    fogTimerEl.textContent = '25s';
+    fogGameplay.classList.remove('time-critical');
+    const clockCell = document.querySelector('.fog-clock-cell');
+    if (clockCell) clockCell.classList.remove('is-urgent');
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => { if (!fogLocked) fogInput.focus(); });
+    else fogInput.focus();
     fogClock = setInterval(() => {
+      if (fogLocked) return;
       fogSeconds--; fogTimerEl.textContent = fogSeconds + 's';
       const clockCell = document.querySelector('.fog-clock-cell');
       if (clockCell) clockCell.classList.toggle('is-urgent', fogSeconds <= 7);
       fogGameplay.classList.toggle('time-critical', fogSeconds <= 7);
-      if (fogSeconds <= 0) { fogEndRound(fogPromptPoints ? 'Time is up! You found ' + fogFoundAnswers.size + ' answers and gained ' + fogPromptPoints + ' metres this question.' : 'Time is up! No answers found this question.', fogPromptPoints > 0); }
+      if (fogSeconds <= 0) { fogEndRound(fogPromptPoints ? 'TIME UP · ' + fogFoundAnswers.size + ' ANSWERS FOUND · +' + fogPromptPoints + ' METRES. MOVE ON WHEN READY.' : 'TIME UP · NO ANSWERS FOUND THIS QUESTION. MOVE ON WHEN READY.', fogPromptPoints > 0); }
     }, 1000);
   }
   fogForm.addEventListener('submit', event => {
-    event.preventDefault(); if (fogLocked) return;
-    const answer = fogNormalize(fogInput.value);
+    event.preventDefault();
+    if (fogLocked || fogSeconds <= 0 || !fogDeck[fogIndex]) return;
+    const rawAnswer = fogInput.value;
+    const answer = fogNormalize(rawAnswer);
     if (!answer) return;
-    const item = fogDeck[fogIndex]; const entry = fogResolveAnswer(answer, item.a);
+
+    const item = fogDeck[fogIndex];
+    const entry = fogResolveAnswer(rawAnswer, item.a);
     if (!entry) {
-      fogFeedback.textContent = 'Not in this round’s answer list. Try another answer!';
-      fogFeedback.className = 'guess-feedback bad';
-      fogInput.value = '';
-      fogInput.disabled = false;
-      fogSubmit.disabled = false;
-      fogInput.focus();
+      fogKeepGuessing('NOT QUITE — NO PENALTY. TRY ANOTHER ANSWER.', 'bad');
       return;
     }
+
     const answerKey = fogNormalize(entry.name);
     if (fogFoundAnswers.has(answerKey)) {
-      fogFeedback.textContent = 'Already found! Keep searching for another answer.';
-      fogFeedback.className = 'guess-feedback';
-      fogInput.value = '';
-      fogInput.disabled = false;
-      fogSubmit.disabled = false;
-      fogInput.focus();
+      fogKeepGuessing('ALREADY FOUND — THAT ONE DOES NOT SCORE TWICE. TRY ANOTHER.', 'bad');
       return;
     }
+
     fogFoundAnswers.add(answerKey);
+    fogTotalAnswers++;
     const points = entry.points;
-    fogDepth += points * 10;
-    fogPromptPoints += points * 10;
+    const metres = points * 10;
+    fogDepth += metres;
+    fogPromptPoints += metres;
     fogDepthEl.textContent = fogDepth.toLocaleString() + ' m';
     fogOceanDepth.textContent = fogDepth >= 5000 ? 'THE BLACK VEIL' : fogDepth >= 2500 ? 'THE HEART OF THE FOG' : fogDepth >= 1000 ? 'DEEP MIST' : 'DESCENDING';
 
-    // The rarer the accepted answer, the deeper and more violent the realm reacts.
+    // Each correct answer sends a fresh impact through the realm.
     const rarityTier = ({10:1,15:2,30:3,60:4,85:5,100:6})[points] || 1;
     const cumulativeTier = Math.min(6, 1 + Math.floor(fogDepth / 650));
     const depthTier = Math.max(rarityTier, cumulativeTier);
@@ -2825,17 +2933,23 @@
     fogOcean.style.setProperty('--impact-power', String(depthTier));
     fogOcean.style.setProperty('--impact-duration', (1.5 - depthTier * .12) + 's');
     fogGameplay.dataset.depthTier = String(depthTier);
-    window.setTimeout(() => fogOcean.classList.remove('swarm-burst','answer-impact','dive-transition'), 1500);
+    clearTimeout(fogImpactTimer);
+    fogImpactTimer = window.setTimeout(() => fogOcean.classList.remove('swarm-burst','answer-impact','dive-transition'), 1500);
+
     fogProgress.style.width = ((fogIndex + 1) / 7 * 100) + '%';
-    fogTierEl.textContent = fogTierNames[points] + ' · +' + (points * 10) + ' METRES';
-    fogFeedback.textContent = 'FOUND: ' + entry.name + ' · +' + (points * 10) + ' metres. ' + fogFoundAnswers.size + ' answer' + (fogFoundAnswers.size === 1 ? '' : 's') + ' found — keep going!';
-    fogFeedback.className = 'guess-feedback good';
-    fogInput.value = '';
-    fogInput.focus();
-    fogNext.hidden = false;
+    fogTierEl.textContent = fogTierNames[points] + ' · +' + metres + ' METRES';
+    fogKeepGuessing('FOUND: ' + entry.name + ' · +' + metres + ' METRES. ' + fogFoundAnswers.size + ' FOUND — KEEP GOING!', 'good');
     fogNext.innerHTML = 'NEXT QUESTION <b>↓</b>';
+    fogNext.hidden = false;
   });
-  fogNext.addEventListener('click', () => { fogIndex++; fogLoadPrompt(); });
+  fogNext.addEventListener('click', () => {
+    if (fogAdvanceBusy || fogNext.hidden) return;
+    fogAdvanceBusy = true;
+    fogIndex++;
+    fogLoadPrompt();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => { fogAdvanceBusy = false; });
+    else fogAdvanceBusy = false;
+  });
   const fogTitleScreen = document.getElementById('fogTitleScreen');
   const fogGameplay = document.getElementById('fogGameplay');
   const fogBegin = document.getElementById('fogBegin');
@@ -2882,13 +2996,16 @@
     }, 1120);
   });
   fogStart.addEventListener('click', () => {
-    clearInterval(fogClock); fogDeck = fogChooseDeck();
-    fogIndex = 0; fogDepth = 0; fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'THE SHALLOWS';
+    clearInterval(fogClock); fogClock = null; clearTimeout(fogImpactTimer); fogImpactTimer = null;
+    fogDeck = fogChooseDeck();
+    fogIndex = 0; fogDepth = 0; fogTotalAnswers = 0; fogFoundAnswers = new Set(); fogPromptPoints = 0;
+    fogDepthEl.textContent = '0 m'; fogOceanDepth.textContent = 'THE SHALLOWS';
     fogOcean.classList.remove('deep-water','swarm-burst','answer-impact','dive-transition','depth-tier-1','depth-tier-2','depth-tier-3','depth-tier-4','depth-tier-5','depth-tier-6');
     fogOcean.removeAttribute('data-depth-tier'); fogGameplay.removeAttribute('data-depth-tier');
     fogOcean.style.removeProperty('--impact-power'); fogOcean.style.removeProperty('--impact-duration');
     fogOcean.classList.add('is-diving'); fogStart.hidden = true;
-    fogStart.textContent = 'Dive again'; fogLoadPrompt();
+    fogStart.textContent = 'DIVE AGAIN ↻'; fogGameplay.classList.remove('time-critical');
+    fogLoadPrompt();
   });
 
   const survivorRoster = [
@@ -3022,6 +3139,31 @@
   setupGuessGame('survivor', survivorRoster);
   setupGuessGame('killer', killerRoster);
 
+</script>
+
+<script>
+(() => {
+  const targets = Array.from(document.querySelectorAll(
+    'main > section, main > section > .card, main > section .grid > *, main > section .stats > *, main > section .glossary > *, main > section .links > *, body > footer'
+  )).filter(node => !node.closest('[hidden]'));
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  targets.forEach((node,index) => {
+    node.classList.add('site-reveal');
+    node.style.setProperty('--reveal-delay', Math.min(index % 6, 5) * 65 + 'ms');
+  });
+  if (reduced || !('IntersectionObserver' in window)) {
+    targets.forEach(node => node.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, {threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+  targets.forEach(node => observer.observe(node));
+})();
 </script>
 </body>
 </html>
