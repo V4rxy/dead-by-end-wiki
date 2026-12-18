@@ -1851,6 +1851,24 @@
     'Scourge Hook: Pain Resonance','Forced Penance','Trail of Torment','Deathbound'
   ]);
 
+  fogAddAnswers('Name a Dead by Daylight perk.', [
+    'Hex Ruin','Hex: Ruin','Hex Devour Hope','Hex: Devour Hope','Hex No One Escapes Death','Hex: No One Escapes Death',
+    'Hex Undying','Hex: Undying','Hex Pentimento','Hex: Pentimento','Hex Plaything','Hex: Plaything',
+    'Hex Haunted Ground','Hex: Haunted Ground','Hex Blood Favor','Hex: Blood Favor','Hex Crowd Control',
+    'Hex: Crowd Control','Hex Face the Darkness','Hex: Face the Darkness','Hex Retribution','Hex: Retribution',
+    'Hex The Third Seal','Hex: The Third Seal','Hex Huntress Lullaby','Hex: Huntress Lullaby','Hex Thrill of the Hunt',
+    'Hex: Thrill of the Hunt','Hex Wretched Fate','Hex: Wretched Fate','Hex Two Can Play','Hex: Two Can Play',
+    'Boon: Circle of Healing','Boon: Exponential','Boon: Shadow Step','Boon: Dark Theory','Boon: Steadfast',
+    'Coup de Grâce','Dark Arrogance','Lightborn',"Franklin's Demise",'Dead Man’s Switch','Discordance',
+    'Call of Brine','Overcharge','Eruption','Gearhead','Starstruck','No Way Out','Bamboozle','Coulrophobia',
+    'Dying Light','Blood Warden','Awakened Awareness','Barbecue & Chili','Beast of Prey','Bitter Murmur',
+    'Blood Echo','Brutal Strength','Corrupt Intervention','Distressing','Enduring','Forced Penance',
+    'Genetic Limits','Grim Embrace','Hoarder','Hubris','I’m All Ears','Knock Out','Languid Touch',
+    'Monitor & Abuse','Nemesis','Oppression','Overwhelming Presence','Play with Your Food','Remember Me',
+    'Save the Best for Last','Scourge Hook: Floods of Rage','Scourge Hook: Gift of Pain',
+    'Scourge Hook: Pain Resonance','Septic Touch','Thanatophobia','Thrilling Tremors','Unnerving Presence',
+    'Ultimate Weapon','Unrelenting','Zanshin Tactics'
+  ]);
   const fogVariantKey = value => value.toLowerCase().normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ')
     .trim().replace(/^the\s+/,'');
@@ -1898,7 +1916,7 @@
     'The Shape','The Nightmare','The Pig','The Cannibal','The Demogorgon','The Cenobite','The Executioner','The Onryo','The Xenomorph','The Good Guy','The First','The Slasher','The Terrifier','Ghost Face','Springtrap'
   ]);
   fogAddVariant('Name a Killer from a video game.',fogKillerBase,[
-    'The Executioner','The Nemesis','The Mastermind','The Lich','The Dark Lord','The First','The Slasher','Springtrap','The Ghoul'
+    'The Executioner','The Nemesis','The Mastermind','The Dark Lord','Springtrap'
   ]);
   fogAddVariant('Name a Killer with a stealth-focused power.',fogKillerBase,[
     'The Wraith','The Shape','The Pig','The Ghost Face','The Spirit','The Legion','The Onryo','The Dredge','The Unknown','The Good Guy'
@@ -1923,7 +1941,8 @@
     'Sprint Burst','Lithe','Dead Hard','Balanced Landing','Overcome','Smash Hit','Head On','Background Player','Finesse','Dramaturgy'
   ]);
   fogAddVariant('Name a perk that helps Survivors heal.',fogPerkBase,[
-    'Self-Care','Botany Knowledge',"A Nurse's Calling","We'll Make It",'Empathy','Reactive Healing','Resurgence','Solidarity','Strength in Shadows','Aftercare','Boon Circle of Healing','Boon Steadfast'
+    'Self-Care','Botany Knowledge',"We'll Make It",'Reactive Healing','Resurgence','Solidarity','Strength in Shadows',
+    'Boon Circle of Healing','Boon Steadfast','Renewal','Pharmacy','Desperate Measures','Empathic Connection'
   ]);
   fogAddVariant('Name a perk that reveals an aura.',fogPerkBase,[
     'Bond','Empathy','Kindred','Alert','Windows of Opportunity','Lethal Pursuer','Barbecue and Chili',"A Nurse's Calling",'Nowhere to Hide','Wiretap','Fogwise','Object of Obsession','Detectives Hunch','Deja Vu'
@@ -1932,14 +1951,30 @@
     'Iron Will','Urban Evasion','Lightweight','Dance With Me','Quick and Quiet','Distortion','Off the Record','Lucky Break','Calm Spirit','Low Profile','Self Preservation','Light-Footed'
   ]);
   fogAddVariant('Name a perk that helps with generator progress.',fogPerkBase,[
-    'Prove Thyself','Deja Vu','Technician','Fast Track','Hyperfocus','Overzealous','Corrective Action','Potential Energy','Friendly Competition','Built to Last','Scavenger'
+    'Prove Thyself','Deja Vu','Technician','Fast Track','Hyperfocus','Overzealous','Corrective Action','Potential Energy',
+    'Friendly Competition','Stake Out','This Is Not Happening','Bardic Inspiration'
   ]);
   fogAddVariant('Name a perk that can help against tunnelling.',fogPerkBase,[
-    'Decisive Strike','Off the Record','Dead Hard','Borrowed Time','Reassurance','Deliverance','Unbreakable','Soul Guard','Deadlock','Reassurance'
+    'Decisive Strike','Off the Record','Dead Hard','Borrowed Time','Reassurance','Babysitter','Soul Guard',
+    'Renewal','We’re Gonna Live Forever','Made for This'
   ]);
   fogAddVariant('Name a Killer perk.',fogPerkBase,[
     'Agitation','A Nurses Calling','Fearmonger','Friends Till the End','Lethal Pursuer','Barbecue and Chili','Nowhere to Hide','Pop Goes the Weasel','Corrupt Intervention','Deadlock','No Way Out','Bamboozle','Brutal Strength','Enduring','Sloppy Butcher','Scourge Hook Pain Resonance','Forced Penance','Trail of Torment','Deathbound','Starstruck'
   ]);
+
+  fogAddVariant('Name a Hex perk.',fogPerkBase,[
+    'Hex Ruin','Hex Devour Hope','Hex No One Escapes Death','Hex Undying','Hex Pentimento','Hex Plaything',
+    'Hex Haunted Ground','Hex Blood Favor','Hex Crowd Control','Hex Face the Darkness','Hex Retribution',
+    'Hex The Third Seal','Hex Huntress Lullaby','Hex Thrill of the Hunt','Hex Wretched Fate','Hex Two Can Play'
+  ]);
+  fogAddVariant('Name a Boon perk.',fogPerkBase,[
+    'Boon Circle of Healing','Boon Exponential','Boon Shadow Step','Boon Dark Theory','Boon Steadfast'
+  ]);
+  fogAddVariant('Name a perk that helps in a chase.',fogPerkBase,[
+    'Lithe','Sprint Burst','Dead Hard','Balanced Landing','Windows of Opportunity','Dance With Me','Finesse',
+    'Smash Hit','Head On','Overcome','Enduring','Bamboozle','Brutal Strength','Coup de Grâce','Made for This'
+  ]);
+
   fogAddVariant('Name a Hex or Boon perk.',fogPerkBase,[
     'Boon Circle of Healing','Boon Exponential','Boon Shadow Step','Boon Dark Theory','Boon Steadfast','Hex Ruin','Hex Devour Hope','Hex No One Escapes Death','Hex Undying','Hex Pentimento','Hex Plaything','Hex Haunted Ground','Hex Blood Favor','Hex Crowd Control'
   ]);
