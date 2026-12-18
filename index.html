@@ -947,7 +947,8 @@
   @keyframes depthStampHit {0%{transform:scale(.8);filter:blur(6px);opacity:.25}35%{transform:scale(1.12);filter:blur(0);opacity:1}100%{transform:scale(1)}}
   @keyframes realmPulse {0%,100%{filter:brightness(1)}35%{filter:brightness(1.42)}70%{filter:brightness(.76)}}
   @media(prefers-reduced-motion:reduce) {
-    .fog-entity-realm.answer-impact,.fog-entity-realm.answer-impact * {animation-duration:.01ms!important;animation-iteration-count:1!important;}
+    .fog-entity-realm.answer-impact,.fog-entity-realm.answer-impact *,.fog-gameplay .fog-question-console.fog-correct-hit {animation-duration:.01ms!important;animation-iteration-count:1!important;}
+    .fog-descent-scene::before,.fog-descent-scene::after {display:none!important;}
   }
 
 
@@ -1264,20 +1265,67 @@
 
   /* Keep the first prompt in the untouched shallows. A correct answer sends the world rushing past as the player dives lower. */
   .fog-descent-scene {position:absolute;inset:0;overflow:hidden;transform-origin:50% 48%;will-change:transform,filter;}
+  .fog-descent-scene::before {content:"";position:absolute;z-index:29;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
+    background:radial-gradient(ellipse at 50% 43%,#fff1e45c 0%,transparent 34%),linear-gradient(180deg,transparent 12%,#d85b7338 48%,#02050bd9 100%);}
   .fog-descent-scene::after {content:"";position:absolute;z-index:30;inset:-110% -10%;pointer-events:none;opacity:0;mix-blend-mode:screen;
-    background:repeating-linear-gradient(180deg,transparent 0 6%,#dce5ef16 6.25%,transparent 6.7% 12.5%);}
-  .fog-entity-realm.dive-transition .fog-descent-scene {animation:fogSceneDrop 1.35s cubic-bezier(.15,.78,.18,1) both;}
-  .fog-entity-realm.dive-transition .fog-descent-scene::after {animation:fogDropStreaks 1.2s ease-in both;}
-  @keyframes fogSceneDrop {
-    0%{transform:translateY(0) scale(1);filter:brightness(1) blur(0)}
-    18%{transform:translateY(4%) scale(1.035);filter:brightness(1.2) blur(1px)}
-    66%{transform:translateY(-17%) scale(1.16);filter:brightness(.58) blur(5px)}
-    100%{transform:translateY(0) scale(1);filter:brightness(.88) blur(0)}
+    background:repeating-linear-gradient(180deg,transparent 0 4.5%,#e7e9f02c 4.8%,transparent 5.2% 9%),linear-gradient(180deg,transparent 0%,#ec718522 48%,transparent 100%);}
+  .fog-entity-realm.dive-transition .fog-descent-scene {animation:fogCameraDive 1.85s cubic-bezier(.12,.78,.16,1) both;}
+  .fog-entity-realm.dive-transition .fog-descent-scene::before {animation:fogDepthFlash 1.35s ease-out both;}
+  .fog-entity-realm.dive-transition .fog-descent-scene::after {animation:fogDropStreaks 1.55s cubic-bezier(.2,.75,.2,1) both;}
+  .fog-entity-realm.answer-impact .fog-forest {animation:forestDiveParallax 1.75s cubic-bezier(.12,.78,.16,1) both;}
+  .fog-entity-realm.answer-impact .fog-bank.bank-high {animation:fogBankRush 1.45s ease-in both;}
+  .fog-entity-realm.answer-impact .fog-bank.bank-mid {animation:fogBankRush 1.65s .04s ease-in both;}
+  .fog-entity-realm.answer-impact .fog-bank.bank-low {animation:fogBankRush 1.9s .08s ease-in both;}
+  .fog-entity-realm.answer-impact .fog-horizon-glow {animation:horizonDiveFlash 1.5s ease-out both;}
+  .fog-entity-realm.answer-impact .fog-ash i {animation:ashDive 1.4s ease-in both;}
+  .fog-entity-realm.answer-impact .fog-rift {animation:riftFlash 1.15s cubic-bezier(.14,.82,.22,1) both;}
+  .fog-gameplay .fog-question-console.fog-correct-hit {animation:correctConsoleHit .9s cubic-bezier(.15,.8,.2,1) both;}
+  @keyframes fogCameraDive {
+    0%{transform:translate3d(0,0,0) scale(1);filter:brightness(1) blur(0)}
+    9%{transform:translate3d(0,1.5%,0) scale(1.025);filter:brightness(1.5) blur(0)}
+    32%{transform:translate3d(0,-9%,0) scale(1.13);filter:brightness(1.08) blur(1px)}
+    58%{transform:translate3d(0,-27%,0) scale(1.32);filter:brightness(.42) blur(8px)}
+    76%{transform:translate3d(0,-14%,0) scale(1.2);filter:brightness(.58) blur(4px)}
+    100%{transform:translate3d(0,0,0) scale(1.07);filter:brightness(.78) blur(0)}
+  }
+  @keyframes fogDepthFlash {
+    0%{opacity:0}
+    10%{opacity:.9}
+    28%{opacity:.38}
+    52%{opacity:.08}
+    100%{opacity:0}
   }
   @keyframes fogDropStreaks {
-    0%{transform:translateY(-58%);opacity:0}
-    18%{opacity:.78}
-    100%{transform:translateY(72%);opacity:0}
+    0%{transform:translateY(-62%);opacity:0}
+    18%{opacity:.95}
+    68%{opacity:.4}
+    100%{transform:translateY(85%);opacity:0}
+  }
+  @keyframes forestDiveParallax {
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(0,-13%,0) scale(1.18)}
+    100%{transform:translate3d(0,0,0) scale(1.06)}
+  }
+  @keyframes fogBankRush {
+    0%{transform:translate3d(0,0,0) scale(1);opacity:.45;filter:blur(18px)}
+    46%{transform:translate3d(0,-24%,0) scale(1.35);opacity:1;filter:blur(38px)}
+    100%{transform:translate3d(0,-8%,0) scale(1.13);opacity:.82;filter:blur(26px)}
+  }
+  @keyframes horizonDiveFlash {
+    0%{transform:scale(.85);opacity:.35;filter:blur(42px)}
+    35%{transform:scale(1.45);opacity:1;filter:blur(24px)}
+    100%{transform:scale(1.1);opacity:.45;filter:blur(36px)}
+  }
+  @keyframes ashDive {
+    0%{transform:translate3d(0,0,0) scale(1);opacity:.2}
+    45%{transform:translate3d(var(--ash-x),-80px,0) scale(2.4);opacity:1}
+    100%{transform:translate3d(calc(var(--ash-x) * -1),-145px,0) scale(.25);opacity:0}
+  }
+  @keyframes correctConsoleHit {
+    0%{transform:translateY(0) scale(1);filter:brightness(1);box-shadow:0 25px 90px #0005,0 0 55px #53d3d114}
+    22%{transform:translateY(-7px) scale(1.018);filter:brightness(1.55);box-shadow:0 0 0 1px #fff4,0 0 85px #ef788a88,0 25px 100px #0009}
+    48%{transform:translateY(3px) scale(.994);filter:brightness(.9);box-shadow:0 0 0 1px #ea879b88,0 0 42px #d9547588,0 25px 90px #0008}
+    100%{transform:translateY(0) scale(1);filter:brightness(1);box-shadow:0 25px 90px #0005,0 0 55px #53d3d114}
   }
 
 
@@ -2909,12 +2957,9 @@
       return;
     }
 
+    // One successful answer clears this prompt. Wrong guesses remain unlimited.
+    if (fogFoundAnswers.size > 0) return;
     const answerKey = fogNormalize(entry.name);
-    if (fogFoundAnswers.has(answerKey)) {
-      fogKeepGuessing('ALREADY FOUND — THAT ONE DOES NOT SCORE TWICE. TRY ANOTHER.', 'bad');
-      return;
-    }
-
     fogFoundAnswers.add(answerKey);
     fogTotalAnswers++;
     const points = entry.points;
@@ -2934,14 +2979,26 @@
     fogOcean.style.setProperty('--impact-power', String(depthTier));
     fogOcean.style.setProperty('--impact-duration', (1.5 - depthTier * .12) + 's');
     fogGameplay.dataset.depthTier = String(depthTier);
+
+    // Re-trigger the reward animation cleanly for every cleared prompt.
+    const consolePanel = fogGameplay.querySelector('.fog-question-console');
+    if (consolePanel) {
+      consolePanel.classList.remove('fog-correct-hit');
+      void consolePanel.offsetWidth;
+      consolePanel.classList.add('fog-correct-hit');
+    }
     clearTimeout(fogImpactTimer);
-    fogImpactTimer = window.setTimeout(() => fogOcean.classList.remove('swarm-burst','answer-impact','dive-transition'), 1500);
+    fogImpactTimer = window.setTimeout(() => {
+      fogOcean.classList.remove('swarm-burst','answer-impact','dive-transition');
+      if (consolePanel) consolePanel.classList.remove('fog-correct-hit');
+    }, 1900);
 
     fogProgress.style.width = ((fogIndex + 1) / 7 * 100) + '%';
     fogTierEl.textContent = fogTierNames[points] + ' · +' + metres + ' METRES';
-    fogKeepGuessing('FOUND: ' + entry.name + ' · +' + metres + ' METRES. ' + fogFoundAnswers.size + ' FOUND — KEEP GOING!', 'good');
+    if (fogAnswerHint) fogAnswerHint.textContent = '1 ANSWER · ROUND CLEARED';
+    fogTimerEl.textContent = 'CLEARED';
     fogNext.innerHTML = 'NEXT QUESTION <b>↓</b>';
-    fogNext.hidden = false;
+    fogEndRound('CORRECT: ' + entry.name + ' · +' + metres + ' METRES. ROUND CLEARED.', true);
   });
   fogNext.addEventListener('click', () => {
     if (fogAdvanceBusy || fogNext.hidden) return;
