@@ -673,7 +673,7 @@
   .fog-gameplay.is-arriving .fog-ocean { animation:oceanReveal 1.1s ease-out both; }
   .fog-gameplay.is-arriving .fog-prompt { animation:promptReveal .65s .22s ease-out both; }
   .fog-prompt.is-changing { animation:promptReveal .42s ease-out both; }
-  .fog-ocean.is-diving .fog-krill-cloud span { animation-duration:5.5s; }
+  .fog-ocean.is-diving .fog-krill-cloud span { animation-duration:5.5s;animation-timing-function:ease-in-out; }
   @keyframes descentCurtain { 0%{opacity:0}12%{opacity:1}78%{opacity:1}100%{opacity:0} }
   @keyframes vignetteClose { from{transform:scale(1.5);opacity:.1}to{transform:scale(.7);opacity:1} }
   @keyframes ringDive { 0%{transform:translate(-50%,-50%) scale(.1);opacity:0}25%{opacity:.9}100%{transform:translate(-50%,-50%) scale(12);opacity:0} }
@@ -2021,6 +2021,20 @@
   const fogTierEl = document.getElementById('fogTier');
   const fogOcean = document.getElementById('fogOcean');
   const fogOceanDepth = document.getElementById('fogOceanDepth');
+  const fogKrillCloud = document.getElementById('fogKrillCloud');
+  // Build a full 50-krill swarm, with staggered lanes, sizes and swim timing.
+  if (fogKrillCloud) {
+    for (let i = fogKrillCloud.children.length; i < 50; i++) {
+      const krill = document.createElement('span');
+      krill.textContent = '🦐';
+      krill.setAttribute('aria-hidden', 'true');
+      krill.style.setProperty('--y', ((i * 37) % 88 + 4) + '%');
+      krill.style.setProperty('--size', (12 + (i * 7) % 15) + 'px');
+      krill.style.setProperty('--duration', (8 + (i * 11) % 9) + 's');
+      krill.style.setProperty('--delay', (-((i * 13) % 17)) + 's');
+      fogKrillCloud.appendChild(krill);
+    }
+  }
   let fogDeck = [], fogIndex = 0, fogDepth = 0, fogSeconds = 25, fogClock = null, fogLocked = true;
   function fogNormalize(value) {
     return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
