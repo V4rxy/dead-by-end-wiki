@@ -1335,7 +1335,7 @@
   let skillFrame = 0;
   let skillAngle = 0;
   let skillDirection = 1;
-  const skillCycle = 1450;
+  let skillCycle = 1450;
   const skillZoneWidth = 30;
   const skillGreatWidth = 8;
 
@@ -1399,6 +1399,7 @@
       skillAngle = angle;
       skillDirection *= -1;
       skillStartedAt = now;
+      skillCycle = 850 + Math.random() * 950;
       moveSkillZone();
     } else {
       stopSkillCheck();
