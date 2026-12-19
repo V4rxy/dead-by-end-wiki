@@ -2441,6 +2441,11 @@ body.pointer-active #sitePointerGlow{opacity:1}
   function animateSkillNeedle(now) {
     if (!skillRunning) return;
     const elapsed = now - skillStartedAt;
+    // A complete 360-degree sweep without a hit counts as an automatic miss.
+    if (elapsed >= skillCycle) {
+      stopSkillCheck();
+      return;
+    }
     const angle = (skillAngle + skillDirection * (elapsed / skillCycle) * 360 + 360) % 360;
     skillNeedle.style.transform = 'rotate(' + angle + 'deg)';
     skillFrame = requestAnimationFrame(animateSkillNeedle);
@@ -2450,6 +2455,11 @@ body.pointer-active #sitePointerGlow{opacity:1}
     if (!skillRunning) return;
     const now = performance.now();
     const elapsed = now - skillStartedAt;
+    // Prevent a late key/button press from scoring after the full turn has passed.
+    if (elapsed >= skillCycle) {
+      stopSkillCheck();
+      return;
+    }
     const angle = (skillAngle + skillDirection * (elapsed / skillCycle) * 360 + 360) % 360;
     const relativeAngle = (angle - skillZoneStart + 360) % 360;
     if (relativeAngle <= skillZoneWidth) {
