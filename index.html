@@ -1637,7 +1637,7 @@ body.pointer-active #sitePointerGlow{opacity:1}
 
 
   <section id="mini-games">
-    <a class="mini-games-home-button" href="/#status" aria-label="Back to main website"><span aria-hidden="true">←</span> BACK</a>
+    <a class="mini-games-home-button" href="#mini-games" aria-label="Back to Mini Games"><span aria-hidden="true">←</span> BACK</a>
     <h2>Mini Games</h2>
     <div class="mini-game-tabs" role="tablist" aria-label="Mini games">
       <button class="mini-game-tab active" type="button" data-game-tab="skill">Skill Check</button>
@@ -2630,7 +2630,22 @@ body.pointer-active #sitePointerGlow{opacity:1}
       }
     }, 1800);
   }
-  document.querySelector('.mini-games-home-button')?.addEventListener('click', () => stopFogDiveMusic(true));
+  document.querySelector('.mini-games-home-button')?.addEventListener('click', event => {
+    event.preventDefault();
+    stopFogDiveMusic(true);
+    const skillTab = document.querySelector('[data-game-tab="skill"]');
+    if (skillTab) {
+      document.querySelectorAll('[data-game-tab]').forEach(tab => {
+        tab.classList.toggle('active', tab === skillTab);
+        tab.setAttribute('aria-selected', tab === skillTab ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-game-panel]').forEach(panel => {
+        panel.hidden = panel.dataset.gamePanel !== 'skill';
+      });
+    }
+    if (location.hash !== '#mini-games') location.hash = '#mini-games';
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   window.addEventListener('pagehide', () => stopFogDiveMusic(true));
   document.querySelectorAll('[data-game-tab]').forEach(tab => {
     tab.addEventListener('click', () => {
