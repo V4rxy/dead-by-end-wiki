@@ -1460,6 +1460,16 @@ body.pointer-active #sitePointerGlow{opacity:1}
 @media(prefers-reduced-motion:reduce){#sitePointerGlow,.site-ripple{display:none!important}*{scroll-behavior:auto!important}}
 
 </style>
+
+  /* Scroll-velocity motion blur: brief directional-feeling softness, then crisp again. */
+  @media (prefers-reduced-motion: no-preference) {
+    main {
+      filter: blur(var(--scroll-motion-blur, 0px));
+      transition: filter 110ms ease-out;
+      will-change: filter;
+    }
+  }
+
 </head>
 <body>
 
@@ -3444,6 +3454,56 @@ body.pointer-active #sitePointerGlow{opacity:1}
       ripple.addEventListener('animationend', () => ripple.remove(), {once:true});
     }, {passive:true});
   }
+})();
+</script>
+
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduceMotion.matches) return;
+
+  let previousY = window.scrollY;
+  let previousTime = performance.now();
+  let blur = 0;
+  let frame = 0;
+  let lastDirection = 0;
+
+  const animateBlur = () => {
+    frame = 0;
+    blur *= 0.78;
+    if (blur < 0.025) blur = 0;
+    root.style.setProperty('--scroll-motion-blur', blur.toFixed(2) + 'px');
+    if (blur > 0) frame = requestAnimationFrame(animateBlur);
+  };
+
+  window.addEventListener('scroll', () => {
+    const now = performance.now();
+    const y = window.scrollY;
+    const elapsed = Math.max(8, now - previousTime);
+    const delta = y - previousY;
+    const velocity = Math.abs(delta) / elapsed;
+    const direction = Math.sign(delta);
+
+    // A subtle directional nudge makes the blur feel tied to the scroll, not permanent.
+    blur = Math.min(1.65, Math.max(blur, velocity * 0.19));
+    if (direction && direction !== lastDirection) blur = Math.min(1.8, blur + 0.12);
+    lastDirection = direction;
+    previousY = y;
+    previousTime = now;
+
+    if (!frame) frame = requestAnimationFrame(animateBlur);
+  }, { passive: true });
+
+  reduceMotion.addEventListener?.('change', event => {
+    if (event.matches) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      blur = 0;
+      root.style.setProperty('--scroll-motion-blur', '0px');
+    }
+  });
 })();
 </script>
 
