@@ -214,7 +214,7 @@
   .mini-games-home-button { display:none; }
   body.mini-games-only .mini-games-home-button {
     display:inline-flex; align-items:center; gap:9px; position:fixed; z-index:10050;
-    top:50%; left:8px; transform:translateY(-50%); padding:11px 16px;
+    top:18px; left:8px; padding:11px 16px;
     border:1px solid rgba(210,70,100,.48); border-radius:999px;
     color:#f4edf2; background:rgba(13,12,20,.94);
     text-decoration:none; font-size:11px; font-weight:900; letter-spacing:.13em;
@@ -223,11 +223,11 @@
   }
   body.mini-games-only .mini-games-home-button span { color:#f36b80; font-size:18px; line-height:1; }
   body.mini-games-only .mini-games-home-button:hover {
-    transform:translate(-3px,-50%); border-color:rgba(243,107,128,.85);
+    transform:translateX(-3px); border-color:rgba(243,107,128,.85);
     box-shadow:0 10px 30px rgba(0,0,0,.42),0 0 22px rgba(190,45,80,.24);
   }
   @media(max-width:600px) {
-    body.mini-games-only .mini-games-home-button { top:50%;left:6px;padding:9px 10px;font-size:9px; }
+    body.mini-games-only .mini-games-home-button { top:10px;left:6px;padding:9px 10px;font-size:9px; }
   }
   body:not(.mini-games-only) #mini-games { display: none; }
   body.mini-games-only main > section { display: none; }
