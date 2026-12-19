@@ -595,7 +595,6 @@
   body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) #mini-games { margin:0; }
   body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) #mini-games > h2,
   body.mini-games-only:has([data-game-panel="fog-dive"]:not([hidden])) .mini-game-tabs { display:none; }
-  .fog-back-home{position:fixed;z-index:1000;top:18px;left:18px;display:inline-flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid #ffffff30;border-radius:7px;background:#090c13d9;color:#e9eaf0;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:.18em;backdrop-filter:blur(12px);box-shadow:0 8px 28px #0008;transition:transform .2s,border-color .2s,background .2s}.fog-back-home span{font-size:19px;line-height:10px;color:#f36b80}.fog-back-home:hover{transform:translateX(-3px);border-color:#f36b807a;background:#17111bdc}@media(max-width:600px){.fog-back-home{top:10px;left:10px;padding:9px 11px;font-size:9px}}
   .fog-krillion-shell { min-height:100vh;background:#05070c;color:#edf0f6;overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
   .fog-title-screen { min-height:100vh;display:flex;flex-direction:column;background:#070a11; }
   .fog-title-art { height:clamp(480px,72vh,760px);min-height:480px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#090d1a 0%,#171827 45%,#34202c 72%,#10141d 100%); }
@@ -1690,7 +1689,7 @@ body.pointer-active #sitePointerGlow{opacity:1}
 
     <div class="mini-game-panel" data-game-panel="fog-dive" hidden>
       <div class="fog-krillion-shell">
-        <a class="fog-back-home" id="fogBackHome" href="/" aria-label="Return to the Dead by End main menu"><span aria-hidden="true">←</span> MAIN MENU</a>
+        
         <div class="fog-title-screen" id="fogTitleScreen">
           <div class="fog-title-art" aria-hidden="true">
             <div class="fog-moon"></div><div class="fog-branches branch-left"></div><div class="fog-branches branch-right"></div>
@@ -2569,6 +2568,71 @@ body.pointer-active #sitePointerGlow{opacity:1}
         panel.hidden = panel.dataset.gamePanel !== tab.dataset.gameTab;
       });
     });
+  });
+
+
+  // Original ambient Fog Dive soundtrack. It only plays while the Fog Dive tab is selected.
+  let fogMusicContext = null;
+  let fogMusicNodes = [];
+  let fogMusicMaster = null;
+  function startFogDiveMusic() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!fogMusicContext) {
+      fogMusicContext = new AudioCtx();
+      fogMusicMaster = fogMusicContext.createGain();
+      fogMusicMaster.gain.value = 0;
+      fogMusicMaster.connect(fogMusicContext.destination);
+      const layers = [
+        { frequency: 55, type: 'sine', gain: 0.10, detune: -7 },
+        { frequency: 82.41, type: 'triangle', gain: 0.045, detune: 4 },
+        { frequency: 110, type: 'sine', gain: 0.035, detune: 9 },
+        { frequency: 164.81, type: 'sine', gain: 0.018, detune: -5 }
+      ];
+      layers.forEach(layer => {
+        const oscillator = fogMusicContext.createOscillator();
+        const volume = fogMusicContext.createGain();
+        const filter = fogMusicContext.createBiquadFilter();
+        oscillator.type = layer.type;
+        oscillator.frequency.value = layer.frequency;
+        oscillator.detune.value = layer.detune;
+        filter.type = 'lowpass';
+        filter.frequency.value = 420;
+        volume.gain.value = layer.gain;
+        oscillator.connect(filter);
+        filter.connect(volume);
+        volume.connect(fogMusicMaster);
+        oscillator.start();
+        fogMusicNodes.push(oscillator, volume, filter);
+      });
+    }
+    fogMusicContext.resume().then(() => {
+      const now = fogMusicContext.currentTime;
+      fogMusicMaster.gain.cancelScheduledValues(now);
+      fogMusicMaster.gain.setTargetAtTime(0.32, now, 1.8);
+    }).catch(() => {});
+  }
+  function stopFogDiveMusic() {
+    if (!fogMusicContext || !fogMusicMaster) return;
+    const now = fogMusicContext.currentTime;
+    fogMusicMaster.gain.cancelScheduledValues(now);
+    fogMusicMaster.gain.setTargetAtTime(0, now, 0.45);
+    window.setTimeout(() => {
+      if (fogMusicContext && fogMusicContext.state === 'running' &&
+          document.querySelector('[data-game-tab="fog-dive"]')?.classList.contains('active') === false) {
+        fogMusicContext.suspend().catch(() => {});
+      }
+    }, 1800);
+  }
+  document.querySelectorAll('[data-game-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.gameTab === 'fog-dive') startFogDiveMusic();
+      else stopFogDiveMusic();
+    });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopFogDiveMusic();
+    else if (document.querySelector('[data-game-tab="fog-dive"]')?.classList.contains('active')) startFogDiveMusic();
   });
 
   // The Fog Dive: original rare-answer trivia inspired by the format of daily dive games.
