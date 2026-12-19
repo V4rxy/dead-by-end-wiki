@@ -232,7 +232,8 @@
   body:not(.mini-games-only) #mini-games { display: none; }
   body.mini-games-only main > section { display: none; }
   body.mini-games-only main > #mini-games { display: block; margin-top: 0; }
-  body.mini-games-only main { max-width: 900px; padding-top: 28px; }
+  body.mini-games-only main { max-width: 900px; padding-top: 78px; }
+  @media(max-width:600px) { body.mini-games-only main { padding-top: 64px; } }
   body.mini-games-only #mini-games .card { padding: clamp(18px, 4vw, 34px); }
   .skill-game { text-align: center; }
   .skill-dial-wrap { display: grid; place-items: center; padding: 12px 0 4px; }
@@ -2612,10 +2613,15 @@ body.pointer-active #sitePointerGlow{opacity:1}
       fogMusicMaster.gain.setTargetAtTime(0.32, now, 1.8);
     }).catch(() => {});
   }
-  function stopFogDiveMusic() {
+  function stopFogDiveMusic(immediate = false) {
     if (!fogMusicContext || !fogMusicMaster) return;
     const now = fogMusicContext.currentTime;
     fogMusicMaster.gain.cancelScheduledValues(now);
+    if (immediate) {
+      fogMusicMaster.gain.setValueAtTime(0, now);
+      fogMusicContext.suspend().catch(() => {});
+      return;
+    }
     fogMusicMaster.gain.setTargetAtTime(0, now, 0.45);
     window.setTimeout(() => {
       if (fogMusicContext && fogMusicContext.state === 'running' &&
@@ -2624,6 +2630,8 @@ body.pointer-active #sitePointerGlow{opacity:1}
       }
     }, 1800);
   }
+  document.querySelector('.mini-games-home-button')?.addEventListener('click', () => stopFogDiveMusic(true));
+  window.addEventListener('pagehide', () => stopFogDiveMusic(true));
   document.querySelectorAll('[data-game-tab]').forEach(tab => {
     tab.addEventListener('click', () => {
       if (tab.dataset.gameTab === 'fog-dive') startFogDiveMusic();
