@@ -1485,6 +1485,65 @@ body.pointer-active #sitePointerGlow{opacity:1}
       will-change: filter;
     }
   }
+
+  /* Original site-wide interaction polish, inspired by motion/easing toolkits. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(button, .btn, .mini-game-tab, nav a, [role="button"]) {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      transform: translateZ(0);
+      transition:
+        transform 240ms cubic-bezier(.2,.8,.2,1),
+        box-shadow 240ms cubic-bezier(.2,.8,.2,1),
+        border-color 220ms ease,
+        background-color 220ms ease,
+        filter 220ms ease;
+    }
+    :is(button, .btn, .mini-game-tab, nav a, [role="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow: 0 9px 26px rgba(139,92,246,.16), 0 3px 12px rgba(225,59,88,.12);
+    }
+    :is(button, .btn, .mini-game-tab, nav a, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+      transform: translateY(1px) scale(.975);
+      filter: brightness(.96);
+      transition-duration: 75ms;
+    }
+    :is(button, .btn, .mini-game-tab, nav a, [role="button"])::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: -80% auto -80% -45%;
+      width: 34%;
+      pointer-events: none;
+      opacity: 0;
+      transform: rotate(22deg) translateX(-180%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.17), transparent);
+      transition: transform 650ms cubic-bezier(.2,.7,.2,1), opacity 180ms ease;
+    }
+    :is(button, .btn, .mini-game-tab, nav a, [role="button"]):not(:disabled):hover::after {
+      opacity: 1;
+      transform: rotate(22deg) translateX(520%);
+    }
+    :is(button, .btn, .mini-game-tab, nav a, [role="button"]):focus-visible {
+      outline: 2px solid rgba(190,164,255,.9);
+      outline-offset: 3px;
+    }
+    .site-ripple { z-index: 0; mix-blend-mode: screen; }
+    :is(button, .btn, .mini-game-tab, nav a, [role="button"]) > :not(.site-ripple) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(button, .btn, .mini-game-tab, nav a, [role="button"]) {
+      transition: none !important;
+      animation: none !important;
+    }
+    .site-ripple { display: none !important; }
+  }
+
 </style>
 
 </head>
