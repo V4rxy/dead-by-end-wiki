@@ -211,6 +211,23 @@
   body.tournament-only #tournaments h2 { font-size: clamp(28px, 5vw, 42px); margin-bottom: 18px; }
   body.tournament-only #tournaments .card { padding: clamp(14px, 3vw, 26px); }
   body.mini-games-only header, body.mini-games-only footer { display: none; }
+  .mini-games-home-button { display:none; }
+  body.mini-games-only .mini-games-home-button {
+    display:inline-flex; align-items:center; gap:9px; position:fixed; z-index:10050;
+    top:18px; left:18px; padding:11px 16px; border:1px solid rgba(210,70,100,.48);
+    border-radius:999px; color:#f4edf2; background:rgba(13,12,20,.88);
+    text-decoration:none; font-size:11px; font-weight:900; letter-spacing:.13em;
+    box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 18px rgba(190,45,80,.12);
+    backdrop-filter:blur(12px); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  body.mini-games-only .mini-games-home-button span { color:#f36b80; font-size:18px; line-height:1; }
+  body.mini-games-only .mini-games-home-button:hover {
+    transform:translateX(-3px); border-color:rgba(243,107,128,.85);
+    box-shadow:0 10px 30px rgba(0,0,0,.42),0 0 22px rgba(190,45,80,.24);
+  }
+  @media(max-width:600px) {
+    body.mini-games-only .mini-games-home-button { top:10px;left:10px;padding:9px 12px;font-size:10px; }
+  }
   body:not(.mini-games-only) #mini-games { display: none; }
   body.mini-games-only main > section { display: none; }
   body.mini-games-only main > #mini-games { display: block; margin-top: 0; }
@@ -1619,6 +1636,7 @@ body.pointer-active #sitePointerGlow{opacity:1}
 
 
   <section id="mini-games">
+    <a class="mini-games-home-button" href="/#status"><span aria-hidden="true">←</span> MAIN MENU</a>
     <h2>Mini Games</h2>
     <div class="mini-game-tabs" role="tablist" aria-label="Mini games">
       <button class="mini-game-tab active" type="button" data-game-tab="skill">Skill Check</button>
