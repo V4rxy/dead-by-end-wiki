@@ -1428,6 +1428,37 @@
   @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce) {
     #entityCursorParticles {display:none!important;}
   }
+
+/* DEAD BY END — global polish pass */
+:root{--line:rgba(190,164,255,.19);--shadow:0 24px 80px rgba(0,0,0,.42)}
+html{scroll-behavior:smooth}
+body{background-color:#07070c;background-image:radial-gradient(ellipse at 12% 8%,rgba(112,74,190,.18),transparent 38rem),radial-gradient(ellipse at 88% 18%,rgba(211,42,75,.15),transparent 34rem),radial-gradient(ellipse at 50% 100%,rgba(52,64,105,.12),transparent 42rem),linear-gradient(180deg,#090910,#07070c 65%,#09080e);background-attachment:fixed}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.2) 1px,transparent 1.5px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+header{background:rgba(7,7,13,.78);border-bottom-color:rgba(190,164,255,.17);box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.brand:before{box-shadow:0 0 24px rgba(139,92,246,.38),0 0 34px rgba(225,59,88,.16)}
+nav a{position:relative;transition:color .22s,background .22s,transform .22s}
+nav a:hover{transform:translateY(-2px);background:rgba(167,139,250,.11);box-shadow:0 0 22px rgba(139,92,246,.12)}
+.card,.stat,.glossary div,.game-stat,.pending-item,.links a,.clip-roulette-card{transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s,background-color .28s}
+.card:hover{border-color:rgba(190,164,255,.34);box-shadow:0 25px 75px rgba(0,0,0,.48),0 0 28px rgba(139,92,246,.08)}
+.grid>.card:hover,.grid>.tool:hover,.glossary div:hover,.stat:hover{transform:translateY(-4px)}
+.btn{position:relative;isolation:isolate;overflow:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s,box-shadow .22s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(190,48,111,.3),0 0 22px rgba(139,92,246,.17)}
+.btn:active{transform:translateY(0) scale(.98)}
+button:not(:disabled),a,.mini-game-tab,summary{ -webkit-tap-highlight-color:transparent}
+.mini-game-tab{transition:transform .2s,background .2s,border-color .2s,color .2s,box-shadow .2s}
+.mini-game-tab:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.55);box-shadow:0 0 20px rgba(139,92,246,.12)}
+.mini-game-tab.active{box-shadow:0 0 24px rgba(139,92,246,.17),inset 0 0 18px rgba(225,59,88,.08)}
+input:not([type=checkbox]),textarea,select{transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:rgba(167,139,250,.75)!important;box-shadow:0 0 0 3px rgba(139,92,246,.12),0 0 24px rgba(139,92,246,.1)}
+section h2{ text-shadow:0 0 24px rgba(167,139,250,.08)}
+::selection{background:rgba(225,59,88,.38);color:#fff}
+#sitePointerGlow{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--px,-500px) var(--py,-500px),rgba(150,112,255,.075),transparent 70%)}
+body.pointer-active #sitePointerGlow{opacity:1}
+.site-ripple{position:absolute;z-index:-1;width:12px;height:12px;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.34);transform:translate(-50%,-50%) scale(0);animation:siteRipple .55s ease-out forwards}
+@keyframes siteRipple{to{transform:translate(-50%,-50%) scale(17);opacity:0}}
+@media(max-width:760px){body{background-attachment:scroll}.card:hover,.grid>.card:hover,.grid>.tool:hover,.glossary div:hover,.stat:hover{transform:none}#sitePointerGlow{display:none}}
+@media(prefers-reduced-motion:reduce){#sitePointerGlow,.site-ripple{display:none!important}*{scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -3375,5 +3406,46 @@
   }, {passive:true});
 })();
 </script>
+
+<script>
+(() => {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (finePointer && !reduce) {
+    const glow = document.createElement('div');
+    glow.id = 'sitePointerGlow';
+    glow.setAttribute('aria-hidden','true');
+    document.body.appendChild(glow);
+    let queued = false, px = -500, py = -500;
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      px = event.clientX; py = event.clientY;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        glow.style.setProperty('--px', px + 'px');
+        glow.style.setProperty('--py', py + 'px');
+        document.body.classList.add('pointer-active');
+        queued = false;
+      });
+    }, {passive:true});
+    document.addEventListener('pointerleave', () => document.body.classList.remove('pointer-active'));
+  }
+  if (!reduce) {
+    document.addEventListener('click', event => {
+      const target = event.target.closest('button,.btn,.mini-game-tab');
+      if (!target || target.disabled || target.closest('[aria-disabled="true"]')) return;
+      const rect = target.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'site-ripple';
+      ripple.style.left = ((event.clientX || rect.left + rect.width/2) - rect.left) + 'px';
+      ripple.style.top = ((event.clientY || rect.top + rect.height/2) - rect.top) + 'px';
+      target.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove(), {once:true});
+    }, {passive:true});
+  }
+})();
+</script>
+
 </body>
 </html>
