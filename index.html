@@ -2643,6 +2643,13 @@ body.pointer-active #sitePointerGlow{opacity:1}
       else stopFogDiveMusic();
     });
   });
+
+  // Always open Mini Games on Skill Check when navigating back to the page.
+  window.addEventListener('hashchange', () => {
+    if (location.hash !== '#mini-games') return;
+    const defaultTab = document.querySelector('[data-game-tab="skill"]');
+    if (defaultTab) defaultTab.click();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopFogDiveMusic();
     else if (document.querySelector('[data-game-tab="fog-dive"]')?.classList.contains('active')) startFogDiveMusic();
