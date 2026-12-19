@@ -3480,20 +3480,33 @@ body.pointer-active #sitePointerGlow{opacity:1}
 
   window.addEventListener('scroll', () => {
     const now = performance.now();
-    const y = window.scrollY;
+    const y = Math.max(0, window.scrollY);
     const elapsed = Math.max(8, now - previousTime);
     const delta = y - previousY;
-    const velocity = Math.abs(delta) / elapsed;
     const direction = Math.sign(delta);
 
-    // A subtle directional nudge makes the blur feel tied to the scroll, not permanent.
-    blur = Math.min(1.65, Math.max(blur, velocity * 0.19));
-    if (direction && direction !== lastDirection) blur = Math.min(1.8, blur + 0.12);
+    // Keep the page perfectly sharp at the top, including browser overscroll.
+    if (y <= 0) {
+      blur = 0;
+      root.style.setProperty('--scroll-motion-blur', '0px');
+      previousY = 0;
+      previousTime = now;
+      lastDirection = 0;
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      return;
+    }
+
+    const velocity = Math.abs(delta) / elapsed;
+    if (delta !== 0) {
+      blur = Math.min(1.35, Math.max(blur, velocity * 0.15));
+      if (direction && direction !== lastDirection) blur = Math.min(1.45, blur + 0.08);
+    }
     lastDirection = direction;
     previousY = y;
     previousTime = now;
 
-    if (!frame) frame = requestAnimationFrame(animateBlur);
+    if (!frame && blur > 0) frame = requestAnimationFrame(animateBlur);
   }, { passive: true });
 
   reduceMotion.addEventListener?.('change', event => {
