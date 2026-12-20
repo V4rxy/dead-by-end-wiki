@@ -4140,5 +4140,17 @@ button.active, .btn.active, .mini-game-tab.active, [aria-pressed="true"] {
   border-color:#ff7900 !important; color:#fff !important;
 }
 </style>
+<style id="timeline-label-orange-fix">
+/* Timeline era labels: vivid orange, not dusty pink */
+#history .event small,
+#history .event small:first-child {
+  color:#ff8a00 !important;
+  text-shadow:0 0 12px rgba(255,138,0,.18) !important;
+}
+#history .event::before {
+  background:#ff4a00 !important;
+  box-shadow:0 0 0 5px rgba(255,100,0,.14) !important;
+}
+</style>
 </body>
 </html>
