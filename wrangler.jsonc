@@ -22,7 +22,7 @@
   "r2_buckets": [
     {
       "binding": "FAN_PICS",
-      "bucket_name": "FAN_PICS"
+      "bucket_name": "dead-by-end-fan-pics"
     }
   ]
 }
