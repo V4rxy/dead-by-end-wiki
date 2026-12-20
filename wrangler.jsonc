@@ -2,7 +2,6 @@
   "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
   "name": "dead-by-end-live-checker",
   "main": "worker.js",
-  // Deploy the JavaScript Worker entrypoint, not an assets-only site.
   "compatibility_date": "2026-12-20",
   "durable_objects": {
     "bindings": [
@@ -15,7 +14,15 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": ["TournamentLive"]
+      "new_sqlite_classes": [
+        "TournamentLive"
+      ]
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FAN_PICS",
+      "bucket_name": "FAN_PICS"
     }
   ]
 }
