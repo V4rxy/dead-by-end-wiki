@@ -2367,6 +2367,73 @@ body.pointer-active #sitePointerGlow{opacity:1}
     }
     renderBracket();
     bracketMessage.textContent = winner + ' marked as the winner and advanced.';
+    scheduleBracketPublish();
+  }
+
+  let bracketPublishTimer = null;
+  let bracketPublishBusy = false;
+  let lastPublishedBracket = '';
+  let lastRemoteBracket = '';
+
+  function bracketSignature(value) {
+    try { return JSON.stringify(value); } catch (_) { return ''; }
+  }
+
+  async function publishBracketNow() {
+    if (!bracketUnlocked || !bracketToken.value.trim()) return;
+    if (bracketPublishBusy) { scheduleBracketPublish(); return; }
+    const signature = bracketSignature(bracketData);
+    if (!signature || signature === lastPublishedBracket) return;
+    bracketPublishBusy = true;
+    bracketMessage.textContent = 'Publishing bracket update…';
+    try {
+      const response = await fetch(FAN_API_URL + '/admin/tournament', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + bracketToken.value.trim(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bracket: bracketData })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not publish bracket update.');
+      lastPublishedBracket = signature;
+      lastRemoteBracket = signature;
+      bracketMessage.textContent = 'Live update published.';
+    } catch (error) {
+      bracketMessage.textContent = (error.message || 'Live update failed.') + ' Use SAVE BRACKET to retry.';
+    } finally {
+      bracketPublishBusy = false;
+      if (signature !== bracketSignature(bracketData)) scheduleBracketPublish();
+    }
+  }
+
+  function scheduleBracketPublish() {
+    if (!bracketUnlocked) return;
+    clearTimeout(bracketPublishTimer);
+    bracketPublishTimer = window.setTimeout(publishBracketNow, 650);
+  }
+
+  async function pollBracketUpdates() {
+    if (bracketUnlocked || document.visibilityState !== 'visible') return;
+    try {
+      const response = await fetch(FAN_API_URL + '/tournament?live=' + Date.now(), {
+        cache: 'no-store',
+        headers: { 'Cache-Control': 'no-cache' }
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!data.bracket || !Array.isArray(data.bracket.rounds)) return;
+      const signature = bracketSignature(data.bracket);
+      if (!signature || signature === lastRemoteBracket) return;
+      lastRemoteBracket = signature;
+      bracketData = data.bracket;
+      renderBracket();
+      const status = document.getElementById('miniTournamentStatus');
+      if (status) status.textContent = 'LIVE · JUST UPDATED';
+      window.setTimeout(() => {
+        if (status && status.textContent === 'LIVE · JUST UPDATED') status.textContent = 'BRACKET PREVIEW';
+      }, 2200);
+    } catch (_) {
+      // Keep the last known bracket visible during temporary connection issues.
+    }
   }
 
   function renderMiniBracket() {
@@ -2435,7 +2502,10 @@ body.pointer-active #sitePointerGlow{opacity:1}
           field.dataset.team = teamIndex;
           field.setAttribute('aria-label', round.name + ' match ' + (matchIndex + 1) + ' team ' + (teamIndex + 1));
           field.style.cssText = 'display:block;width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)';
-          field.addEventListener('input', () => { bracketData.rounds[roundIndex].matches[matchIndex][teamIndex] = field.value; });
+          field.addEventListener('input', () => {
+            bracketData.rounds[roundIndex].matches[matchIndex][teamIndex] = field.value;
+            scheduleBracketPublish();
+          });
           field.addEventListener('dragstart', event => {
             if (!bracketUnlocked) { event.preventDefault(); return; }
             field.classList.add('dragging');
@@ -2462,6 +2532,7 @@ body.pointer-active #sitePointerGlow{opacity:1}
               source[from.teamIndex] = target[teamIndex];
               target[teamIndex] = moved;
               renderBracket();
+              scheduleBracketPublish();
             } catch (error) {
               bracketMessage.textContent = 'Could not move that team.';
             }
@@ -2502,7 +2573,11 @@ body.pointer-active #sitePointerGlow{opacity:1}
       const res = await fetch(FAN_API_URL + '/tournament', { cache: 'no-store' });
       if (!res.ok) throw new Error('Default bracket loaded. Server storage is not configured yet.');
       const data = await res.json();
-      if (data.bracket && Array.isArray(data.bracket.rounds)) bracketData = data.bracket;
+      if (data.bracket && Array.isArray(data.bracket.rounds)) {
+        bracketData = data.bracket;
+        lastRemoteBracket = bracketSignature(bracketData);
+        lastPublishedBracket = lastRemoteBracket;
+      }
     } catch (err) {
       bracketMessage.textContent = 'Default bracket shown. Admin saving requires the tournament storage endpoint to be added to the Worker.';
     }
@@ -2520,7 +2595,11 @@ body.pointer-active #sitePointerGlow{opacity:1}
       });
       if (!res.ok) throw new Error('Admin password was rejected or tournament admin endpoint is not deployed.');
       const data = await res.json();
-      if (data.bracket && Array.isArray(data.bracket.rounds)) bracketData = data.bracket;
+      if (data.bracket && Array.isArray(data.bracket.rounds)) {
+        bracketData = data.bracket;
+        lastRemoteBracket = bracketSignature(bracketData);
+        lastPublishedBracket = lastRemoteBracket;
+      }
       bracketUnlocked = true;
       showBracketResults.checked = true;
       const firstRound = bracketData.rounds[0];
@@ -2545,6 +2624,8 @@ body.pointer-active #sitePointerGlow{opacity:1}
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not save bracket.');
+      lastPublishedBracket = bracketSignature(bracketData);
+      lastRemoteBracket = lastPublishedBracket;
       bracketMessage.textContent = 'Bracket saved.';
       bracketUnlocked = false;
       saveBracketBtn.hidden = true;
@@ -2566,7 +2647,8 @@ body.pointer-active #sitePointerGlow{opacity:1}
     }
     bracketData = createBracket(count);
     renderBracket();
-    bracketMessage.textContent = 'Bracket generated for ' + count + ' teams. Rename the teams, drag them into position, then save.';
+    scheduleBracketPublish();
+    bracketMessage.textContent = 'Bracket generated for ' + count + ' teams. Live publishing will save your changes as you edit.';
   });
 
   function applyTournamentRoute() {
@@ -2578,6 +2660,10 @@ body.pointer-active #sitePointerGlow{opacity:1}
 
   renderBracket();
   loadBracket();
+  window.setInterval(pollBracketUpdates, 2000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') pollBracketUpdates();
+  });
 
   document.getElementById('flipBtn').addEventListener('click', () => {
     document.getElementById('flipResult').textContent =
