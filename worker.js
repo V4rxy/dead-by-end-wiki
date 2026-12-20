@@ -257,9 +257,34 @@ export default {
       const state = url.searchParams.get("state");
       const oauthError = url.searchParams.get("error");
 
-      if (oauthError) return redirectToSite("connection-failed");
+      // Twitch returns either code + state, or an error. Keep callback
+      // diagnostics visible so a failed OAuth round-trip can be identified.
+      if (oauthError) {
+        console.error("Twitch OAuth callback returned an error:", {
+          error: oauthError,
+          errorDescription: url.searchParams.get("error_description")
+        });
+        return redirectToSite("connection-failed");
+      }
+
       if (!code || !state || !/^[a-f0-9-]{36}$/i.test(state)) {
-        return redirectToSite("invalid-callback");
+        console.error("Invalid Twitch OAuth callback:", {
+          hasCode: Boolean(code),
+          hasState: Boolean(state),
+          stateFormatValid: Boolean(state && /^[a-f0-9-]{36}$/i.test(state)),
+          queryKeys: [...url.searchParams.keys()]
+        });
+
+        return new Response(
+          "Twitch callback is missing required authorization data. Start a fresh login from the website's Connect Twitch page. Do not open this callback URL manually. Check Cloudflare Worker logs for callback diagnostics.",
+          {
+            status: 400,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8",
+              "Cache-Control": "no-store"
+            }
+          }
+        );
       }
 
       const stateKey = `twitch/oauth-state/${state}`;
