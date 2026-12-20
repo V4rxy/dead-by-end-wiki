@@ -4105,5 +4105,40 @@ hr { border-color:var(--line); }
 })();
 </script>
 
+
+<style id="unified-red-orange-buttons">
+/* Unified red/orange button system — overrides legacy purple button themes */
+:root { --purple:#ff4b24 !important; --accent:#ff5a24 !important; --accent-2:#ff8a24 !important; }
+button, .btn, [role="button"], input[type="button"], input[type="submit"], input[type="reset"],
+a.button, a.btn, .button, .mini-game-tab, .guess-answer, .fog-enter-button,
+button[class*="tab"], button[class*="btn"], button[class*="button"],
+[class*="button"]:not(.fog-lighthouse):not(.fog-lighthouse *),
+[class*="btn"]:not(.fog-lighthouse):not(.fog-lighthouse *) {
+  background-color:#17191f !important;
+  background-image:linear-gradient(135deg,#ff4b24,#ff791f) !important;
+  border-color:#ff612b !important;
+  color:#fff !important;
+  box-shadow:0 5px 18px rgba(255,76,35,.16) !important;
+}
+button:hover, .btn:hover, [role="button"]:hover, input[type="button"]:hover,
+input[type="submit"]:hover, input[type="reset"]:hover, a.button:hover, a.btn:hover,
+.button:hover, .mini-game-tab:hover, .guess-answer:hover, .fog-enter-button:hover,
+button[class*="tab"]:hover, button[class*="btn"]:hover, button[class*="button"]:hover,
+[class*="button"]:not(.fog-lighthouse):not(.fog-lighthouse *):hover,
+[class*="btn"]:not(.fog-lighthouse):not(.fog-lighthouse *):hover {
+  background-image:linear-gradient(135deg,#ff6330,#ff9228) !important;
+  border-color:#ff9140 !important;
+  color:#fff !important;
+  filter:brightness(1.06) !important;
+}
+button:disabled, .btn:disabled, [role="button"][aria-disabled="true"] {
+  background:#292b31 !important; background-image:none !important;
+  border-color:#41434a !important; color:#9699a2 !important; box-shadow:none !important;
+}
+button.active, .btn.active, .mini-game-tab.active, [aria-pressed="true"] {
+  background:linear-gradient(135deg,#ff4b24,#ff8a24) !important;
+  border-color:#ff8a24 !important; color:#fff !important;
+}
+</style>
 </body>
 </html>
