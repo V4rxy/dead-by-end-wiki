@@ -202,6 +202,20 @@
   .team-slot.dragging { opacity: .4; outline: 2px dashed var(--blood); }
   .team-slot.drop-target { border-color: var(--blood) !important; box-shadow: 0 0 0 2px rgba(192,33,59,.25); }
   #bracketAdminPanel { background: var(--surface-2) !important; border-color: var(--line) !important; border-radius: 16px !important; }
+
+  #miniTournamentPreview { margin-top: 38px; }
+  #miniTournamentPreview .mini-bracket-shell { padding: clamp(14px,2.5vw,22px); }
+  #miniTournamentPreview .mini-bracket-scroll { display:flex; gap:12px; overflow-x:auto; padding:2px 2px 10px; }
+  #miniTournamentPreview .mini-round { flex:0 0 min(210px,72vw); min-width:0; }
+  #miniTournamentPreview .mini-round h3 { margin:0 0 9px; color:#b39aff; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  #miniTournamentPreview .mini-match { padding:9px 11px; margin:8px 0; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.035); font-size:12px; }
+  #miniTournamentPreview .mini-team { padding:4px 0; overflow-wrap:anywhere; }
+  #miniTournamentPreview .mini-team + .mini-team { border-top:1px solid var(--line); }
+  #miniTournamentPreview .mini-team.winner { color:#8ee0b0; font-weight:850; }
+  #miniTournamentPreview .mini-empty { color:var(--muted); font-size:13px; }
+  #miniTournamentPreview .mini-bracket-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; }
+  @media(max-width:600px) { #miniTournamentPreview { margin-top:30px; } }
+
   #tournaments .grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
   body.tournament-only header, body.tournament-only footer { display: none; }
   body:not(.tournament-only) #tournaments { display: none; }
@@ -1668,6 +1682,20 @@ body.pointer-active #sitePointerGlow{opacity:1}
     </div>
   </section>
 
+  <section id="miniTournamentPreview" aria-label="Tournament bracket preview">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <div><span class="eyebrow">COMMUNITY COMPETITION</span><h2 style="margin:4px 0 0">Live Tournament</h2></div>
+      <span class="pill" id="miniTournamentStatus">BRACKET PREVIEW</span>
+    </div>
+    <div class="card mini-bracket-shell">
+      <div id="miniTournamentBracket" class="mini-bracket-scroll"><p class="mini-empty">Loading tournament bracket…</p></div>
+      <div class="mini-bracket-footer">
+        <span class="mini-empty" id="miniTournamentMeta">Updates automatically when the bracket is saved.</span>
+        <a class="btn" href="#tournaments" style="margin:0">VIEW FULL BRACKET ↗</a>
+      </div>
+    </div>
+  </section>
+
   <section id="history">
     <h2>The lore</h2>
     <div class="card">
@@ -2284,6 +2312,47 @@ body.pointer-active #sitePointerGlow{opacity:1}
     bracketMessage.textContent = winner + ' marked as the winner and advanced.';
   }
 
+  function renderMiniBracket() {
+    const preview = document.getElementById('miniTournamentBracket');
+    const meta = document.getElementById('miniTournamentMeta');
+    const status = document.getElementById('miniTournamentStatus');
+    if (!preview) return;
+    preview.replaceChildren();
+    const rounds = Array.isArray(bracketData?.rounds) ? bracketData.rounds : [];
+    if (!rounds.length) {
+      const empty = document.createElement('p');
+      empty.className = 'mini-empty';
+      empty.textContent = 'No tournament has been created yet.';
+      preview.appendChild(empty);
+      if (meta) meta.textContent = 'Create a tournament in the admin editor to publish its bracket here.';
+      if (status) status.textContent = 'AWAITING TOURNAMENT';
+      return;
+    }
+    const filled = rounds.reduce((sum, round) => sum + (round.matches || []).flat().filter(team => team && team !== 'BYE').length, 0);
+    if (meta) meta.textContent = 'Live preview · ' + filled + ' team slots · ' + rounds.length + ' rounds';
+    if (status) status.textContent = 'BRACKET PREVIEW';
+    rounds.forEach((round, ri) => {
+      const column = document.createElement('div');
+      column.className = 'mini-round';
+      const heading = document.createElement('h3');
+      heading.textContent = round.name || ('Round ' + (ri + 1));
+      column.appendChild(heading);
+      (round.matches || []).forEach((match, mi) => {
+        const box = document.createElement('div');
+        box.className = 'mini-match';
+        (match || []).forEach((team, ti) => {
+          const line = document.createElement('div');
+          line.className = 'mini-team';
+          line.textContent = team || 'TBD';
+          if (bracketData.results?.[ri]?.[mi] === ti) line.classList.add('winner');
+          box.appendChild(line);
+        });
+        column.appendChild(box);
+      });
+      preview.appendChild(column);
+    });
+  }
+
   function renderBracket() {
     bracketEl.replaceChildren();
     bracketData.rounds.forEach((round, roundIndex) => {
@@ -2368,6 +2437,7 @@ body.pointer-active #sitePointerGlow{opacity:1}
       });
       bracketEl.appendChild(card);
     });
+    renderMiniBracket();
   }
 
   async function loadBracket() {
