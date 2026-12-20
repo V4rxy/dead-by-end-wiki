@@ -235,7 +235,7 @@ export default {
       await env.FAN_PICS.put(
         `twitch/oauth-state/${state}`,
         JSON.stringify({ createdAt: Date.now() }),
-        { expirationTtl: 600 }
+        { httpMetadata: { contentType: "application/json" } }
       );
 
       const params = new URLSearchParams({
@@ -265,7 +265,11 @@ export default {
       const stateKey = `twitch/oauth-state/${state}`;
       const savedState = await env.FAN_PICS.get(stateKey);
       if (!savedState) return redirectToSite("expired-login");
+      const stateData = await savedState.json();
       await env.FAN_PICS.delete(stateKey);
+      if (!stateData?.createdAt || Date.now() - stateData.createdAt > 10 * 60 * 1000) {
+        return redirectToSite("expired-login");
+      }
 
       try {
         const tokenResponse = await fetch("https://id.twitch.tv/oauth2/token", {
