@@ -26,6 +26,7 @@
     }
   ],
   "vars": {
+    "BOT_TWITCH_CLIENT_ID": "yermsd860l3hqdyebl9vd470s1eakm",
     "TWITCH_CLIENT_ID": "1fcc7c5dx9j7vv900z0m99h04i9j9r"
   }
 }
