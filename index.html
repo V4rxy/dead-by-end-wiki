@@ -2411,6 +2411,62 @@ body.pointer-active #sitePointerGlow{opacity:1}
     bracketPublishTimer = window.setTimeout(publishBracketNow, 650);
   }
 
+  let bracketSocket = null;
+  let bracketSocketRetry = null;
+  let bracketSocketDelay = 1000;
+
+  function applyLiveBracket(nextBracket) {
+    if (!nextBracket || !Array.isArray(nextBracket.rounds)) return;
+    const signature = bracketSignature(nextBracket);
+    if (!signature || signature === lastRemoteBracket) return;
+    lastRemoteBracket = signature;
+    if (bracketUnlocked) return;
+    bracketData = nextBracket;
+    renderBracket();
+    const status = document.getElementById('miniTournamentStatus');
+    if (status) status.textContent = 'LIVE · JUST UPDATED';
+    window.setTimeout(() => {
+      if (status && status.textContent === 'LIVE · JUST UPDATED') status.textContent = 'BRACKET PREVIEW';
+    }, 2200);
+  }
+
+  function connectBracketLive() {
+    if (bracketSocket && (bracketSocket.readyState === WebSocket.OPEN || bracketSocket.readyState === WebSocket.CONNECTING)) return;
+    const wsUrl = FAN_API_URL.replace(/^https:/i, 'wss:').replace(/^http:/i, 'ws:') + '/tournament/live';
+    try {
+      bracketSocket = new WebSocket(wsUrl);
+      bracketSocket.addEventListener('open', () => {
+        bracketSocketDelay = 1000;
+        if (bracketSocketRetry) clearTimeout(bracketSocketRetry);
+        bracketSocketRetry = null;
+      });
+      bracketSocket.addEventListener('message', event => {
+        try {
+          const message = JSON.parse(event.data);
+          if (message.type === 'bracket:update') applyLiveBracket(message.bracket);
+        } catch (_) {
+          // Ignore malformed live events and keep the current bracket.
+        }
+      });
+      bracketSocket.addEventListener('close', scheduleBracketReconnect);
+      bracketSocket.addEventListener('error', () => {
+        try { bracketSocket.close(); } catch (_) {}
+      });
+    } catch (_) {
+      scheduleBracketReconnect();
+    }
+  }
+
+  function scheduleBracketReconnect() {
+    if (bracketSocketRetry) return;
+    bracketSocketRetry = window.setTimeout(() => {
+      bracketSocketRetry = null;
+      connectBracketLive();
+    }, bracketSocketDelay);
+    bracketSocketDelay = Math.min(bracketSocketDelay * 2, 15000);
+  }
+
+  // Keep a slow safety refresh for browsers or networks that block WebSockets.
   async function pollBracketUpdates() {
     if (bracketUnlocked || document.visibilityState !== 'visible') return;
     try {
@@ -2420,17 +2476,7 @@ body.pointer-active #sitePointerGlow{opacity:1}
       });
       if (!response.ok) return;
       const data = await response.json();
-      if (!data.bracket || !Array.isArray(data.bracket.rounds)) return;
-      const signature = bracketSignature(data.bracket);
-      if (!signature || signature === lastRemoteBracket) return;
-      lastRemoteBracket = signature;
-      bracketData = data.bracket;
-      renderBracket();
-      const status = document.getElementById('miniTournamentStatus');
-      if (status) status.textContent = 'LIVE · JUST UPDATED';
-      window.setTimeout(() => {
-        if (status && status.textContent === 'LIVE · JUST UPDATED') status.textContent = 'BRACKET PREVIEW';
-      }, 2200);
+      applyLiveBracket(data.bracket);
     } catch (_) {
       // Keep the last known bracket visible during temporary connection issues.
     }
@@ -2660,7 +2706,8 @@ body.pointer-active #sitePointerGlow{opacity:1}
 
   renderBracket();
   loadBracket();
-  window.setInterval(pollBracketUpdates, 2000);
+  connectBracketLive();
+  window.setInterval(pollBracketUpdates, 30000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') pollBracketUpdates();
   });
