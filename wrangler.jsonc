@@ -24,5 +24,8 @@
       "binding": "FAN_PICS",
       "bucket_name": "dead-by-end-fan-pics"
     }
-  ]
+  ],
+  "vars": {
+    "TWITCH_CLIENT_ID": "1fcc7c5dx9j7vv900z0m99h04i9j9r"
+  }
 }
