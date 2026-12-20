@@ -1,7 +1,7 @@
 let cachedToken = null;
 let tokenExpiresAt = 0;
 
-const corsOrigin = "https://deadbyend.run.place";
+const corsOrigin = "https://deadbyend.com";
 const maxSize = 25 * 1024 * 1024;
 const CHAT_COOLDOWN_MS = 10000;
 
@@ -208,7 +208,7 @@ export default {
         const clip = clips[Math.floor(Math.random() * clips.length)];
         const embedUrl =
           `https://clips.twitch.tv/embed?clip=${encodeURIComponent(clip.id)}` +
-          `&parent=deadbyend.run.place&parent=v4rxy.github.io`;
+          `&parent=deadbyend.com&parent=v4rxy.github.io`;
 
         return response({
           success: true,
