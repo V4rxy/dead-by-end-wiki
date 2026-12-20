@@ -1974,6 +1974,11 @@ hr { border-color:var(--line); }
             <input id="showBracketResults" type="checkbox" style="accent-color:var(--blood);width:17px;height:17px">
             Show WIN / LOSE buttons on the bracket
           </label>
+          <label style="display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035)">
+            <input id="showTournamentOnFrontPage" type="checkbox" style="accent-color:#ff7900;width:18px;height:18px">
+            <span><strong>Show tournament on front page</strong><small style="display:block;color:var(--muted);margin-top:3px">Uncheck to hide it from visitors without deleting the bracket.</small></span>
+          </label>
+          <button class="btn alt" id="saveTournamentVisibilityBtn" type="button">Save front page setting</button>
           <label for="bracketTeamCount">Number of teams</label>
           <input id="bracketTeamCount" type="number" min="2" max="64" value="8" style="width:110px;padding:10px;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)">
           <button class="btn alt" id="generateBracketBtn" type="button">Generate bracket</button>
@@ -2550,6 +2555,36 @@ hr { border-color:var(--line); }
   const bracketBuilder = document.getElementById('bracketBuilder');
   const bracketTeamCount = document.getElementById('bracketTeamCount');
   const showBracketResults = document.getElementById('showBracketResults');
+  const showTournamentOnFrontPage = document.getElementById('showTournamentOnFrontPage');
+  const saveTournamentVisibilityBtn = document.getElementById('saveTournamentVisibilityBtn');
+  let tournamentVisibleOnFrontPage = true;
+  function applyTournamentVisibility(visible) {
+    tournamentVisibleOnFrontPage = visible !== false;
+    const section = document.getElementById('miniTournamentPreview');
+    if (section) section.hidden = !tournamentVisibleOnFrontPage;
+    if (showTournamentOnFrontPage) showTournamentOnFrontPage.checked = tournamentVisibleOnFrontPage;
+  }
+  applyTournamentVisibility(true);
+  saveTournamentVisibilityBtn.addEventListener('click', async () => {
+    if (!bracketUnlocked || !bracketToken.value.trim()) return;
+    saveTournamentVisibilityBtn.disabled = true;
+    bracketMessage.textContent = 'Saving front page setting…';
+    try {
+      const res = await fetch(FAN_API_URL + '/admin/tournament/visibility', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + bracketToken.value.trim(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visible: showTournamentOnFrontPage.checked })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not save front page setting.');
+      applyTournamentVisibility(data.visible);
+      bracketMessage.textContent = data.visible ? 'Tournament is now shown on the front page.' : 'Tournament is now hidden from the front page.';
+    } catch (err) {
+      bracketMessage.textContent = err.message || 'Could not save front page setting.';
+    } finally {
+      saveTournamentVisibilityBtn.disabled = false;
+    }
+  });
   showBracketResults.checked = false;
   window.addEventListener('pageshow', () => {
     showBracketResults.checked = false;
@@ -2661,6 +2696,10 @@ hr { border-color:var(--line); }
   let bracketSocketRetry = null;
   let bracketSocketDelay = 1000;
 
+  function applyLiveTournamentState(message) {
+    if (typeof message.visible === 'boolean') applyTournamentVisibility(message.visible);
+  }
+
   function applyLiveBracket(nextBracket) {
     if (!nextBracket || !Array.isArray(nextBracket.rounds)) return;
     if (bracketUnlocked) return;
@@ -2690,6 +2729,7 @@ hr { border-color:var(--line); }
         try {
           const message = JSON.parse(event.data);
           if (message.type === 'bracket:update') applyLiveBracket(message.bracket);
+          if (message.type === 'tournament:visibility') applyLiveTournamentState(message);
         } catch (_) {
           // Ignore malformed live events and keep the current bracket.
         }
@@ -2870,6 +2910,7 @@ hr { border-color:var(--line); }
         lastRemoteBracket = bracketSignature(bracketData);
         lastPublishedBracket = lastRemoteBracket;
       }
+      applyTournamentVisibility(data.visible !== false);
     } catch (err) {
       bracketMessage.textContent = 'Default bracket shown. Admin saving requires the tournament storage endpoint to be added to the Worker.';
     }
@@ -2892,6 +2933,7 @@ hr { border-color:var(--line); }
         lastRemoteBracket = bracketSignature(bracketData);
         lastPublishedBracket = lastRemoteBracket;
       }
+      applyTournamentVisibility(data.visible !== false);
       bracketUnlocked = true;
       showBracketResults.checked = true;
       const firstRound = bracketData.rounds[0];
