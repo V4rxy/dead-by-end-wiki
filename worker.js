@@ -628,8 +628,9 @@ export default {
         const streamData = await streamResponse.json();
         const stream = streamData.data?.[0];
         return response({ live: !!stream, title: stream?.title ?? null });
-      } catch {
-        return response({ error: "Could not check Twitch status." }, 502);
+      } catch (error) {
+        console.error("Twitch status check failed:", error);
+        return response({ error: error.message || "Twitch status check failed." }, 502);
       }
     }
 
