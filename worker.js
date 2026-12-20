@@ -481,33 +481,31 @@ export default {
       }
 
       try {
-        const object = await env.FAN_PICS.get("tournament/bracket.json");
-        const bracket = object ? await object.json() : defaultBracket();
         const id = env.TOURNAMENT_LIVE.idFromName("global-tournament");
         const stub = env.TOURNAMENT_LIVE.get(id);
-        const sync = await stub.fetch("https://tournament-live.internal/sync", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ bracket })
-        });
-        if (!sync.ok) throw new Error("Could not sync the current bracket.");
-        return stub.fetch(request);
+        return stub.fetch(new Request("https://tournament-live.internal/tournament/live", request));
       } catch (error) {
         return response({ error: error.message || "Live connection failed." }, 500);
       }
     }
 
     if (url.pathname === "/tournament" && request.method === "GET") {
-      const object = await env.FAN_PICS.get("tournament/bracket.json");
-      return response({ bracket: object ? await object.json() : defaultBracket() });
+      const id = env.TOURNAMENT_LIVE.idFromName("global-tournament");
+      const stub = env.TOURNAMENT_LIVE.get(id);
+      const result = await stub.fetch("https://tournament-live.internal/get");
+      const data = await result.json();
+      return response({ bracket: data.bracket || defaultBracket() });
     }
 
     if (url.pathname.startsWith("/admin/")) {
       if (!authorized(request, env)) return response({ error: "Unauthorized." }, 401);
 
       if (url.pathname === "/admin/tournament" && request.method === "GET") {
-        const object = await env.FAN_PICS.get("tournament/bracket.json");
-        return response({ bracket: object ? await object.json() : defaultBracket() });
+        const id = env.TOURNAMENT_LIVE.idFromName("global-tournament");
+        const stub = env.TOURNAMENT_LIVE.get(id);
+        const result = await stub.fetch("https://tournament-live.internal/get");
+        const data = await result.json();
+        return response({ bracket: data.bracket || defaultBracket() });
       }
 
       if (url.pathname === "/admin/tournament" && request.method === "POST") {
@@ -520,10 +518,6 @@ export default {
         if (!validBracket(data.bracket)) {
           return response({ error: "Invalid tournament bracket." }, 400);
         }
-
-        await env.FAN_PICS.put("tournament/bracket.json", JSON.stringify(data.bracket), {
-          httpMetadata: { contentType: "application/json" }
-        });
 
         try {
           await broadcastTournamentBracket(env, data.bracket);
@@ -651,6 +645,11 @@ export class TournamentLive {
 
   async fetch(request) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/get" && request.method === "GET") {
+      const bracket = await this.state.storage.get("bracket");
+      return Response.json({ bracket: bracket || defaultBracket() });
+    }
 
     if (url.pathname === "/sync" && request.method === "POST") {
       const data = await request.json();
