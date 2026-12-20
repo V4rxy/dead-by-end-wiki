@@ -1592,11 +1592,67 @@ body.pointer-active #sitePointerGlow{opacity:1}
   @keyframes krillLegs {from{transform:translateY(-2px)}to{transform:translateY(2px)}}
   @media(prefers-reduced-motion:reduce) {.fog-player-krill,.fog-player-krill::before,.fog-entity-realm::after {animation:none!important;}}
 
+
+  /* Tournament full-screen navigation and cinematic entrance */
+  .tournament-back-button {
+    display:none; position:fixed; z-index:10050;
+    top:max(14px, env(safe-area-inset-top)); left:max(14px, env(safe-area-inset-left));
+    align-items:center; gap:10px; min-height:46px; padding:10px 17px 10px 13px;
+    border:1px solid rgba(190,155,255,.52); border-radius:999px;
+    color:#f7f3ff; background:rgba(10,9,18,.88);
+    font-size:11px; font-weight:950; letter-spacing:.17em;
+    box-shadow:0 10px 34px rgba(0,0,0,.42),0 0 24px rgba(139,92,246,.2);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    cursor:pointer; text-decoration:none;
+    transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s ease,box-shadow .24s ease,background .24s ease;
+    animation:tournamentBackEnter .75s cubic-bezier(.16,1,.3,1) both;
+  }
+  .tournament-back-button .back-arrow {
+    display:grid; place-items:center; width:23px; height:23px; border-radius:50%;
+    color:#d8c5ff; background:rgba(139,92,246,.2); font-size:19px; line-height:1;
+    transition:transform .24s ease,background .24s ease;
+  }
+  .tournament-back-button:hover {
+    transform:translateX(-3px); border-color:rgba(220,195,255,.95);
+    background:rgba(20,15,32,.96);
+    box-shadow:0 12px 38px rgba(0,0,0,.5),0 0 30px rgba(139,92,246,.34);
+  }
+  .tournament-back-button:hover .back-arrow { transform:translateX(-3px); background:rgba(139,92,246,.34); }
+  body.tournament-only .tournament-back-button { display:inline-flex; }
+  body.tournament-only main { position:relative; z-index:1; animation:tournamentPageEnter 1s cubic-bezier(.16,1,.3,1) both; }
+  body.tournament-only::after {
+    content:""; position:fixed; inset:-12%; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse at 12% 18%,rgba(139,92,246,.2),transparent 38%),
+      radial-gradient(ellipse at 86% 72%,rgba(225,59,88,.13),transparent 42%),
+      linear-gradient(180deg,rgba(8,7,15,.08),rgba(8,7,15,.34));
+    filter:blur(18px); opacity:0;
+    animation:tournamentFogReveal 1.25s ease-out .08s forwards;
+  }
+  @keyframes tournamentPageEnter {
+    from { opacity:0; transform:translate3d(0,34px,0) scale(.985); filter:blur(9px); }
+    to { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+  }
+  @keyframes tournamentFogReveal {
+    from { opacity:0; transform:translate3d(0,-24px,0) scale(1.04); }
+    to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+  }
+  @keyframes tournamentBackEnter {
+    from { opacity:0; transform:translate3d(-22px,-8px,0); }
+    to { opacity:1; transform:translate3d(0,0,0); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    body.tournament-only main,.tournament-back-button,body.tournament-only::after {
+      animation:none !important; transition:none !important; filter:none !important;
+    }
+  }
+
 </style>
 
   <meta name="site-build-version" content="__SITE_BUILD_VERSION__">
 </head>
 <body>
+<a class="tournament-back-button" href="#status" aria-label="Back to the main website"><span class="back-arrow" aria-hidden="true">←</span><span>BACK</span></a>
 
 <header>
   <a class="brand" href="#status" aria-label="Dead by End home"><img class="brand-fan-icon" id="brandFanIcon" alt=""><span>DEAD_BY_END</span></a>
