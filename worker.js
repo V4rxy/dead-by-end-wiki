@@ -523,7 +523,7 @@ export default {
       const stub = env.TOURNAMENT_LIVE.get(id);
       const result = await stub.fetch("https://tournament-live.internal/get");
       const data = await result.json();
-      return response({ bracket: data.bracket || defaultBracket() });
+      return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false });
     }
 
     if (url.pathname.startsWith("/admin/")) {
@@ -534,7 +534,22 @@ export default {
         const stub = env.TOURNAMENT_LIVE.get(id);
         const result = await stub.fetch("https://tournament-live.internal/get");
         const data = await result.json();
-        return response({ bracket: data.bracket || defaultBracket() });
+        return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false });
+      }
+
+      if (url.pathname === "/admin/tournament/visibility" && request.method === "POST") {
+        let data;
+        try { data = await request.json(); } catch { return response({ error: "Invalid JSON." }, 400); }
+        if (typeof data.visible !== "boolean") return response({ error: "A visible boolean is required." }, 400);
+        const id = env.TOURNAMENT_LIVE.idFromName("global-tournament");
+        const stub = env.TOURNAMENT_LIVE.get(id);
+        const result = await stub.fetch("https://tournament-live.internal/visibility", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ visible: data.visible })
+        });
+        if (!result.ok) return response({ error: "Could not update tournament visibility." }, 502);
+        return response({ success: true, visible: data.visible });
       }
 
       if (url.pathname === "/admin/tournament" && request.method === "POST") {
@@ -681,7 +696,19 @@ export class TournamentLive {
 
     if (url.pathname === "/get" && request.method === "GET") {
       const bracket = await this.state.storage.get("bracket");
-      return Response.json({ bracket: bracket || defaultBracket() });
+      const visible = await this.state.storage.get("visible");
+      return Response.json({ bracket: bracket || defaultBracket(), visible: visible !== false });
+    }
+
+    if (url.pathname === "/visibility" && request.method === "POST") {
+      const data = await request.json();
+      if (typeof data.visible !== "boolean") return new Response("Invalid visibility", { status: 400 });
+      await this.state.storage.put("visible", data.visible);
+      const message = JSON.stringify({ type: "tournament:visibility", visible: data.visible });
+      for (const socket of this.state.getWebSockets()) {
+        try { socket.send(message); } catch (error) { console.error("WebSocket send failed:", error); }
+      }
+      return Response.json({ visible: data.visible });
     }
 
     if (url.pathname === "/sync" && request.method === "POST") {
@@ -724,9 +751,9 @@ export class TournamentLive {
       this.state.acceptWebSocket(server);
 
       const bracket = await this.state.storage.get("bracket");
-      if (bracket) {
-        server.send(JSON.stringify({ type: "bracket:update", bracket }));
-      }
+      const visible = await this.state.storage.get("visible");
+      if (bracket) server.send(JSON.stringify({ type: "bracket:update", bracket }));
+      server.send(JSON.stringify({ type: "tournament:visibility", visible: visible !== false }));
 
       return new Response(null, { status: 101, webSocket: client });
     }
