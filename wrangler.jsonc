@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "dead-by-end-live-checker",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-20",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TOURNAMENT_LIVE",
+        "class_name": "TournamentLive"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["TournamentLive"]
+    }
+  ]
+}
