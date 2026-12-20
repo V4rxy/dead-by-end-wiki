@@ -1709,6 +1709,83 @@ body.pointer-active #sitePointerGlow{opacity:1}
   #bracketAdminPanel { background:var(--surface-2) !important; }
   footer { background:rgba(8,8,8,.7); border-top-color:rgba(255,90,35,.18); }
 
+
+/* Modern visual refresh: sharper surfaces, cleaner spacing, richer red/orange accents */
+:root {
+  --bg:#070809; --surface:#101214; --surface-2:#171a1d; --surface-3:#202428;
+  --line:rgba(255,255,255,.09); --text:#f7f7f5; --muted:#a0a5aa;
+  --blood:#ff3b25; --live:#ff7138; --purple:#ff542e;
+  --radius:16px; --shadow:0 22px 65px rgba(0,0,0,.42);
+  --accent-gradient:linear-gradient(120deg,#ff3826 0%,#ff792f 100%);
+}
+html { scroll-behavior:smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(255,61,37,.13),transparent 34rem),
+    radial-gradient(ellipse at 94% 16%,rgba(255,125,45,.09),transparent 30rem),
+    #070809;
+  letter-spacing:.005em;
+}
+body::before { opacity:.09; background-size:56px 56px; }
+header {
+  background:rgba(8,9,10,.78)!important;
+  border-bottom:1px solid rgba(255,255,255,.075)!important;
+  box-shadow:0 8px 32px rgba(0,0,0,.18);
+  backdrop-filter:blur(22px) saturate(145%)!important;
+}
+.brand::before,.btn,.button,button.primary,.live-badge,.active,
+nav a[aria-current="page"] { background-image:var(--accent-gradient); }
+nav a {
+  border-radius:10px; padding:9px 12px;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+nav a:hover { background:rgba(255,255,255,.065); color:#fff; transform:translateY(-1px); }
+section,.panel,.card,.tile,.stat-card,.event,.tool-card,.game-card {
+  border-color:var(--line)!important;
+  box-shadow:0 12px 36px rgba(0,0,0,.18);
+}
+.card,.panel,.tile,.stat-card,.tool-card,.game-card {
+  border-radius:var(--radius)!important;
+  background:linear-gradient(145deg,rgba(25,28,31,.96),rgba(13,15,17,.96))!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.card:hover,.tile:hover,.stat-card:hover,.tool-card:hover,.game-card:hover {
+  transform:translateY(-3px);
+  border-color:rgba(255,105,55,.32)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.32),0 0 0 1px rgba(255,92,48,.06);
+}
+button,.btn,input,select,textarea { border-radius:11px; }
+button,.btn {
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+button:hover,.btn:hover { transform:translateY(-1px); filter:brightness(1.08); }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:2px solid #ff793e; outline-offset:3px;
+}
+input,select,textarea {
+  background:#0d1012!important; border:1px solid rgba(255,255,255,.12)!important;
+  color:var(--text)!important;
+}
+input:focus,select:focus,textarea:focus {
+  border-color:rgba(255,103,53,.65)!important;
+  box-shadow:0 0 0 3px rgba(255,87,43,.12)!important;
+}
+h1,h2,h3 { letter-spacing:-.035em; }
+h1 { text-wrap:balance; }
+p { text-wrap:pretty; }
+img { image-rendering:auto; }
+hr { border-color:var(--line); }
+::selection { background:rgba(255,89,45,.35); color:#fff; }
+@media (max-width:700px) {
+  header { padding:11px 14px!important; gap:12px!important; }
+  nav { scrollbar-width:none; }
+  nav::-webkit-scrollbar { display:none; }
+  .card,.panel,.tile,.stat-card,.tool-card,.game-card { border-radius:13px!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation-duration:.01ms!important; }
+}
+
 </style>
 
   <meta name="site-build-version" content="__SITE_BUILD_VERSION__">
