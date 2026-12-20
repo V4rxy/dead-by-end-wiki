@@ -28,6 +28,11 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Stamp deployment version
+        run: |
+          printf '{"version":"%s"}\n' "$GITHUB_SHA" > version.json
+          sed -i "s/__SITE_BUILD_VERSION__/$GITHUB_SHA/g" index.html
+
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
