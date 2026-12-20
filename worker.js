@@ -624,7 +624,10 @@ export default {
             }
           }
         );
-        if (!streamResponse.ok) throw new Error("Twitch status unavailable.");
+        if (!streamResponse.ok) {
+          const detail = await streamResponse.text();
+          throw new Error(`Twitch Streams API HTTP ${streamResponse.status}: ${detail.slice(0, 300)}`);
+        }
         const streamData = await streamResponse.json();
         const stream = streamData.data?.[0];
         return response({ live: !!stream, title: stream?.title ?? null });
