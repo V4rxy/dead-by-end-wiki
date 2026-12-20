@@ -2417,10 +2417,10 @@ body.pointer-active #sitePointerGlow{opacity:1}
 
   function applyLiveBracket(nextBracket) {
     if (!nextBracket || !Array.isArray(nextBracket.rounds)) return;
+    if (bracketUnlocked) return;
     const signature = bracketSignature(nextBracket);
     if (!signature || signature === lastRemoteBracket) return;
     lastRemoteBracket = signature;
-    if (bracketUnlocked) return;
     bracketData = nextBracket;
     renderBracket();
     const status = document.getElementById('miniTournamentStatus');
