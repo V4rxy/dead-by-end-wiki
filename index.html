@@ -633,8 +633,8 @@
   .pines-back { z-index:2;opacity:.65;clip-path:polygon(0 100%,0 68%,5% 68%,9% 16%,14% 68%,19% 40%,24% 100%,30% 52%,35% 100%,42% 20%,49% 100%,56% 48%,62% 100%,69% 15%,76% 100%,83% 44%,90% 100%,95% 30%,100% 100%); }
   .pines-front { z-index:6;bottom:7%;height:36%;background:#05070b;clip-path:polygon(0 100%,0 55%,4% 55%,8% 0,13% 55%,18% 28%,23% 100%,30% 42%,36% 100%,43% 8%,50% 100%,57% 35%,64% 100%,72% 0,79% 100%,86% 30%,92% 100%,97% 18%,100% 100%); }
   .fog-cliff { position:absolute;z-index:7;bottom:8%;left:0;width:100%;height:17%;background:linear-gradient(180deg,#15121a,#080b11);clip-path:polygon(0 75%,15% 45%,26% 62%,38% 18%,51% 54%,64% 40%,77% 72%,88% 32%,100% 60%,100% 100%,0 100%); }
-  .fog-lighthouse { position:absolute;z-index:4;bottom:21%;left:51%;width:26px;height:105px;background:linear-gradient(90deg,#25212a,#5c4851,#17151d);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);filter:drop-shadow(0 0 12px #e65d6b55); }
-  .fog-lighthouse i { position:absolute;top:3px;left:5px;width:16px;height:12px;background:#ffb6a2;box-shadow:0 0 30px 12px #ff786d99;animation:beacon 3s ease-in-out infinite; }
+  .fog-lighthouse { position:absolute;z-index:4;bottom:21%;left:51%;width:26px;height:105px;background:linear-gradient(90deg,#25212a,#5c4851,#17151d);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);filter:drop-shadow(0 0 14px #ff542f66); }
+  .fog-lighthouse i { position:absolute;top:3px;left:5px;width:16px;height:12px;background:linear-gradient(135deg,#fff1d6,#ff6a3d);box-shadow:0 0 18px 7px #ff4b2b99,0 0 42px 16px #ff7a3d55;animation:beacon 3s ease-in-out infinite; }
   .fog-lighthouse b { position:absolute;top:-9px;left:2px;width:22px;height:10px;background:#17151d; }
   .fog-water { position:absolute;z-index:8;bottom:0;left:-5%;width:110%;height:14%;background:linear-gradient(#25232f,#080b12);clip-path:polygon(0 25%,8% 15%,17% 24%,25% 12%,33% 27%,42% 10%,51% 23%,60% 8%,69% 25%,78% 11%,88% 25%,100% 8%,100% 100%,0 100%); }
   .fog-water-shimmer { position:absolute;z-index:9;bottom:4%;left:-40%;width:40%;height:2px;background:#db6877;box-shadow:0 0 18px 3px #d84a6877;animation:shimmerTravel 8s linear infinite; }
@@ -702,7 +702,7 @@
   .fog-title-screen.is-descending .fog-title-art { animation:titleSink 1.12s cubic-bezier(.6,0,.9,.4) both;transform-origin:50% 42%; }
   .fog-title-screen.is-descending .fog-title-bottom { animation:bottomSink .82s ease-in both; }
   .fog-title-screen.is-descending { overflow:hidden; }
-  .fog-lighthouse::after { content:"";position:absolute;left:50%;top:5px;width:min(62vw,650px);height:180px;transform:translateX(0);transform-origin:left top;background:linear-gradient(90deg,#ffc2a055,transparent 72%);clip-path:polygon(0 0,100% 35%,100% 70%,0 100%);filter:blur(8px);opacity:.45;animation:beaconSweep 5s ease-in-out infinite alternate; }
+  .fog-lighthouse::after { content:"";position:absolute;left:50%;top:5px;width:min(62vw,650px);height:180px;transform:translateX(0);transform-origin:left top;background:linear-gradient(90deg,#ff633d66,transparent 72%);clip-path:polygon(0 0,100% 35%,100% 70%,0 100%);filter:blur(8px);opacity:.45;animation:beaconSweep 5s ease-in-out infinite alternate; }
   .fog-water::after { content:"";position:absolute;inset:0;background:repeating-linear-gradient(175deg,transparent 0 14px,#b95a7044 15px 16px,transparent 17px 31px);animation:waterTravel 7s linear infinite; }
   .fog-title-art::after { content:"";position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#e6a1ae0b 48%,transparent 66%);transform:translateX(-100%);animation:sceneGlint 11s ease-in-out infinite; }
   .fog-gameplay.is-arriving { animation:gameplayRise .9s cubic-bezier(.18,.75,.2,1) both; }
