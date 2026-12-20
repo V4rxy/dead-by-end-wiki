@@ -1594,6 +1594,7 @@ body.pointer-active #sitePointerGlow{opacity:1}
 
 </style>
 
+  <meta name="site-build-version" content="__SITE_BUILD_VERSION__">
 </head>
 <body>
 
@@ -3632,6 +3633,39 @@ body.pointer-active #sitePointerGlow{opacity:1}
       blur = 0;
       root.style.setProperty('--scroll-motion-blur', '0px');
     }
+  });
+})();
+</script>
+
+
+<script>
+(() => {
+  const buildTag = document.querySelector('meta[name="site-build-version"]');
+  const pageVersion = buildTag?.content;
+  if (!pageVersion || pageVersion === '__SITE_BUILD_VERSION__') return;
+
+  let checking = false;
+  const checkForUpdate = async () => {
+    if (checking || document.visibilityState !== 'visible') return;
+    checking = true;
+    try {
+      const response = await fetch('/version.json?check=' + Date.now(), {
+        cache: 'no-store',
+        headers: { 'Cache-Control': 'no-cache' }
+      });
+      if (!response.ok) return;
+      const latest = await response.json();
+      if (latest.version && latest.version !== pageVersion) window.location.reload();
+    } catch (_) {
+      // Ignore temporary network failures.
+    } finally {
+      checking = false;
+    }
+  };
+
+  window.setInterval(checkForUpdate, 45000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkForUpdate();
   });
 })();
 </script>
