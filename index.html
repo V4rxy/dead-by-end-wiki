@@ -2013,7 +2013,7 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
   <a class="brand" href="#status" aria-label="Dead by End home"><img class="brand-fan-icon" id="brandFanIcon" alt=""><span>DEAD_BY_END</span></a>
   <nav aria-label="Main navigation">
     <a href="#status">Home</a>
-    <a href="#vod">VODs</a>
+    <a href="vod.html">VODs</a>
     <a href="#glossary">Dead-pedia</a>
     <a href="#tools">Tools</a>
     <a href="#history">Lore</a>
@@ -2062,23 +2062,7 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
   </section>
 
 
-  <section id="vod">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
-      <div><span class="eyebrow">STREAM ARCHIVE</span><h2 style="margin:4px 0 0">Past broadcasts &amp; VODs</h2></div>
-      <a class="btn alt" href="https://www.twitch.tv/dead_by_end/videos?filter=archives&amp;sort=time" target="_blank" rel="noopener">Browse all VODs ↗</a>
-    </div>
-    <div class="card" style="padding:clamp(16px,3vw,26px)">
-      <p style="color:var(--muted);margin:0 0 14px">Paste a Twitch VOD link or video ID to watch it here.</p>
-      <form id="vodForm" style="display:flex;gap:10px;flex-wrap:wrap">
-        <input id="vodInput" type="text" inputmode="url" autocomplete="off" placeholder="Twitch VOD URL or video ID" aria-label="Twitch VOD URL or video ID" style="flex:1 1 280px;min-width:0;padding:12px 14px">
-        <button class="btn" type="submit" style="margin:0">Load VOD</button>
-      </form>
-      <p id="vodStatus" role="status" style="color:var(--muted);font-size:12px;margin:10px 0 0">Choose a broadcast from the archive, then paste its link above.</p>
-      <div id="vodPlayer" class="stream-embed" hidden style="margin-top:18px">
-        <iframe id="vodFrame" title="Twitch VOD player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-      </div>
-    </div>
-  </section>
+
 
   <section id="tournaments">
     <h2>Tournament bracket</h2>
