@@ -2037,34 +2037,32 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 </style>
 
 <style id="adsense-side-rails">
-  #tools { position:relative !important; }
+  /* Keep both ad rails in dedicated grid columns so neither can drop below the Toolbox. */
   #tools .toolbox-ad-layout {
-    display:block !important;
+    display:grid !important;
+    grid-template-columns:160px minmax(0,1fr) 160px !important;
+    align-items:start !important;
+    column-gap:24px !important;
     width:100% !important;
     position:relative !important;
   }
   #tools .toolbox-ad-content {
-    display:block !important;
-    width:100% !important;
+    grid-column:2 !important;
+    grid-row:1 !important;
     min-width:0 !important;
+    width:100% !important;
   }
   #tools .toolbox-ad-layout > .toolbox-ad-rail {
     display:block !important;
-    position:absolute !important;
-    top:0 !important;
+    position:static !important;
+    grid-row:1 !important;
     width:160px !important;
     min-width:160px !important;
     min-height:600px;
     z-index:5;
   }
-  #tools .toolbox-ad-layout > .toolbox-ad-rail:first-child {
-    right:calc(100% + 24px) !important;
-    left:auto !important;
-  }
-  #tools .toolbox-ad-layout > .toolbox-ad-rail:last-child {
-    left:calc(100% + 24px) !important;
-    right:auto !important;
-  }
+  #tools .toolbox-ad-layout > .toolbox-ad-rail:first-child { grid-column:1 !important; }
+  #tools .toolbox-ad-layout > .toolbox-ad-rail:last-child { grid-column:3 !important; }
   #tools .toolbox-ad-inner { width:160px; }
   #tools .toolbox-ad-rail ins.adsbygoogle {
     display:inline-block;
@@ -2078,11 +2076,10 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
     line-height:1.45;
     text-align:center;
   }
-  @media (min-width:1700px) {
-    #tools .toolbox-ad-layout > .toolbox-ad-rail { position:sticky !important; }
-  }
   @media (max-width:1699px) {
+    #tools .toolbox-ad-layout { display:block !important; }
     #tools .toolbox-ad-layout > .toolbox-ad-rail { display:none !important; }
+    #tools .toolbox-ad-content { width:100% !important; }
   }
 </style>
 </head>
