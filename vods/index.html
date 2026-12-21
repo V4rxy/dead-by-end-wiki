@@ -2008,9 +2008,17 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 
 <style id="adsense-side-rails">
   .ad-rail {
-    display:none; position:fixed; top:112px; z-index:5;
-    width:160px; min-height:600px; overflow:hidden;
-    align-items:flex-start; justify-content:center;
+    display:none;
+    position:fixed !important;
+    top:50% !important;
+    transform:translateY(-50%);
+    z-index:999;
+    width:160px;
+    min-height:600px;
+    overflow:hidden;
+    align-items:center;
+    justify-content:center;
+    pointer-events:auto;
   }
   .ad-rail-left { left:calc(50% - 660px - 176px); }
   .ad-rail-right { right:calc(50% - 660px - 176px); }
@@ -2019,7 +2027,8 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
     .ad-rail { display:flex; }
   }
   @media (max-height:720px) and (min-width:1700px) {
-    .ad-rail { top:88px; transform:scale(.88); transform-origin:top center; }
+    .ad-rail { min-height:0; }
+    .ad-rail ins.adsbygoogle { height: min(600px, 78vh); }
   }
 </style>
 </head>
