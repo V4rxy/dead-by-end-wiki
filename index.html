@@ -2038,41 +2038,35 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 
 <style id="adsense-side-rails">
   #tools .toolbox-ad-layout {
-    display:grid !important;
-    grid-template-columns:160px minmax(0,1fr) 160px !important;
-    grid-template-rows:auto !important;
-    grid-template-areas:"left center right" !important;
-    column-gap:24px !important;
-    align-items:start !important;
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    align-items:flex-start !important;
+    justify-content:space-between !important;
+    gap:24px !important;
     width:100% !important;
     max-width:none !important;
     margin:0 !important;
   }
-  #tools .toolbox-ad-layout > :nth-child(1) {
-    grid-area:left !important;
-    grid-column:1 !important;
-    grid-row:1 !important;
-  }
-  #tools .toolbox-ad-layout > :nth-child(2) {
-    grid-area:center !important;
-    grid-column:2 !important;
-    grid-row:1 !important;
-    min-width:0 !important;
-  }
-  #tools .toolbox-ad-layout > :nth-child(3) {
-    grid-area:right !important;
-    grid-column:3 !important;
-    grid-row:1 !important;
-  }
-  #tools .toolbox-ad-rail {
+  #tools .toolbox-ad-layout > .toolbox-ad-rail {
+    display:block !important;
     position:sticky !important;
     top:100px !important;
-    display:flex !important;
+    flex:0 0 160px !important;
     width:160px !important;
     min-width:160px !important;
     min-height:600px;
-    justify-content:center;
-    align-items:flex-start;
+    align-self:flex-start !important;
+    float:none !important;
+    order:0 !important;
+  }
+  #tools .toolbox-ad-layout > .toolbox-ad-content {
+    display:block !important;
+    position:relative !important;
+    flex:1 1 0 !important;
+    width:auto !important;
+    min-width:0 !important;
+    order:0 !important;
   }
   #tools .toolbox-ad-inner { width:160px; }
   #tools .toolbox-ad-rail ins.adsbygoogle {
@@ -2089,7 +2083,7 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
   }
   @media (max-width:1450px) {
     #tools .toolbox-ad-layout { display:block !important; }
-    #tools .toolbox-ad-rail { display:none !important; }
+    #tools .toolbox-ad-layout > .toolbox-ad-rail { display:none !important; }
   }
 </style>
 </head>
