@@ -170,6 +170,54 @@ export default {
 
     if (request.method === "OPTIONS") return response({});
 
+    if (url.pathname === "/vods" && request.method === "GET") {
+      try {
+        const appToken = await getAppToken(env);
+        const headers = {
+          "Client-ID": env.TWITCH_CLIENT_ID,
+          Authorization: `Bearer ${appToken}`
+        };
+        const userResponse = await fetch(
+          "https://api.twitch.tv/helix/users?login=dead_by_end",
+          { headers }
+        );
+        if (!userResponse.ok) throw new Error("Could not look up the Twitch channel.");
+        const userData = await userResponse.json();
+        const broadcaster = userData.data?.[0];
+        if (!broadcaster?.id) return response({ error: "Twitch channel was not found." }, 404);
+
+        const params = new URLSearchParams({
+          user_id: broadcaster.id,
+          type: "archive",
+          sort: "time",
+          first: "20"
+        });
+        const cursor = url.searchParams.get("after");
+        if (cursor) params.set("after", cursor);
+        const videosResponse = await fetch(
+          `https://api.twitch.tv/helix/videos?${params.toString()}`,
+          { headers }
+        );
+        if (!videosResponse.ok) throw new Error("Twitch could not load the VOD archive.");
+        const videosData = await videosResponse.json();
+        return response({
+          success: true,
+          videos: (videosData.data || []).map(video => ({
+            id: video.id,
+            title: video.title,
+            createdAt: video.created_at,
+            duration: video.duration,
+            views: video.view_count,
+            thumbnail: video.thumbnail_url,
+            url: video.url
+          })),
+          cursor: videosData.pagination?.cursor || null
+        });
+      } catch (error) {
+        return response({ error: error.message || "Could not load the VOD archive." }, 502);
+      }
+    }
+
     if (url.pathname === "/clips/random" && request.method === "GET") {
       try {
         const appToken = await getAppToken(env);
