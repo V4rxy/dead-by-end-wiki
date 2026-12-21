@@ -2109,5 +2109,39 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 })();
 </script>
 
+
+<script id="mouse-particle-trail">
+(() => {
+  const supportsMouse = window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const prefersReduced = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!supportsMouse || prefersReduced) return;
+
+  const trail = document.createElement('div');
+  trail.id = 'entityCursorParticles';
+  trail.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(trail);
+  let lastX = 0, lastY = 0, lastTime = 0;
+
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    const now = performance.now();
+    const dx = event.clientX - lastX, dy = event.clientY - lastY;
+    if (now - lastTime < 24 || dx * dx + dy * dy < 16) return;
+    lastX = event.clientX; lastY = event.clientY; lastTime = now;
+
+    const particle = document.createElement('span');
+    particle.className = 'entity-cursor-particle';
+    particle.style.left = event.clientX + 'px';
+    particle.style.top = event.clientY + 'px';
+    particle.style.setProperty('--particle-drift-x', (Math.random() * 18 - 9) + 'px');
+    particle.style.setProperty('--particle-drift-y', (-8 - Math.random() * 15) + 'px');
+    trail.appendChild(particle);
+    particle.addEventListener('animationend', () => particle.remove(), {once:true});
+  }, {passive:true});
+})();
+</script>
+
 </body>
 </html>
