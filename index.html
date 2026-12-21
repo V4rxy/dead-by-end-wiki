@@ -2038,17 +2038,29 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 
 <style id="adsense-side-rails">
   #tools .toolbox-ad-layout {
-    display:grid;
-    grid-template-columns:160px minmax(0,1fr) 160px;
+    display:grid !important;
+    grid-template-columns:160px minmax(0,1fr) 160px !important;
+    grid-template-areas:"left content right";
     gap:24px;
-    align-items:start;
+    align-items:stretch;
+    width:100%;
+    position:relative;
+  }
+  #tools .toolbox-ad-layout > .toolbox-ad-rail:first-child {
+    grid-area:left;
+  }
+  #tools .toolbox-ad-layout > .toolbox-ad-content {
+    grid-area:content;
+    min-width:0;
+  }
+  #tools .toolbox-ad-layout > .toolbox-ad-rail:last-child {
+    grid-area:right;
   }
   #tools .toolbox-ad-rail {
-    position:sticky;
-    top:110px;
+    position:relative;
+    display:flex;
     width:160px;
     min-height:600px;
-    display:flex;
     justify-content:center;
     align-items:flex-start;
   }
@@ -2057,10 +2069,12 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
     width:160px;
     height:600px;
   }
-  #tools .toolbox-ad-content { min-width:0; }
+  @media (min-width:1700px) {
+    #tools .toolbox-ad-rail { position:sticky; top:100px; align-self:start; }
+  }
   @media (max-width:1699px) {
-    #tools .toolbox-ad-layout { grid-template-columns:minmax(0,1fr); }
-    #tools .toolbox-ad-rail { display:none; }
+    #tools .toolbox-ad-layout { display:block !important; }
+    #tools .toolbox-ad-rail { display:none !important; }
   }
 </style>
 </head>
