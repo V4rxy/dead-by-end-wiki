@@ -2035,6 +2035,23 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
   height: 100% !important;
 }
 </style>
+
+<style id="adsense-side-rails">
+  .ad-rail {
+    display:none; position:fixed; top:112px; z-index:5;
+    width:160px; min-height:600px; overflow:hidden;
+    align-items:flex-start; justify-content:center;
+  }
+  .ad-rail-left { left:calc(50% - 660px - 176px); }
+  .ad-rail-right { right:calc(50% - 660px - 176px); }
+  .ad-rail ins.adsbygoogle { display:inline-block; width:160px; height:600px; }
+  @media (min-width:1700px) {
+    .ad-rail { display:flex; }
+  }
+  @media (max-height:720px) and (min-width:1700px) {
+    .ad-rail { top:88px; transform:scale(.88); transform-origin:top center; }
+  }
+</style>
 </head>
 <body>
 <a class="tournament-back-button" href="#status" aria-label="Back to the main website"><span class="back-arrow" aria-hidden="true">←</span><span>BACK</span></a>
@@ -2050,6 +2067,14 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
     <a href="#tournaments">Tournament</a>
   </nav>
 </header>
+
+<aside class="ad-rail ad-rail-left" aria-label="Advertisement">
+  <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="REPLACE_WITH_LEFT_AD_SLOT_ID" data-ad-format="vertical" data-full-width-responsive="false"></ins>
+</aside>
+<aside class="ad-rail ad-rail-right" aria-label="Advertisement">
+  <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="REPLACE_WITH_RIGHT_AD_SLOT_ID" data-ad-format="vertical" data-full-width-responsive="false"></ins>
+</aside>
+
 
 <main>
 
@@ -4351,5 +4376,15 @@ button.active, .btn.active, .mini-game-tab.active, [aria-pressed="true"] {
 })();
 </script>
 
+
+<script id="adsense-side-rail-init">
+(() => {
+  document.querySelectorAll('.ad-rail ins.adsbygoogle').forEach(ad => {
+    if (!/^\d+$/.test(ad.dataset.adSlot || '')) return;
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+    catch (error) { console.warn('AdSense side ad could not initialize:', error); }
+  });
+})();
+</script>
 </body>
 </html>
