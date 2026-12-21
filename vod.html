@@ -2021,28 +2021,57 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 </header>
 <main style="max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) 22px 80px">
   <section id="vod" style="padding-top:12px">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
-      <div><span class="eyebrow">STREAM ARCHIVE</span><h2 style="margin:4px 0 0">Past broadcasts &amp; VODs</h2></div>
-      <a class="btn alt" href="https://www.twitch.tv/dead_by_end/videos?filter=archives&amp;sort=time" target="_blank" rel="noopener">Browse all VODs ↗</a>
-    </div>
-    <div class="card" style="padding:clamp(16px,3vw,26px)">
-      <p style="color:var(--muted);margin:0 0 14px">Paste a Twitch VOD link or video ID to watch it here.</p>
-      <form id="vodForm" style="display:flex;gap:10px;flex-wrap:wrap">
-        <input id="vodInput" type="text" inputmode="url" autocomplete="off" placeholder="Twitch VOD URL or video ID" aria-label="Twitch VOD URL or video ID" style="flex:1 1 280px;min-width:0;padding:12px 14px">
-        <button class="btn" type="submit" style="margin:0">Load VOD</button>
-      </form>
-      <p id="vodStatus" role="status" style="color:var(--muted);font-size:12px;margin:10px 0 0">Choose a broadcast from the archive, then paste its link above.</p>
-      <div id="vodPlayer" class="stream-embed" hidden style="margin-top:18px">
-        <iframe id="vodFrame" title="Twitch VOD player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-      </div>
-    </div>
-  </section>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+    <div><span class="eyebrow">STREAM ARCHIVE</span><h2 style="margin:4px 0 0">Past broadcasts &amp; VODs</h2></div>
+    <a class="btn alt" href="https://www.twitch.tv/dead_by_end/videos?filter=archives&amp;sort=time" target="_blank" rel="noopener">Open Twitch archive ↗</a>
+  </div>
+  <p id="vodStatus" role="status" style="color:var(--muted);font-size:13px;margin:0 0 16px">Loading dead_by_end’s past broadcasts…</p>
+  <div id="vodGrid" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px"></div>
+  <div style="display:flex;justify-content:center;margin-top:22px"><button id="vodLoadMore" class="btn alt" type="button" hidden>Load more VODs</button></div>
+  <div id="vodPlayer" class="stream-embed" hidden style="margin-top:24px"><iframe id="vodFrame" title="Twitch VOD player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+</section>
 </main>
 <script id="vod-section-handler">
 (() => {
- const form=document.getElementById('vodForm'), input=document.getElementById('vodInput'), frame=document.getElementById('vodFrame'), player=document.getElementById('vodPlayer'), status=document.getElementById('vodStatus');
- if(!form||!input||!frame||!player||!status)return;
- form.addEventListener('submit',event=>{event.preventDefault();const value=input.value.trim();const match=value.match(/(?:videos\/(\d+)|^(\d+)$)/i);const id=match&&(match[1]||match[2]);if(!id){status.textContent='Enter a valid Twitch VOD URL (twitch.tv/videos/...) or numeric video ID.';return;}frame.src='https://player.twitch.tv/?video='+encodeURIComponent(id)+'&parent=deadbyend.com&parent=v4rxy.github.io&autoplay=false';player.hidden=false;status.textContent='VOD loaded. Press play to watch.';});
+  const endpoint='https://dead-by-end-live-checker.kayxz0000.workers.dev/vods';
+  const grid=document.getElementById('vodGrid'), status=document.getElementById('vodStatus');
+  const more=document.getElementById('vodLoadMore'), player=document.getElementById('vodPlayer');
+  const frame=document.getElementById('vodFrame');
+  if(!grid||!status||!more||!player||!frame)return;
+  let cursor=null,busy=false;
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function play(id){
+    frame.src='https://player.twitch.tv/?video='+encodeURIComponent(id)+'&parent=deadbyend.com&parent=v4rxy.github.io&autoplay=false';
+    player.hidden=false;player.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function addVideo(v){
+    const card=document.createElement('article');card.className='card tool';
+    card.style.cssText='padding:12px;cursor:pointer';
+    const thumb=String(v.thumbnail||'').replace('%{width}','640').replace('%{height}','360');
+    const date=v.createdAt?new Date(v.createdAt).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
+    const dur=String(v.duration||'').replace(/h/g,'h ').replace(/m/g,'m ').replace(/s/g,'s').trim();
+    card.innerHTML='<img src="'+esc(thumb)+'" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#08090e">'+
+      '<div style="padding:12px 4px 4px"><h3 style="font-size:15px;line-height:1.35;margin:0 0 8px">'+esc(v.title||'Past broadcast')+'</h3>'+
+      '<p style="font-size:12px;color:var(--muted)">'+esc(date)+' · '+esc(Number(v.views||0).toLocaleString())+' views · '+esc(dur)+'</p>'+
+      '<span style="display:inline-block;margin-top:10px;color:#ff8a2a;font-size:12px;font-weight:800">▶ Watch VOD</span></div>';
+    card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Watch '+(v.title||'past broadcast'));
+    card.addEventListener('click',()=>play(v.id));
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(v.id);}});
+    grid.appendChild(card);
+  }
+  async function load(reset){
+    if(busy)return;busy=true;more.disabled=true;
+    if(reset){cursor=null;grid.innerHTML='';status.textContent='Loading dead_by_end’s past broadcasts…';}
+    try{
+      const res=await fetch(endpoint+(cursor?'?after='+encodeURIComponent(cursor):''));
+      const data=await res.json();
+      if(!res.ok||!data.success)throw new Error(data.error||'Could not load the VOD archive.');
+      (data.videos||[]).forEach(addVideo);cursor=data.cursor||null;more.hidden=!cursor;
+      status.textContent=grid.children.length?'Showing '+grid.children.length+' past broadcasts from dead_by_end.':'No past broadcasts are currently available.';
+    }catch(err){status.textContent=err.message+' You can still open the full Twitch archive.';more.hidden=true;}
+    finally{busy=false;more.disabled=false;}
+  }
+  more.addEventListener('click',()=>load(false));load(true);
 })();
 </script>
 </body>
