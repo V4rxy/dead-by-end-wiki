@@ -2005,6 +2005,23 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 }
 </style>
 
+
+<style id="adsense-side-rails">
+  .ad-rail {
+    display:none; position:fixed; top:112px; z-index:5;
+    width:160px; min-height:600px; overflow:hidden;
+    align-items:flex-start; justify-content:center;
+  }
+  .ad-rail-left { left:calc(50% - 660px - 176px); }
+  .ad-rail-right { right:calc(50% - 660px - 176px); }
+  .ad-rail ins.adsbygoogle { display:inline-block; width:160px; height:600px; }
+  @media (min-width:1700px) {
+    .ad-rail { display:flex; }
+  }
+  @media (max-height:720px) and (min-width:1700px) {
+    .ad-rail { top:88px; transform:scale(.88); transform-origin:top center; }
+  }
+</style>
 </head>
 <body>
 <header>
@@ -2019,6 +2036,14 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
     <a href="/#tournaments">Tournament</a>
   </nav>
 </header>
+
+<aside class="ad-rail ad-rail-left" aria-label="Advertisement">
+  <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="REPLACE_WITH_LEFT_AD_SLOT_ID" data-ad-format="vertical" data-full-width-responsive="false"></ins>
+</aside>
+<aside class="ad-rail ad-rail-right" aria-label="Advertisement">
+  <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="REPLACE_WITH_RIGHT_AD_SLOT_ID" data-ad-format="vertical" data-full-width-responsive="false"></ins>
+</aside>
+
 <main style="max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) 22px 80px">
   <section id="vod" style="padding-top:12px">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px">
@@ -2143,5 +2168,15 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 })();
 </script>
 
+
+<script id="adsense-side-rail-init">
+(() => {
+  document.querySelectorAll('.ad-rail ins.adsbygoogle').forEach(ad => {
+    if (!/^\d+$/.test(ad.dataset.adSlot || '')) return;
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+    catch (error) { console.warn('AdSense side ad could not initialize:', error); }
+  });
+})();
+</script>
 </body>
 </html>
