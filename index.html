@@ -1897,9 +1897,9 @@ hr { border-color:var(--line); }
 
   /* Toolbox layout: three utility cards first, featured clip player below. */
   #tools .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
-  #tools .grid > .card.tool:last-child { grid-column: 1 / -1; }
+  #tools .grid > .featured-random-clips { grid-column: 1 / -1; }
   #tools .clip-roulette-card { max-width: none; width: 100%; aspect-ratio: 16 / 9; }
-  @media (max-width: 760px) { #tools .grid { grid-template-columns: 1fr; } #tools .grid > .card.tool:last-child { grid-column: auto; } }
+  @media (max-width: 760px) { #tools .grid { grid-template-columns: 1fr; } #tools .grid > .featured-random-clips { grid-column: auto; } }
 </style>
 
   <meta name="site-build-version" content="__SITE_BUILD_VERSION__">
@@ -2157,7 +2157,7 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
   <section id="tools">
     <h2>The toolbox</h2>
     <div class="grid">
-<div class="card tool">
+      <div class="card tool">
         <h3>Fan pictures</h3>
         <p>Send fan art, edits, memes or short videos for review before they appear here.</p>
         <form id="fanUploadForm">
@@ -2166,35 +2166,34 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
         </form>
         <p id="uploadMessage" role="status" style="margin-top:10px"></p>
       </div>
-<div class="card tool">
+      <div class="card tool">
         <h3>Coin flip</h3>
         <p>Killer or survivor? Let the coin decide.</p>
         <button class="btn" id="flipBtn" type="button">Flip</button>
         <p id="flipResult" style="margin-top:10px;color:var(--text);font-weight:700"></p>
       </div>
-<div class="card tool">
+      <div class="card tool">
         <h3>Chat number counter</h3>
         <p>Anyone can click to post the next number in dead_by_end's Twitch chat.</p>
         <button class="btn" id="spamBtn" type="button">Send next number</button>
         <p id="spamCount" style="margin-top:10px;color:var(--text);font-weight:700">Loading count…</p>
         <p id="chatBotStatus" role="status" style="color:var(--muted);margin:6px 0 0">Ready.</p>
       </div>
-    <div class="card tool" style="margin-top:16px">
-      <h3>Random dead_by_end clips</h3>
-      <p>Get a random clip.</p>
-      <button class="btn" id="randomClipBtn" type="button">Get random clip</button>
-      <p id="randomClipStatus" role="status" style="margin-top:10px;color:var(--muted)">Press the button to load a random clip.</p>
-      <div id="randomClipPlayer" style="display:none">
-        <div class="clip-roulette-card">
-          <iframe id="randomClipFrame" title="Random dead_by_end Twitch clip" width="100%" height="100%" frameborder="0" allowfullscreen scrolling="no" style="display:none"></iframe>
-          <video id="randomClipVideo" title="dead_by_end featured clip" controls playsinline preload="metadata" width="100%" height="100%" style="display:none"></video>
+      <div class="card tool featured-random-clips">
+        <h3>Random dead_by_end clips</h3>
+        <p>Get a random clip.</p>
+        <button class="btn" id="randomClipBtn" type="button">Get random clip</button>
+        <p id="randomClipStatus" role="status" style="margin-top:10px;color:var(--muted)">Press the button to load a random clip.</p>
+        <div id="randomClipPlayer" style="display:none">
+          <div class="clip-roulette-card">
+            <iframe id="randomClipFrame" title="Random dead_by_end Twitch clip" width="100%" height="100%" frameborder="0" allowfullscreen scrolling="no" style="display:none"></iframe>
+            <video id="randomClipVideo" title="dead_by_end featured clip" controls playsinline preload="metadata" width="100%" height="100%" style="display:none"></video>
+          </div>
+          <p id="randomClipTitle" style="color:var(--text);font-weight:700;margin:8px 0 0"></p>
         </div>
-        <p id="randomClipTitle" style="color:var(--text);font-weight:700;margin:8px 0 0"></p>
       </div>
-    </
     </div>
   </section>
-
 
   <section id="mini-games">
     <a class="mini-games-home-button" href="#status" aria-label="Back to main site"><span aria-hidden="true">←</span> BACK</a>
