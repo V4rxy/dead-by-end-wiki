@@ -2037,27 +2037,30 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 </style>
 
 <style id="adsense-side-rails">
-  .ad-rail {
-    display:none;
-    position:fixed !important;
-    top:112px !important;
-    transform:none !important;
-    z-index:999;
+  #tools .toolbox-ad-layout {
+    display:grid;
+    grid-template-columns:160px minmax(0,1fr) 160px;
+    gap:24px;
+    align-items:start;
+  }
+  #tools .toolbox-ad-rail {
+    position:sticky;
+    top:110px;
     width:160px;
     min-height:600px;
-    overflow:hidden;
-    align-items:flex-start;
+    display:flex;
     justify-content:center;
+    align-items:flex-start;
   }
-  .ad-rail-left { left:calc(50% - 660px - 176px); }
-  .ad-rail-right { right:calc(50% - 660px - 176px); }
-  .ad-rail ins.adsbygoogle { display:inline-block; width:160px; height:600px; }
-  @media (min-width:1700px) {
-    .ad-rail { display:flex; }
+  #tools .toolbox-ad-rail ins.adsbygoogle {
+    display:inline-block;
+    width:160px;
+    height:600px;
   }
-  @media (max-height:720px) and (min-width:1700px) {
-    .ad-rail { top:88px !important; }
-    .ad-rail ins.adsbygoogle { height:min(600px, 78vh); }
+  #tools .toolbox-ad-content { min-width:0; }
+  @media (max-width:1699px) {
+    #tools .toolbox-ad-layout { grid-template-columns:minmax(0,1fr); }
+    #tools .toolbox-ad-rail { display:none; }
   }
 </style>
 </head>
@@ -2075,14 +2078,6 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
     <a href="#tournaments">Tournament</a>
   </nav>
 </header>
-
-<aside class="ad-rail ad-rail-left" aria-label="Advertisement">
-  <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="3135984436" data-ad-format="vertical" data-full-width-responsive="false"></ins>
-</aside>
-<aside class="ad-rail ad-rail-right" aria-label="Advertisement">
-  <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="3135984436" data-ad-format="vertical" data-full-width-responsive="false"></ins>
-</aside>
-
 
 <main>
 
@@ -2188,8 +2183,13 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
   </section>
 
   <section id="tools">
-    <h2>The toolbox</h2>
-    <div class="grid">
+    <div class="toolbox-ad-layout">
+      <aside class="toolbox-ad-rail" aria-label="Advertisement">
+        <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="3135984436" data-ad-format="vertical" data-full-width-responsive="false"></ins>
+      </aside>
+      <div class="toolbox-ad-content">
+        <h2>The toolbox</h2>
+        <div class="grid">
       <div class="card tool">
         <h3>Fan pictures</h3>
         <p>Send fan art, edits, memes or short videos for review before they appear here.</p>
@@ -2224,7 +2224,11 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
           </div>
           <p id="randomClipTitle" style="color:var(--text);font-weight:700;margin:8px 0 0"></p>
         </div>
+        </div>
       </div>
+      <aside class="toolbox-ad-rail" aria-label="Advertisement">
+        <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="3135984436" data-ad-format="vertical" data-full-width-responsive="false"></ins>
+      </aside>
     </div>
   </section>
 
@@ -4387,7 +4391,7 @@ button.active, .btn.active, .mini-game-tab.active, [aria-pressed="true"] {
 
 <script id="adsense-side-rail-init">
 (() => {
-  document.querySelectorAll('.ad-rail ins.adsbygoogle').forEach(ad => {
+  document.querySelectorAll('#tools .toolbox-ad-rail ins.adsbygoogle').forEach(ad => {
     if (!/^\d+$/.test(ad.dataset.adSlot || '')) return;
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
     catch (error) { console.warn('AdSense side ad could not initialize:', error); }
