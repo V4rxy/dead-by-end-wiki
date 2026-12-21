@@ -2074,5 +2074,40 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
   more.addEventListener('click',()=>load(false));load(true);
 })();
 </script>
+
+<script id="random-brand-logo">
+(async () => {
+  try {
+    const res = await fetch('https://dead-by-end-live-checker.kayxz0000.workers.dev/gallery', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const pictures = (data.pictures || []).filter(pic =>
+      pic && pic.type !== 'video' && typeof pic.url === 'string' && /^https:\/\//i.test(pic.url)
+    );
+    if (!pictures.length) return;
+    const selected = pictures[Math.floor(Math.random() * pictures.length)];
+    const brand = document.querySelector('.brand');
+    const brandImage = document.getElementById('brandFanIcon');
+    if (brand && brandImage) {
+      brandImage.src = selected.url;
+      brandImage.addEventListener('error', () => {
+        brand.classList.remove('has-fan-icon');
+        brandImage.removeAttribute('src');
+      }, { once: true });
+      brand.classList.add('has-fan-icon');
+    }
+    let icon = document.querySelector('link[rel~="icon"]');
+    if (!icon) {
+      icon = document.createElement('link');
+      icon.rel = 'icon';
+      document.head.appendChild(icon);
+    }
+    icon.href = selected.url;
+  } catch (error) {
+    console.warn('Could not load the random community logo:', error);
+  }
+})();
+</script>
+
 </body>
 </html>
