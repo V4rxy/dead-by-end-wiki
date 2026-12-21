@@ -2010,15 +2010,14 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
   .ad-rail {
     display:none;
     position:fixed !important;
-    top:50% !important;
-    transform:translateY(-50%);
+    top:112px !important;
+    transform:none !important;
     z-index:999;
     width:160px;
     min-height:600px;
     overflow:hidden;
-    align-items:center;
+    align-items:flex-start;
     justify-content:center;
-    pointer-events:auto;
   }
   .ad-rail-left { left:calc(50% - 660px - 176px); }
   .ad-rail-right { right:calc(50% - 660px - 176px); }
@@ -2027,8 +2026,8 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
     .ad-rail { display:flex; }
   }
   @media (max-height:720px) and (min-width:1700px) {
-    .ad-rail { min-height:0; }
-    .ad-rail ins.adsbygoogle { height: min(600px, 78vh); }
+    .ad-rail { top:88px !important; }
+    .ad-rail ins.adsbygoogle { height:min(600px, 78vh); }
   }
 </style>
 </head>
