@@ -2037,32 +2037,27 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 </style>
 
 <style id="adsense-side-rails">
-  /* Keep both ad rails in dedicated grid columns so neither can drop below the Toolbox. */
   #tools .toolbox-ad-layout {
     display:grid !important;
-    grid-template-columns:160px minmax(0,1fr) 160px !important;
+    grid-template-columns:160px minmax(0,1fr) !important;
     align-items:start !important;
     column-gap:24px !important;
-    width:100% !important;
-    position:relative !important;
-  }
-  #tools .toolbox-ad-content {
-    grid-column:2 !important;
-    grid-row:1 !important;
-    min-width:0 !important;
     width:100% !important;
   }
   #tools .toolbox-ad-layout > .toolbox-ad-rail {
     display:block !important;
     position:static !important;
+    grid-column:1 !important;
     grid-row:1 !important;
     width:160px !important;
     min-width:160px !important;
-    min-height:600px;
-    z-index:5;
   }
-  #tools .toolbox-ad-layout > .toolbox-ad-rail:first-child { grid-column:1 !important; }
-  #tools .toolbox-ad-layout > .toolbox-ad-rail:last-child { grid-column:3 !important; }
+  #tools .toolbox-ad-content {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
   #tools .toolbox-ad-inner { width:160px; }
   #tools .toolbox-ad-rail ins.adsbygoogle {
     display:inline-block;
@@ -2248,12 +2243,6 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
         </div>
         </div>
       </div>
-      <aside class="toolbox-ad-rail" aria-label="Advertisement">
-        <div class="toolbox-ad-inner">
-          <p class="ad-support-note">Ads help me keep the site online.</p>
-          <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="3135984436" data-ad-format="vertical" data-full-width-responsive="false"></ins>
-        </div>
-      </aside>
     </div>
   </section>
 
