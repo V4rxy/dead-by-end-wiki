@@ -14,7 +14,7 @@ function api(data, status = 200) {
       "Access-Control-Allow-Origin": SITE,
       "Access-Control-Allow-Credentials": "true",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
+      "Access-Control-Allow-Headers": "Content-Type, Authorization"
     }
   });
 }
@@ -107,7 +107,6 @@ export async function handleDiscordBotRequest(request, env) {
       response_type: "code",
       scope: "identify guilds",
       state,
-      prompt: "none"
     });
     return Response.redirect("https://discord.com/oauth2/authorize?" + params.toString(), 302);
   }
