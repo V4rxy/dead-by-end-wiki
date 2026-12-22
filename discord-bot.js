@@ -77,7 +77,7 @@ async function adminChannels(session, env) {
 async function readSettings(env) {
   const object = await env.FAN_PICS.get(SETTINGS_KEY);
   return object ? await object.json() : {
-    enabled: true, channelId: "", channelIds: [], everyone: true, showGame: true, showViewers: true
+    enabled: true, channelId: "", channelIds: [], everyone: true, showGame: true, showViewers: true, offlineAlerts: false
   };
 }
 
@@ -207,7 +207,8 @@ export async function handleDiscordBotRequest(request, env) {
       channelIds,
       everyone: data.everyone === true,
       showGame: data.showGame === true,
-      showViewers: data.showViewers === true
+      showViewers: data.showViewers === true,
+      offlineAlerts: data.offlineAlerts === true
     };
     await env.FAN_PICS.put(SETTINGS_KEY, JSON.stringify(settings));
     return api({ success: true, settings });
@@ -229,22 +230,25 @@ export async function handleDiscordBotRequest(request, env) {
 
   if (url.pathname === "/discord/bot/test" && request.method === "POST") {
     const settings = await readSettings(env);
-    if (!settings.channelId) return api({ error: "Select and save a Discord channel first." }, 400);
-    try {
-      await sendDiscordMessage(
+    const destinations = Array.isArray(settings.channelIds) && settings.channelIds.length
+      ? settings.channelIds
+      : [settings.channelId].filter(Boolean);
+    if (!destinations.length) return api({ error: "Select and save a Discord channel first." }, 400);
+    const results = await Promise.allSettled(destinations.map(channelId =>
+      sendDiscordMessage(
         env,
-        settings.channelId,
-        (settings.everyone ? "@everyone " : "") + "🧪 **DEADBYBOT test alert** — your notification channel is connected.",
+        channelId,
+        (settings.everyone ? "@everyone " : "") + "🧪 **DEADBYBOT test alert** — this channel is connected.",
         {
           title: "DEADBYBOT · TEST",
-          description: "[Open DEADBYEND on Twitch](https://www.twitch.tv/dead_by_end)",
+          description: "This channel is ready for stream notifications. [Open the Twitch channel](https://www.twitch.tv/dead_by_end)",
           color: 16734269
         }
-      );
-      return api({ success: true, message: "Test notification sent." });
-    } catch (error) {
-      return api({ error: error.message || "Could not send the test notification." }, 502);
-    }
+      )
+    ));
+    const sent = results.filter(result => result.status === "fulfilled").length;
+    if (!sent) return api({ error: results[0]?.reason?.message || "Could not send the test notification." }, 502);
+    return api({ success: true, message: "Test alert sent to " + sent + " of " + destinations.length + " channel(s)." });
   }
 
   return api({ error: "Not found." }, 404);
@@ -280,8 +284,27 @@ export async function runDiscordBotCron(env) {
     const savedObject = await env.FAN_PICS.get(STREAM_KEY);
     const saved = savedObject ? await savedObject.json() : { streamId: null };
 
+    const destinations = Array.isArray(settings.channelIds) && settings.channelIds.length
+      ? settings.channelIds
+      : [settings.channelId].filter(Boolean);
+
     if (!stream) {
-      if (saved.streamId) await env.FAN_PICS.put(STREAM_KEY, JSON.stringify({ streamId: null }));
+      if (saved.streamId) {
+        if (settings.offlineAlerts) {
+          await Promise.allSettled(destinations.map(channelId => sendDiscordMessage(
+            env,
+            channelId,
+            "⚫ **DEADBYEND has ended the stream.** Thanks for watching!",
+            {
+              title: "STREAM ENDED",
+              description: "The live stream has ended. Check back for the next one: [twitch.tv/dead_by_end](https://www.twitch.tv/dead_by_end)",
+              color: 7829367,
+              footer: { text: "DEADBYBOT · Stream status" }
+            }
+          )));
+        }
+        await env.FAN_PICS.put(STREAM_KEY, JSON.stringify({ streamId: null }));
+      }
       return;
     }
     if (saved.streamId === stream.id) return;
@@ -290,7 +313,6 @@ export async function runDiscordBotCron(env) {
     if (settings.showGame) lines.push("🎮 **Playing:** " + (stream.game_name || "Just Chatting"));
     if (settings.showViewers) lines.push("👀 **Viewers:** " + (stream.viewer_count ?? 0));
     lines.push("[▶ WATCH THE STREAM](https://www.twitch.tv/dead_by_end)");
-    const destinations = Array.isArray(settings.channelIds) && settings.channelIds.length ? settings.channelIds : [settings.channelId];
     await Promise.all(destinations.filter(Boolean).map(channelId => sendDiscordMessage(
       env,
       channelId,
@@ -303,7 +325,7 @@ export async function runDiscordBotCron(env) {
         footer: { text: "Automatic Twitch live notification · DEADBYBOT" }
       }
     )));
-    await env.FAN_PICS.put(STREAM_KEY, JSON.stringify({ streamId: stream.id }));
+    await env.FAN_PICS.put(STREAM_KEY, JSON.stringify({ streamId: stream.id, title: stream.title || "Live stream" }));
   } catch (error) {
     console.error("DEADBYBOT scheduled check failed:", error);
   }
