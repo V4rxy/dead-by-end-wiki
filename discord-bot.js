@@ -105,7 +105,8 @@ export async function handleDiscordBotRequest(request, env) {
       client_id: env.DISCORD_CLIENT_ID || CLIENT_ID,
       redirect_uri: redirectUri,
       response_type: "code",
-      scope: "identify guilds",
+      scope: "identify guilds bot applications.commands",
+      permissions: "19456",
       state,
     });
     return Response.redirect("https://discord.com/oauth2/authorize?" + params.toString(), 302);
