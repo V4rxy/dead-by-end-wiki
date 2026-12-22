@@ -26,7 +26,8 @@ function cookieValue(request) {
 }
 
 async function getSession(request, env) {
-  const id = cookieValue(request);
+  const auth = request.headers.get("Authorization") || "";
+  const id = auth.startsWith("Bearer ") ? auth.slice(7).trim() : cookieValue(request);
   if (!id || !/^[a-f0-9-]{36}$/i.test(id)) return null;
   const object = await env.FAN_PICS.get("deadbybot/sessions/" + id);
   if (!object) return null;
@@ -154,21 +155,16 @@ export async function handleDiscordBotRequest(request, env) {
       const channels = await adminChannels(session, env);
       if (!channels.length) return Response.redirect(SITE + "/discord/bot/?login=no-admin-server", 302);
       await env.FAN_PICS.put("deadbybot/sessions/" + sessionId, JSON.stringify(session));
-      return new Response(null, {
-        status: 302,
-        headers: {
-          Location: SITE + "/discord/bot/",
-          "Set-Cookie": COOKIE + "=" + sessionId + "; Path=/discord/bot; Max-Age=3600; HttpOnly; Secure; SameSite=None"
-        }
-      });
+      return Response.redirect(SITE + "/discord/bot/#session=" + encodeURIComponent(sessionId), 302);
     } catch (error) {
       return Response.redirect(SITE + "/discord/bot/?login=failed", 302);
     }
   }
 
   if (url.pathname === "/discord/bot/logout" && request.method === "POST") {
-    const id = cookieValue(request);
-    if (id) await env.FAN_PICS.delete("deadbybot/sessions/" + id);
+    const auth = request.headers.get("Authorization") || "";
+    const id = auth.startsWith("Bearer ") ? auth.slice(7).trim() : cookieValue(request);
+    if (id && /^[a-f0-9-]{36}$/i.test(id)) await env.FAN_PICS.delete("deadbybot/sessions/" + id);
     return new Response(JSON.stringify({ success: true }), {
       headers: {
         "Content-Type": "application/json",
