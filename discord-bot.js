@@ -53,11 +53,15 @@ async function discordRequest(path, token, method = "GET", body) {
   return data;
 }
 
-async function adminChannels(session, env) {
+async function adminGuilds(session) {
   const guilds = await discordRequest("/users/@me/guilds", session.accessToken);
-  const manageable = (guilds || []).filter(guild =>
+  return (guilds || []).filter(guild =>
     guild.owner || ((BigInt(guild.permissions || "0") & (0x20n | 0x8n)) !== 0n)
   );
+}
+
+async function adminChannels(session, env) {
+  const manageable = await adminGuilds(session);
   const channels = [];
   for (const guild of manageable) {
     try {
@@ -212,6 +216,86 @@ export async function handleDiscordBotRequest(request, env) {
     };
     await env.FAN_PICS.put(SETTINGS_KEY, JSON.stringify(settings));
     return api({ success: true, settings });
+  }
+
+  if (url.pathname === "/discord/bot/server-data" && request.method === "GET") {
+    const guildId = url.searchParams.get("guildId") || "";
+    const guilds = await adminGuilds(session);
+    if (!guilds.some(guild => guild.id === guildId)) return api({ error: "You do not have Manage Server access to this server." }, 403);
+    try {
+      const roles = await discordRequest("/guilds/" + guildId + "/roles", "Bot " + env.DISCORD_BOT_TOKEN);
+      const channels = await discordRequest("/guilds/" + guildId + "/channels", "Bot " + env.DISCORD_BOT_TOKEN);
+      return api({
+        roles: (roles || []).filter(role => !role.managed && role.name !== "@everyone").map(role => ({ id: role.id, name: role.name, color: role.color, position: role.position })),
+        categories: (channels || []).filter(channel => channel.type === 4).map(channel => ({ id: channel.id, name: channel.name }))
+      });
+    } catch (error) {
+      return api({ error: error.message || "Could not load server roles and channels." }, 502);
+    }
+  }
+
+  if (url.pathname === "/discord/bot/role" && request.method === "POST") {
+    let data;
+    try { data = await request.json(); } catch { return api({ error: "Invalid role details." }, 400); }
+    const guildId = String(data.guildId || "");
+    const name = String(data.name || "").trim();
+    if (!/^[0-9]{17,20}$/.test(guildId) || name.length < 2 || name.length > 100) return api({ error: "Enter a valid server and a role name between 2 and 100 characters." }, 400);
+    const guilds = await adminGuilds(session);
+    if (!guilds.some(guild => guild.id === guildId)) return api({ error: "You do not have Manage Server access to this server." }, 403);
+    const hex = String(data.color || "").replace(/^#/, "");
+    const color = /^[0-9a-f]{6}$/i.test(hex) ? parseInt(hex, 16) : 0;
+    try {
+      const role = await discordRequest("/guilds/" + guildId + "/roles", "Bot " + env.DISCORD_BOT_TOKEN, "POST", {
+        name, color, hoist: data.hoist === true, mentionable: data.mentionable === true, permissions: "0"
+      });
+      return api({ success: true, role: { id: role.id, name: role.name }, message: "Created role @" + role.name + "." });
+    } catch (error) {
+      return api({ error: error.message || "Could not create the role." }, 502);
+    }
+  }
+
+  if (url.pathname === "/discord/bot/role/assign" && request.method === "POST") {
+    let data;
+    try { data = await request.json(); } catch { return api({ error: "Invalid role assignment." }, 400); }
+    const guildId = String(data.guildId || ""), userId = String(data.userId || ""), roleId = String(data.roleId || "");
+    if (!/^[0-9]{17,20}$/.test(guildId) || !/^[0-9]{17,20}$/.test(userId) || !/^[0-9]{17,20}$/.test(roleId)) return api({ error: "Enter valid server, member and role IDs." }, 400);
+    const guilds = await adminGuilds(session);
+    if (!guilds.some(guild => guild.id === guildId)) return api({ error: "You do not have Manage Server access to this server." }, 403);
+    try {
+      const roles = await discordRequest("/guilds/" + guildId + "/roles", "Bot " + env.DISCORD_BOT_TOKEN);
+      if (!(roles || []).some(role => role.id === roleId && !role.managed && role.name !== "@everyone")) return api({ error: "That role does not belong to this server or cannot be assigned." }, 400);
+      const method = data.add === false ? "DELETE" : "PUT";
+      await discordRequest("/guilds/" + guildId + "/members/" + userId + "/roles/" + roleId, "Bot " + env.DISCORD_BOT_TOKEN, method);
+      return api({ success: true, message: (data.add === false ? "Removed" : "Assigned") + " the role successfully." });
+    } catch (error) {
+      return api({ error: error.message || "Could not update the member's role." }, 502);
+    }
+  }
+
+  if (url.pathname === "/discord/bot/channel" && request.method === "POST") {
+    let data;
+    try { data = await request.json(); } catch { return api({ error: "Invalid channel details." }, 400); }
+    const guildId = String(data.guildId || ""), name = String(data.name || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+    const types = { text: 0, voice: 2, category: 4 };
+    const type = types[String(data.type || "text")];
+    if (!/^[0-9]{17,20}$/.test(guildId) || !name || name.length > 100 || type === undefined) return api({ error: "Enter a valid channel name and type." }, 400);
+    const guilds = await adminGuilds(session);
+    if (!guilds.some(guild => guild.id === guildId)) return api({ error: "You do not have Manage Server access to this server." }, 403);
+    const topic = String(data.topic || "").trim().slice(0, 1024);
+    const parentId = String(data.parentId || "");
+    try {
+      if (parentId) {
+        const existing = await discordRequest("/guilds/" + guildId + "/channels", "Bot " + env.DISCORD_BOT_TOKEN);
+        if (!(existing || []).some(channel => channel.id === parentId && channel.type === 4)) return api({ error: "Choose a category from this server." }, 400);
+      }
+      const payload = { name, type };
+      if (type === 0 && topic) payload.topic = topic;
+      if (parentId && type !== 4) payload.parent_id = parentId;
+      const channel = await discordRequest("/guilds/" + guildId + "/channels", "Bot " + env.DISCORD_BOT_TOKEN, "POST", payload);
+      return api({ success: true, message: "Created #" + channel.name + ".", channel: { id: channel.id, name: channel.name } });
+    } catch (error) {
+      return api({ error: error.message || "Could not create the channel." }, 502);
+    }
   }
 
   if (url.pathname === "/discord/bot/message" && request.method === "POST") {
