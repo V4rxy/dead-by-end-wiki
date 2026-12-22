@@ -56,12 +56,12 @@ async function discordRequest(path, token, method = "GET", body) {
 async function adminChannels(session, env) {
   const guilds = await discordRequest("/users/@me/guilds", session.accessToken);
   const manageable = (guilds || []).filter(guild =>
-    guild.owner || ((BigInt(guild.permissions || "0") & 0x20n) === 0x20n)
+    guild.owner || ((BigInt(guild.permissions || "0") & (0x20n | 0x8n)) !== 0n)
   );
   const channels = [];
   for (const guild of manageable) {
     try {
-      const list = await discordRequest("/guilds/" + guild.id + "/channels", env.DISCORD_BOT_TOKEN);
+      const list = await discordRequest("/guilds/" + guild.id + "/channels", "Bot " + env.DISCORD_BOT_TOKEN);
       for (const channel of list || []) {
         if (channel.type === 0 || channel.type === 5) {
           channels.push({ id: channel.id, name: channel.name, guild: guild.name, guildId: guild.id });
@@ -82,7 +82,7 @@ async function readSettings(env) {
 }
 
 async function sendDiscordMessage(env, channelId, content, embed) {
-  return discordRequest("/channels/" + channelId + "/messages", env.DISCORD_BOT_TOKEN, "POST", {
+  return discordRequest("/channels/" + channelId + "/messages", "Bot " + env.DISCORD_BOT_TOKEN, "POST", {
     content,
     embeds: [embed],
     allowed_mentions: { parse: content.includes("@everyone") ? ["everyone"] : [] }
