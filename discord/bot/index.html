@@ -44,6 +44,40 @@ button{border:0;border-radius:11px;padding:13px 17px;background:linear-gradient(
 <div class="btn-row"><button id="saveBtn" class="primary">SAVE SETTINGS</button><button id="testBtn" class="secondary">SEND TEST</button></div><p id="feedback" class="msg"></p>
 </div>
 <div class="card compose"><div class="section-head"><h2>Custom message</h2><span class="eyebrow">MANUAL SEND</span></div><label for="customMessage">Message content</label><textarea id="customMessage" class="field" maxlength="2000" placeholder="Write an announcement for your Discord channels…"></textarea><div class="compose-foot"><span class="counter" id="messageCount">0 / 2000</span><button id="sendMessageBtn" class="primary">SEND MESSAGE ↗</button></div><p class="hint">Sends your message to every channel in your destination list. Mentions are disabled by default so a custom message cannot accidentally ping everyone.</p><p id="messageFeedback" class="msg"></p></div>
+<div class="card wide" id="serverManager">
+<div class="section-head"><h2>Server management</h2><span class="eyebrow">ROLES · CHANNELS</span></div>
+<p class="muted">Create server roles and channels, then assign or remove roles from members. Select a server you manage below.</p>
+<label for="manageGuild">Server</label><select id="manageGuild"><option value="">Choose a server…</option></select>
+<div class="grid" style="margin-top:18px">
+<div class="card" style="padding:18px;background:#10131b">
+<h2>Create a role</h2>
+<label for="newRoleName">Role name</label><input id="newRoleName" class="field" maxlength="100" placeholder="e.g. VIP">
+<label for="newRoleColor">Role color</label><input id="newRoleColor" type="color" value="#ff573d" style="width:100%;height:45px;background:#0b0d13;border:1px solid #343a49;border-radius:11px;padding:5px">
+<div class="switchrow"><div><b>Display separately</b><small>Show members with this role separately.</small></div><input id="roleHoist" type="checkbox"></div>
+<div class="switchrow"><div><b>Allow role mentions</b><small>Let members mention this role if they have permission.</small></div><input id="roleMentionable" type="checkbox"></div>
+<div class="btn-row"><button id="createRoleBtn">CREATE ROLE</button></div><p class="msg" id="roleFeedback"></p>
+</div>
+<div class="card" style="padding:18px;background:#10131b">
+<h2>Create a channel</h2>
+<label for="newChannelName">Channel name</label><input id="newChannelName" class="field" maxlength="100" placeholder="e.g. announcements">
+<label for="newChannelType">Channel type</label><select id="newChannelType"><option value="text">Text channel</option><option value="voice">Voice channel</option><option value="category">Category</option></select>
+<label for="newChannelCategory">Place inside category</label><select id="newChannelCategory"><option value="">No category</option></select>
+<label for="newChannelTopic">Topic (text channels)</label><input id="newChannelTopic" class="field" maxlength="1024" placeholder="What this channel is for…">
+<div class="btn-row"><button id="createChannelBtn">CREATE CHANNEL</button></div><p class="msg" id="channelFeedback"></p>
+</div>
+<div class="card" style="padding:18px;background:#10131b">
+<h2>Give or remove a role</h2>
+<label for="memberId">Member user ID</label><input id="memberId" class="field" inputmode="numeric" placeholder="Discord user ID">
+<label for="memberRole">Role</label><select id="memberRole"><option value="">Choose a role…</option></select>
+<div class="btn-row"><button id="giveRoleBtn">GIVE ROLE</button><button id="removeRoleBtn" class="secondary">REMOVE ROLE</button></div>
+<p class="hint">Use the member's Discord ID (Developer Mode → right-click member → Copy User ID).</p><p class="msg" id="assignFeedback"></p>
+</div>
+<div class="card" style="padding:18px;background:#10131b">
+<h2>Available roles</h2><div id="roleList" class="channel-list"><span class="hint">Choose a server to load its roles.</span></div>
+<p class="hint">The bot needs Manage Roles / Manage Channels permission. Its highest role must be above any role it assigns.</p>
+</div>
+</div>
+</div>
 <div class="card"><h2>How it works</h2><p class="muted">When DEADBYEND starts a new Twitch stream, DEADBYBOT posts one alert in your selected channel. It won't repeat the same stream notification. The alert includes the stream title, Twitch link, and the details you enable here.</p><p class="muted">Keep the Cloudflare Worker deployed with its scheduled trigger enabled for automatic alerts.</p><button id="logoutBtn" class="secondary">SIGN OUT</button></div>
 </div></section>
 </main>
@@ -85,8 +119,20 @@ function renderChannels(){const picker=$("channelPicker");picker.innerHTML='<opt
 async function call(path,options={}){const session=localStorage.getItem("deadbybot_session")||"";const r=await fetch(API+path,{...options,credentials:"omit",headers:{"Content-Type":"application/json",...(session?{"Authorization":"Bearer "+session}:{}),...(options.headers||{})}});const d=await r.json().catch(()=>({error:"Unexpected server response."}));if(!r.ok)throw new Error(d.error||"Request failed.");return d}
 function showLogin(message){$("login").classList.remove("hidden");$("dashboard").classList.add("hidden");if(message)$("loginMsg").textContent=message}
 function showDashboard(){$("login").classList.add("hidden");$("dashboard").classList.remove("hidden")}
-async function load(){try{const d=await call("/discord/bot/state");showDashboard();$("dot").classList.add("on");$("statusText").textContent="Connected · notifications service ready";$("userLine").textContent="Signed in as "+d.user;availableChannels=d.channels||[];selectedChannels=Array.isArray(d.settings.channelIds)&&d.settings.channelIds.length?d.settings.channelIds:(d.settings.channelId?[d.settings.channelId]:[]);renderChannels();$("enabled").checked=!!d.settings.enabled;$("everyone").checked=!!d.settings.everyone;$("showGame").checked=!!d.settings.showGame;$("showViewers").checked=!!d.settings.showViewers;$("offlineAlerts").checked=!!d.settings.offlineAlerts;}catch(e){if(e.message.includes("Sign in")||e.message.includes("Unauthorized"))showLogin();else showLogin(e.message)}}
+async function load(){try{const d=await call("/discord/bot/state");showDashboard();$("dot").classList.add("on");$("statusText").textContent="Connected · notifications service ready";$("userLine").textContent="Signed in as "+d.user;availableChannels=d.channels||[];populateGuilds();selectedChannels=Array.isArray(d.settings.channelIds)&&d.settings.channelIds.length?d.settings.channelIds:(d.settings.channelId?[d.settings.channelId]:[]);renderChannels();$("enabled").checked=!!d.settings.enabled;$("everyone").checked=!!d.settings.everyone;$("showGame").checked=!!d.settings.showGame;$("showViewers").checked=!!d.settings.showViewers;$("offlineAlerts").checked=!!d.settings.offlineAlerts;}catch(e){if(e.message.includes("Sign in")||e.message.includes("Unauthorized"))showLogin();else showLogin(e.message)}}
+
+let serverRoles=[],serverCategories=[];
+function populateGuilds(){const guilds=[...new Map(availableChannels.map(c=>[c.guildId,{id:c.guildId,name:c.guild}])).values()];$("manageGuild").innerHTML='<option value="">Choose a server…</option>'+guilds.map(g=>'<option value="'+g.id+'">'+escapeHtml(g.name)+'</option>').join("");}
+async function loadServerData(){const guildId=$("manageGuild").value;serverRoles=[];serverCategories=[];$("memberRole").innerHTML='<option value="">Choose a role…</option>';$("newChannelCategory").innerHTML='<option value="">No category</option>';$("roleList").innerHTML='<span class="hint">Loading server roles…</span>';if(!guildId){$("roleList").innerHTML='<span class="hint">Choose a server to load its roles.</span>';return}try{const d=await call("/discord/bot/server-data?guildId="+encodeURIComponent(guildId));serverRoles=d.roles||[];serverCategories=d.categories||[];$("memberRole").innerHTML='<option value="">Choose a role…</option>'+serverRoles.map(r=>'<option value="'+r.id+'">'+escapeHtml(r.name)+'</option>').join("");$("roleList").innerHTML=serverRoles.length?serverRoles.map(r=>'<span class="channel-pill">'+escapeHtml(r.name)+'</span>').join(""):'<span class="hint">No assignable roles found.</span>';$("newChannelCategory").innerHTML='<option value="">No category</option>'+serverCategories.map(c=>'<option value="'+c.id+'">'+escapeHtml(c.name)+'</option>').join("");}catch(e){$("roleList").textContent=e.message;}}
+
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+$("manageGuild").onchange=loadServerData;
+$("createRoleBtn").onclick=async()=>{const guildId=$("manageGuild").value,name=$("newRoleName").value.trim(),b=$("createRoleBtn");if(!guildId||!name){$("roleFeedback").textContent="Choose a server and enter a role name.";return}b.disabled=true;try{const d=await call("/discord/bot/role",{method:"POST",body:JSON.stringify({guildId,name,color:$("newRoleColor").value,hoist:$("roleHoist").checked,mentionable:$("roleMentionable").checked})});$("roleFeedback").textContent=d.message; $("newRoleName").value="";await loadServerData()}catch(e){$("roleFeedback").textContent=e.message;$("roleFeedback").classList.add("error")}finally{b.disabled=false}};
+$("createChannelBtn").onclick=async()=>{const guildId=$("manageGuild").value,name=$("newChannelName").value.trim(),b=$("createChannelBtn");if(!guildId||!name){$("channelFeedback").textContent="Choose a server and enter a channel name.";return}b.disabled=true;try{const d=await call("/discord/bot/channel",{method:"POST",body:JSON.stringify({guildId,name,type:$("newChannelType").value,parentId:$("newChannelCategory").value,topic:$("newChannelTopic").value})});$("channelFeedback").textContent=d.message;$("newChannelName").value="";$("newChannelTopic").value="";}catch(e){$("channelFeedback").textContent=e.message;$("channelFeedback").classList.add("error")}finally{b.disabled=false}};
+async function changeMemberRole(add){const guildId=$("manageGuild").value,userId=$("memberId").value.trim(),roleId=$("memberRole").value,b=add?$("giveRoleBtn"):$("removeRoleBtn");if(!guildId||!userId||!roleId){$("assignFeedback").textContent="Choose a server, enter a member ID and select a role.";return}b.disabled=true;try{const d=await call("/discord/bot/role/assign",{method:"POST",body:JSON.stringify({guildId,userId,roleId,add})});$("assignFeedback").textContent=d.message;$("assignFeedback").classList.remove("error")}catch(e){$("assignFeedback").textContent=e.message;$("assignFeedback").classList.add("error")}finally{b.disabled=false}}
+$("giveRoleBtn").onclick=()=>changeMemberRole(true);$("removeRoleBtn").onclick=()=>changeMemberRole(false);
+
 $("loginBtn").onclick=()=>{location.href=API+"/discord/bot/login"};
 $("addChannelBtn").onclick=()=>{const id=$("channelPicker").value;if(!id)return;if(!selectedChannels.includes(id))selectedChannels.push(id);renderChannels();$("channelPicker").value=""};
 $("saveBtn").onclick=async()=>{const b=$("saveBtn");b.disabled=true;try{await call("/discord/bot/settings",{method:"POST",body:JSON.stringify({channelIds:selectedChannels,enabled:$("enabled").checked,everyone:$("everyone").checked,showGame:$("showGame").checked,showViewers:$("showViewers").checked,offlineAlerts:$("offlineAlerts").checked})});$("feedback").textContent="Settings saved."; }catch(e){$("feedback").textContent=e.message;$("feedback").classList.add("error")}finally{b.disabled=false}};
