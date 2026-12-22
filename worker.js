@@ -1,3 +1,4 @@
+import { handleDiscordBotRequest, runDiscordBotCron } from "./discord-bot.js";
 let cachedToken = null;
 let tokenExpiresAt = 0;
 
@@ -165,8 +166,15 @@ async function getBotToken(env) {
 }
 
 export default {
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(runDiscordBotCron(env));
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    const discordBotResponse = await handleDiscordBotRequest(request, env);
+    if (discordBotResponse) return discordBotResponse;
 
     if (request.method === "OPTIONS") return response({});
 
