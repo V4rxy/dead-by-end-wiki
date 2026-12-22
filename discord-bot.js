@@ -77,7 +77,7 @@ async function adminChannels(session, env) {
 async function readSettings(env) {
   const object = await env.FAN_PICS.get(SETTINGS_KEY);
   return object ? await object.json() : {
-    enabled: true, channelId: "", everyone: true, showGame: true, showViewers: true
+    enabled: true, channelId: "", channelIds: [], everyone: true, showGame: true, showViewers: true
   };
 }
 
@@ -212,7 +212,7 @@ export async function handleDiscordBotRequest(request, env) {
     return api({ success: true, settings });
   }
 
-  if (url.pathname === "/discord/bot/test" && request.method === "POST") {
+  if (url.pathname === "/discord/bot/message" && request.method === "POST") {\n    let data;\n    try { data = await request.json(); } catch { return api({ error: "Invalid message." }, 400); }\n    const content = String(data.content || "").trim();\n    if (!content || content.length > 2000) return api({ error: "Messages must be between 1 and 2000 characters." }, 400);\n    const available = await adminChannels(session, env);\n    const requested = Array.isArray(data.channelIds) ? [...new Set(data.channelIds.map(String))].slice(0, 20) : [];\n    if (!requested.length || requested.some(id => !available.some(channel => channel.id === id))) return api({ error: "Choose valid channels from your connected server list." }, 403);\n    const results = await Promise.allSettled(requested.map(id => discordRequest("/channels/" + id + "/messages", "Bot " + env.DISCORD_BOT_TOKEN, "POST", { content, allowed_mentions: { parse: [] } })));\n    const sent = results.filter(r => r.status === "fulfilled").length;\n    if (!sent) return api({ error: results[0]?.reason?.message || "Could not send the message." }, 502);\n    return api({ success: true, message: "Message sent to " + sent + " of " + requested.length + " channel(s)." });\n  }\n\n  if (url.pathname === "/discord/bot/test" && request.method === "POST") {
     const settings = await readSettings(env);
     if (!settings.channelId) return api({ error: "Select and save a Discord channel first." }, 400);
     try {
