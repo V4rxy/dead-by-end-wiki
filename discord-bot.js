@@ -197,13 +197,14 @@ export async function handleDiscordBotRequest(request, env) {
     let data;
     try { data = await request.json(); } catch { return api({ error: "Invalid settings." }, 400); }
     const channels = await adminChannels(session, env);
-    const channelId = String(data.channelId || "");
-    if (!channels.some(channel => channel.id === channelId)) {
-      return api({ error: "Choose a channel in a server where you have Manage Server permissions and DEADBYBOT is installed." }, 403);
+    const channelIds = Array.isArray(data.channelIds) ? [...new Set(data.channelIds.map(String))].slice(0, 20) : [String(data.channelId || "")].filter(Boolean);
+    if (!channelIds.length || channelIds.some(id => !channels.some(channel => channel.id === id))) {
+      return api({ error: "Add at least one channel where you have Manage Server permissions and DEADBYBOT is installed." }, 403);
     }
     const settings = {
       enabled: data.enabled === true,
-      channelId,
+      channelId: channelIds[0],
+      channelIds,
       everyone: data.everyone === true,
       showGame: data.showGame === true,
       showViewers: data.showViewers === true
@@ -275,9 +276,10 @@ export async function runDiscordBotCron(env) {
     if (settings.showGame) lines.push("🎮 **Playing:** " + (stream.game_name || "Just Chatting"));
     if (settings.showViewers) lines.push("👀 **Viewers:** " + (stream.viewer_count ?? 0));
     lines.push("[▶ WATCH THE STREAM](https://www.twitch.tv/dead_by_end)");
-    await sendDiscordMessage(
+    const destinations = Array.isArray(settings.channelIds) && settings.channelIds.length ? settings.channelIds : [settings.channelId];
+    await Promise.all(destinations.filter(Boolean).map(channelId => sendDiscordMessage(
       env,
-      settings.channelId,
+      channelId,
       (settings.everyone ? "@everyone " : "") + "🔴 **DEADBYEND JUST WENT LIVE!**",
       {
         title: "🔴 DEADBYEND IS LIVE!",
@@ -286,7 +288,7 @@ export async function runDiscordBotCron(env) {
         color: 16734269,
         footer: { text: "Automatic Twitch live notification · DEADBYBOT" }
       }
-    );
+    )));
     await env.FAN_PICS.put(STREAM_KEY, JSON.stringify({ streamId: stream.id }));
   } catch (error) {
     console.error("DEADBYBOT scheduled check failed:", error);
