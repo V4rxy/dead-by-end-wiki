@@ -1,0 +1,298 @@
+const SITE = "https://deadbyend.com";
+const WORKER = "https://dead-by-end-live-checker.kayxz0000.workers.dev";
+const CLIENT_ID = "1584857907609083946";
+const COOKIE = "deadbybot_session";
+const SETTINGS_KEY = "deadbybot/settings.json";
+const STREAM_KEY = "deadbybot/last-stream.json";
+
+function api(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "Access-Control-Allow-Origin": SITE,
+      "Access-Control-Allow-Credentials": "true",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    }
+  });
+}
+
+function cookieValue(request) {
+  const raw = request.headers.get("Cookie") || "";
+  const match = raw.match(new RegExp("(?:^|;\\s*)" + COOKIE + "=([^;]+)"));
+  return match ? match[1] : null;
+}
+
+async function getSession(request, env) {
+  const id = cookieValue(request);
+  if (!id || !/^[a-f0-9-]{36}$/i.test(id)) return null;
+  const object = await env.FAN_PICS.get("deadbybot/sessions/" + id);
+  if (!object) return null;
+  const session = await object.json();
+  if (!session.expiresAt || Date.now() > session.expiresAt) {
+    await env.FAN_PICS.delete("deadbybot/sessions/" + id);
+    return null;
+  }
+  return session;
+}
+
+async function discordRequest(path, token, method = "GET", body) {
+  const response = await fetch("https://discord.com/api/v10" + path, {
+    method,
+    headers: {
+      Authorization: token.startsWith("Bot ") ? token : "Bearer " + token,
+      ...(body ? { "Content-Type": "application/json" } : {})
+    },
+    ...(body ? { body: JSON.stringify(body) } : {})
+  });
+  const data = response.status === 204 ? null : await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data?.message || "Discord API error (" + response.status + ").");
+  return data;
+}
+
+async function adminChannels(session, env) {
+  const guilds = await discordRequest("/users/@me/guilds", session.accessToken);
+  const manageable = (guilds || []).filter(guild =>
+    guild.owner || ((BigInt(guild.permissions || "0") & 0x20n) === 0x20n)
+  );
+  const channels = [];
+  for (const guild of manageable) {
+    try {
+      const list = await discordRequest("/guilds/" + guild.id + "/channels", env.DISCORD_BOT_TOKEN);
+      for (const channel of list || []) {
+        if (channel.type === 0 || channel.type === 5) {
+          channels.push({ id: channel.id, name: channel.name, guild: guild.name, guildId: guild.id });
+        }
+      }
+    } catch (error) {
+      // Bot is not in this server, or it cannot view its channels.
+    }
+  }
+  return channels;
+}
+
+async function readSettings(env) {
+  const object = await env.FAN_PICS.get(SETTINGS_KEY);
+  return object ? await object.json() : {
+    enabled: true, channelId: "", everyone: true, showGame: true, showViewers: true
+  };
+}
+
+async function sendDiscordMessage(env, channelId, content, embed) {
+  return discordRequest("/channels/" + channelId + "/messages", env.DISCORD_BOT_TOKEN, "POST", {
+    content,
+    embeds: [embed],
+    allowed_mentions: { parse: content.includes("@everyone") ? ["everyone"] : [] }
+  });
+}
+
+export async function handleDiscordBotRequest(request, env) {
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith("/discord/bot") && url.pathname !== "/discord/oauth/callback") return null;
+
+  if (request.method === "OPTIONS") return api({});
+  if (url.pathname === "/discord/bot/login" && request.method === "GET") {
+    if (!env.DISCORD_CLIENT_SECRET || !env.DISCORD_BOT_TOKEN) {
+      return api({ error: "Discord setup is incomplete. Add DISCORD_CLIENT_SECRET and DISCORD_BOT_TOKEN as Worker secrets." }, 503);
+    }
+    const state = crypto.randomUUID();
+    await env.FAN_PICS.put("deadbybot/oauth-state/" + state, JSON.stringify({ createdAt: Date.now() }));
+    const redirectUri = WORKER + "/discord/oauth/callback";
+    const params = new URLSearchParams({
+      client_id: env.DISCORD_CLIENT_ID || CLIENT_ID,
+      redirect_uri: redirectUri,
+      response_type: "code",
+      scope: "identify guilds",
+      state,
+      prompt: "none"
+    });
+    return Response.redirect("https://discord.com/oauth2/authorize?" + params.toString(), 302);
+  }
+
+  if (url.pathname === "/discord/oauth/callback" && request.method === "GET") {
+    const code = url.searchParams.get("code");
+    const state = url.searchParams.get("state");
+    if (!code || !state || !/^[a-f0-9-]{36}$/i.test(state)) {
+      return Response.redirect(SITE + "/discord/bot/?login=failed", 302);
+    }
+    const stateObject = await env.FAN_PICS.get("deadbybot/oauth-state/" + state);
+    if (!stateObject) return Response.redirect(SITE + "/discord/bot/?login=expired", 302);
+    await env.FAN_PICS.delete("deadbybot/oauth-state/" + state);
+    const stateData = await stateObject.json();
+    if (Date.now() - stateData.createdAt > 10 * 60 * 1000) {
+      return Response.redirect(SITE + "/discord/bot/?login=expired", 302);
+    }
+
+    const tokenResponse = await fetch("https://discord.com/api/v10/oauth2/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: env.DISCORD_CLIENT_ID || CLIENT_ID,
+        client_secret: env.DISCORD_CLIENT_SECRET,
+        grant_type: "authorization_code",
+        code,
+        redirect_uri: WORKER + "/discord/oauth/callback"
+      })
+    });
+    const tokenData = await tokenResponse.json().catch(() => ({}));
+    if (!tokenResponse.ok || !tokenData.access_token) {
+      return Response.redirect(SITE + "/discord/bot/?login=failed", 302);
+    }
+
+    let user;
+    try {
+      user = await discordRequest("/users/@me", tokenData.access_token);
+      const session = {
+        userId: user.id,
+        username: user.global_name || user.username,
+        accessToken: tokenData.access_token,
+        expiresAt: Date.now() + Math.min(tokenData.expires_in || 3600, 3600) * 1000
+      };
+      const sessionId = crypto.randomUUID();
+      const channels = await adminChannels(session, env);
+      if (!channels.length) return Response.redirect(SITE + "/discord/bot/?login=no-admin-server", 302);
+      await env.FAN_PICS.put("deadbybot/sessions/" + sessionId, JSON.stringify(session));
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: SITE + "/discord/bot/",
+          "Set-Cookie": COOKIE + "=" + sessionId + "; Path=/discord/bot; Max-Age=3600; HttpOnly; Secure; SameSite=None"
+        }
+      });
+    } catch (error) {
+      return Response.redirect(SITE + "/discord/bot/?login=failed", 302);
+    }
+  }
+
+  if (url.pathname === "/discord/bot/logout" && request.method === "POST") {
+    const id = cookieValue(request);
+    if (id) await env.FAN_PICS.delete("deadbybot/sessions/" + id);
+    return new Response(JSON.stringify({ success: true }), {
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": SITE,
+        "Access-Control-Allow-Credentials": "true",
+        "Set-Cookie": COOKIE + "=; Path=/discord/bot; Max-Age=0; HttpOnly; Secure; SameSite=None"
+      }
+    });
+  }
+
+  const session = await getSession(request, env);
+  if (!session) return api({ authenticated: false, error: "Sign in with Discord to manage DEADBYBOT." }, 401);
+
+  if (url.pathname === "/discord/bot/state" && request.method === "GET") {
+    try {
+      const [channels, settings] = await Promise.all([adminChannels(session, env), readSettings(env)]);
+      return api({
+        authenticated: true,
+        user: session.username,
+        channels,
+        settings,
+        botReady: !!env.DISCORD_BOT_TOKEN
+      });
+    } catch (error) {
+      return api({ error: error.message || "Could not load Discord servers." }, 502);
+    }
+  }
+
+  if (url.pathname === "/discord/bot/settings" && request.method === "POST") {
+    let data;
+    try { data = await request.json(); } catch { return api({ error: "Invalid settings." }, 400); }
+    const channels = await adminChannels(session, env);
+    const channelId = String(data.channelId || "");
+    if (!channels.some(channel => channel.id === channelId)) {
+      return api({ error: "Choose a channel in a server where you have Manage Server permissions and DEADBYBOT is installed." }, 403);
+    }
+    const settings = {
+      enabled: data.enabled === true,
+      channelId,
+      everyone: data.everyone === true,
+      showGame: data.showGame === true,
+      showViewers: data.showViewers === true
+    };
+    await env.FAN_PICS.put(SETTINGS_KEY, JSON.stringify(settings));
+    return api({ success: true, settings });
+  }
+
+  if (url.pathname === "/discord/bot/test" && request.method === "POST") {
+    const settings = await readSettings(env);
+    if (!settings.channelId) return api({ error: "Select and save a Discord channel first." }, 400);
+    try {
+      await sendDiscordMessage(
+        env,
+        settings.channelId,
+        (settings.everyone ? "@everyone " : "") + "🧪 **DEADBYBOT test alert** — your notification channel is connected.",
+        {
+          title: "DEADBYBOT · TEST",
+          description: "[Open DEADBYEND on Twitch](https://www.twitch.tv/dead_by_end)",
+          color: 16734269
+        }
+      );
+      return api({ success: true, message: "Test notification sent." });
+    } catch (error) {
+      return api({ error: error.message || "Could not send the test notification." }, 502);
+    }
+  }
+
+  return api({ error: "Not found." }, 404);
+}
+
+export async function runDiscordBotCron(env) {
+  try {
+    if (!env.DISCORD_BOT_TOKEN || !env.TWITCH_CLIENT_ID || !env.TWITCH_CLIENT_SECRET) return;
+    const settings = await readSettings(env);
+    if (!settings.enabled || !settings.channelId) return;
+
+    const tokenResponse = await fetch("https://id.twitch.tv/oauth2/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: env.TWITCH_CLIENT_ID,
+        client_secret: env.TWITCH_CLIENT_SECRET,
+        grant_type: "client_credentials"
+      })
+    });
+    if (!tokenResponse.ok) throw new Error("Twitch app authentication failed.");
+    const token = await tokenResponse.json();
+
+    const streamResponse = await fetch("https://api.twitch.tv/helix/streams?user_login=dead_by_end", {
+      headers: {
+        "Client-ID": env.TWITCH_CLIENT_ID,
+        Authorization: "Bearer " + token.access_token
+      }
+    });
+    if (!streamResponse.ok) throw new Error("Could not check Twitch live status.");
+    const streamData = await streamResponse.json();
+    const stream = streamData.data?.[0];
+    const savedObject = await env.FAN_PICS.get(STREAM_KEY);
+    const saved = savedObject ? await savedObject.json() : { streamId: null };
+
+    if (!stream) {
+      if (saved.streamId) await env.FAN_PICS.put(STREAM_KEY, JSON.stringify({ streamId: null }));
+      return;
+    }
+    if (saved.streamId === stream.id) return;
+
+    const lines = ["**" + (stream.title || "Come hang out!") + "**"];
+    if (settings.showGame) lines.push("🎮 **Playing:** " + (stream.game_name || "Just Chatting"));
+    if (settings.showViewers) lines.push("👀 **Viewers:** " + (stream.viewer_count ?? 0));
+    lines.push("[▶ WATCH THE STREAM](https://www.twitch.tv/dead_by_end)");
+    await sendDiscordMessage(
+      env,
+      settings.channelId,
+      (settings.everyone ? "@everyone " : "") + "🔴 **DEADBYEND JUST WENT LIVE!**",
+      {
+        title: "🔴 DEADBYEND IS LIVE!",
+        description: lines.join("\n\n"),
+        url: "https://www.twitch.tv/dead_by_end",
+        color: 16734269,
+        footer: { text: "Automatic Twitch live notification · DEADBYBOT" }
+      }
+    );
+    await env.FAN_PICS.put(STREAM_KEY, JSON.stringify({ streamId: stream.id }));
+  } catch (error) {
+    console.error("DEADBYBOT scheduled check failed:", error);
+  }
+}
