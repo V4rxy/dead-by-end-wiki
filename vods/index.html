@@ -2555,7 +2555,7 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
     const snow = document.createElement('div');
     snow.id = 'holidaySnow';
     snow.setAttribute('aria-hidden','true');
-    const count = window.innerWidth < 700 ? 16 : 34;
+    const count = window.innerWidth < 700 ? 42 : 90;
     for (let i = 0; i < count; i++) {
       const flake = document.createElement('span');
       flake.className = 'holiday-snowflake';
@@ -2565,7 +2565,7 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
       flake.style.setProperty('--snow-duration', (18 + Math.random() * 18).toFixed(1) + 's');
       flake.style.setProperty('--snow-delay', (-Math.random() * 34).toFixed(1) + 's');
       flake.style.setProperty('--snow-drift', ((40 + Math.random() * 90) * (Math.random() < .5 ? -1 : 1)).toFixed(1) + 'px');
-      flake.style.setProperty('--snow-opacity', (.3 + Math.random() * .38).toFixed(2));
+      flake.style.setProperty('--snow-opacity', (.38 + Math.random() * .42).toFixed(2));
       flake.style.setProperty('--snow-blur', (Math.random() * .45).toFixed(1) + 'px');
       snow.appendChild(flake);
     }
