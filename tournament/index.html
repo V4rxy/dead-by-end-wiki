@@ -819,5 +819,49 @@ body:not(:has(> header)) > main::after {
 }
 </style>
 
+
+<style id="christmas-lights-upgrade">
+/* A fuller strand of warm, hanging Christmas bulbs across the navigation. */
+body > header, body > header.top { padding-top:27px !important; position:relative !important; }
+body > header::before, body > header.top::before {
+  content:"" !important;
+  position:absolute !important;
+  z-index:2 !important;
+  top:0 !important;
+  left:clamp(16px,3vw,42px) !important;
+  right:clamp(16px,3vw,42px) !important;
+  height:27px !important;
+  pointer-events:none !important;
+  opacity:1 !important;
+  background:
+    radial-gradient(ellipse 5px 8px at 5% 17px,#ff5967 0 42%,#9c1428 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 14% 20px,#f2d58b 0 42%,#a47a35 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 23% 21px,#54b77b 0 42%,#1c653e 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 32% 19px,#ff5967 0 42%,#9c1428 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 41% 16px,#f2d58b 0 42%,#a47a35 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 50% 15px,#54b77b 0 42%,#1c653e 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 59% 16px,#ff5967 0 42%,#9c1428 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 68% 19px,#f2d58b 0 42%,#a47a35 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 77% 21px,#54b77b 0 42%,#1c653e 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 86% 20px,#ff5967 0 42%,#9c1428 57%,transparent 78%),
+    radial-gradient(ellipse 5px 8px at 95% 17px,#f2d58b 0 42%,#a47a35 57%,transparent 78%),
+    radial-gradient(ellipse 70% 28px at 50% -9px,transparent 67%,rgba(215,189,125,.9) 69%,rgba(215,189,125,.9) 70%,transparent 72%);
+  filter:drop-shadow(0 2px 5px rgba(230,190,100,.28));
+}
+body > header::after { content:none !important; }
+@media(max-width:760px) {
+  body > header, body > header.top { padding-top:26px !important; }
+  body > header::before, body > header.top::before { left:14px !important;right:14px !important;height:25px !important; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  body > header::before, body > header.top::before { animation:holidayBulbsTwinkle 3.2s ease-in-out infinite alternate !important; }
+  @keyframes holidayBulbsTwinkle {
+    0%,100% { opacity:.82;filter:drop-shadow(0 1px 4px rgba(230,190,100,.18)); }
+    35% { opacity:1;filter:drop-shadow(0 1px 9px rgba(255,80,100,.3)); }
+    70% { opacity:.92;filter:drop-shadow(0 1px 8px rgba(70,180,110,.25)); }
+  }
+}
+</style>
+
 </body>
 </html>
