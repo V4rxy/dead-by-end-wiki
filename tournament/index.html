@@ -439,5 +439,51 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
 <body>
 <a class="tournament-parent-back" href="https://deadbyend.com/" onclick="window.top.location.replace('https://deadbyend.com/'); return false;" aria-label="Back to the main website"><span aria-hidden="true">←</span><span>BACK</span></a>
 <iframe src="/#tournaments" title="DEAD_BY_END Tournament" allow="fullscreen"></iframe>
+
+<style id="final-solid-red-button-override">
+/* Final action palette: true red only. This intentionally overrides legacy orange gradients. */
+button:not(.correct):not(.wrong),
+input[type="button"],input[type="submit"],input[type="reset"],
+.btn:not(.correct):not(.wrong),a.btn,a.button,.button:not(.correct):not(.wrong),
+[role="button"],.mini-game-tab:not(.correct):not(.wrong),
+.guess-answer:not(.correct):not(.wrong),.fog-enter-button,.fog-submit,
+.fog-next-button,.fog-restart-button,.mini-games-home-button,
+.install-bot,.tournament-parent-back,
+[class*="button"]:not(.fog-lighthouse):not(.fog-lighthouse *):not(.correct):not(.wrong),
+[class*="btn"]:not(.fog-lighthouse):not(.fog-lighthouse *):not(.correct):not(.wrong) {
+  color:#fff !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-size:14px !important;
+  font-weight:800 !important;
+  background-color:#e60000 !important;
+  background-image:linear-gradient(180deg,#ff3434 0%,#e60000 55%,#bd0000 100%) !important;
+  border-color:#ff5555 !important;
+  border-bottom-color:#9d0000 !important;
+  box-shadow:0 5px 16px rgba(230,0,0,.22),inset 0 1px 0 rgba(255,255,255,.23) !important;
+}
+button:not(.correct):not(.wrong):hover,
+input[type="button"]:hover,input[type="submit"]:hover,input[type="reset"]:hover,
+.btn:not(.correct):not(.wrong):hover,a.btn:hover,a.button:hover,
+.button:not(.correct):not(.wrong):hover,[role="button"]:hover,
+.mini-game-tab:not(.correct):not(.wrong):hover,
+.guess-answer:not(.correct):not(.wrong):hover,
+.fog-enter-button:hover,.fog-submit:hover,.fog-next-button:hover,
+.fog-restart-button:hover,.mini-games-home-button:hover,
+.install-bot:hover,.tournament-parent-back:hover {
+  background-color:#ff1717 !important;
+  background-image:linear-gradient(180deg,#ff5555 0%,#ff1717 56%,#d40000 100%) !important;
+  border-color:#ff8585 !important;
+  box-shadow:0 7px 20px rgba(255,0,0,.28),inset 0 1px 0 rgba(255,255,255,.27) !important;
+  filter:none !important;
+}
+button:disabled,input:disabled,.btn:disabled,
+[role="button"][aria-disabled="true"] {
+  background:#292b31 !important;
+  background-image:none !important;
+  border-color:#41434a !important;
+  color:#9699a2 !important;
+  box-shadow:none !important;
+}
+</style>
 </body>
 </html>
