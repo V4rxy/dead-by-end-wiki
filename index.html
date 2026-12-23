@@ -4931,6 +4931,107 @@ button:disabled,input:disabled,.btn:disabled,
   color:#9699a2 !important;
   box-shadow:none !important;
 }
+
+<style id="lore-red-timeline-redesign">
+/* Lore: compact editorial timeline, with the site's red accent instead of orange. */
+#history { position:relative; }
+#history > h2 { color:#f4f1f2; }
+#history > h2::before { background:#ed252f !important; box-shadow:0 0 14px #ed252f55; }
+#history .card {
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#history .timeline {
+  counter-reset:lore-step;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  padding:0 !important;
+  border:0 !important;
+}
+#history .event {
+  counter-increment:lore-step;
+  position:relative;
+  min-width:0;
+  min-height:190px;
+  margin:0 !important;
+  padding:25px 22px 22px !important;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.085) !important;
+  border-radius:15px !important;
+  background:linear-gradient(145deg,#17191d 0%,#101114 72%) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.035) !important;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+#history .event::after {
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#ff424b,#c90016 72%,transparent);
+  opacity:.9;
+}
+#history .event::before {
+  content:"0" counter(lore-step);
+  position:absolute;
+  left:auto !important;top:auto !important;
+  right:18px;bottom:8px;
+  width:auto !important;height:auto !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:rgba(255,55,68,.13) !important;
+  font-size:64px;font-weight:950;line-height:1;letter-spacing:-.08em;
+  pointer-events:none;
+}
+#history .event:hover {
+  transform:translateY(-4px);
+  border-color:rgba(239,42,55,.42) !important;
+  background:linear-gradient(145deg,#1c191d 0%,#121114 72%) !important;
+}
+#history .event small {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+  color:#ff4652 !important;
+  font-size:10px !important;
+  font-weight:900;
+  letter-spacing:.16em !important;
+}
+#history .event small::before {
+  content:"";
+  width:6px;height:6px;border-radius:50%;
+  background:#f12a38;
+  box-shadow:0 0 10px rgba(241,42,56,.55);
+}
+#history .event h3 {
+  position:relative;z-index:1;
+  margin:0 0 9px !important;
+  color:#f5f2f3 !important;
+  font-size:clamp(17px,1.5vw,21px) !important;
+  font-weight:850;
+  letter-spacing:-.035em !important;
+}
+#history .event p {
+  position:relative;z-index:1;
+  max-width:30ch !important;
+  margin:0 !important;
+  color:#a7a2a6 !important;
+  font-size:13px !important;
+  line-height:1.7 !important;
+}
+@media(max-width:760px) {
+  #history .timeline { grid-template-columns:1fr;gap:11px; }
+  #history .event { min-height:0;padding:21px 19px 22px !important; }
+  #history .event::before { font-size:52px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #history .event { transition:none; }
+  #history .event:hover { transform:none; }
+}
+</style>
 </style>
 </body>
 </html>
