@@ -686,7 +686,7 @@ iframe { border-color:rgba(215,189,125,.17) !important; }
   const layer=document.createElement('div');
   layer.id='holidaySnow';
   layer.setAttribute('aria-hidden','true');
-  const count=window.innerWidth<700?16:34;
+  const count=window.innerWidth<700?42:90;
   for(let i=0;i<count;i++){
     const flake=document.createElement('span');
     flake.className='holiday-snowflake';
@@ -696,7 +696,7 @@ iframe { border-color:rgba(215,189,125,.17) !important; }
     flake.style.setProperty('--snow-duration',(18+Math.random()*18).toFixed(1)+'s');
     flake.style.setProperty('--snow-delay',(-Math.random()*36).toFixed(1)+'s');
     flake.style.setProperty('--snow-drift',(40+Math.random()*90)*(Math.random()<.5?-1:1)+'px');
-    flake.style.setProperty('--snow-opacity',(.3+Math.random()*.38).toFixed(2));
+    flake.style.setProperty('--snow-opacity',(.38+Math.random()*.42).toFixed(2));
     flake.style.setProperty('--snow-blur',(Math.random()*.35).toFixed(2)+'px');
     layer.appendChild(flake);
   }
