@@ -5235,72 +5235,61 @@ body:not(:has(> header)) > main::after {
 
 
 <style id="christmas-lights-upgrade">
-/* Proper hanging bulb strand: one clean wire, spaced glass bulbs, soft individual glow. */
+/* Replace the bulbs with a restrained evergreen-and-ribbon header accent. */
 body > header, body > header.top {
   position:sticky !important;
-  padding-top:48px !important;
-  overflow:visible !important;
+  padding-top:25px !important;
 }
-.christmas-light-strand {
+body > header::before, body > header.top::before,
+body > header::after, body > header.top::after { content:none !important; }
+.christmas-evergreen-trim {
   position:absolute;
   z-index:5;
   top:0;
-  left:0;
-  width:100%;
-  height:48px;
-  overflow:visible;
+  left:clamp(16px,3vw,42px);
+  right:clamp(16px,3vw,42px);
+  height:23px;
+  overflow:hidden;
   pointer-events:none;
+  opacity:.9;
 }
-.christmas-light-strand svg { display:block;width:100%;height:48px;overflow:visible; }
-.christmas-light-strand .wire {
-  fill:none;stroke:#b99a58;stroke-width:2.2;stroke-linecap:round;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.8));
+.christmas-evergreen-trim svg { display:block;width:100%;height:23px; }
+.christmas-evergreen-trim .branch {
+  fill:none;stroke:#286342;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
 }
-.christmas-light-strand .socket { fill:#75613d;stroke:#d5bd82;stroke-width:.7; }
-.christmas-light-strand .bulb {
-  stroke:rgba(255,235,205,.72);stroke-width:.8;
-  filter:url(#holidayBulbGlow);
-  transform-box:fill-box;transform-origin:50% 0;
-  animation:holidayBulbPulse 2.8s ease-in-out infinite;
-}
-.christmas-light-strand .bulb:nth-of-type(3n) { animation-delay:-.8s; }
-.christmas-light-strand .bulb:nth-of-type(3n + 1) { animation-delay:-1.7s; }
-.christmas-light-strand .shine { fill:rgba(255,255,255,.8);stroke:none; }
-@keyframes holidayBulbPulse {
-  0%,100% { opacity:.88;filter:url(#holidayBulbGlow); }
-  48% { opacity:1;filter:url(#holidayBulbGlowStrong); }
-}
+.christmas-evergreen-trim .berry { fill:#c9283e;stroke:#7f1428;stroke-width:.6; }
+.christmas-evergreen-trim .ribbon { fill:#bd2438;stroke:#e2bd7a;stroke-width:.8; }
 @media(max-width:760px) {
-  body > header,body > header.top { padding-top:43px !important; }
-  .christmas-light-strand,.christmas-light-strand svg { height:43px; }
+  body > header,body > header.top { padding-top:23px !important; }
+  .christmas-evergreen-trim { left:14px;right:14px;height:21px; }
+  .christmas-evergreen-trim svg { height:21px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .christmas-light-strand .bulb { animation:none !important; }
+  .christmas-evergreen-trim { opacity:.9; }
 }
 </style>
 
-<script id="christmas-lights-renderer">
+<script id="christmas-evergreen-renderer">
 (() => {
   const header = document.querySelector('body > header, body > header.top');
-  if (!header || header.querySelector('.christmas-light-strand')) return;
-  const strand = document.createElement('div');
-  strand.className = 'christmas-light-strand';
-  strand.setAttribute('aria-hidden', 'true');
-  const colors = ['#ed334b','#f4d27c','#42a96b','#ed334b','#f4d27c','#42a96b','#ed334b','#f4d27c','#42a96b','#ed334b','#f4d27c','#42a96b','#ed334b','#f4d27c','#42a96b'];
-  const bulbs = colors.map((color, i) => {
-    const x = 42 + i * 96.8;
-    const wireY = 7 + 12 * (1 - Math.pow((x - 740) / 740, 2));
-    const bottom = wireY + 17;
-    return '<path class="socket" d="M' + (x-3) + ' ' + (wireY-1) + 'h6v5h-6z"/>' +
-      '<path d="M' + x + ' ' + (wireY+3) + 'v3" stroke="#b99a58" stroke-width="1.3"/>' +
-      '<ellipse class="bulb" cx="' + x + '" cy="' + bottom + '" rx="5.4" ry="7.1" fill="' + color + '"/>' +
-      '<ellipse class="shine" cx="' + (x-1.8) + '" cy="' + (bottom-2.7) + '" rx="1.35" ry="2.1"/>';
-  }).join('');
-  strand.innerHTML = '<svg viewBox="0 0 1480 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
-    '<defs><filter id="holidayBulbGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-    '<filter id="holidayBulbGlowStrong" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
-    '<path class="wire" d="M0 7 Q370 31 740 18 T1480 7"/>' + bulbs + '</svg>';
-  header.prepend(strand);
+  if (!header || header.querySelector('.christmas-evergreen-trim')) return;
+  const trim = document.createElement('div');
+  trim.className = 'christmas-evergreen-trim';
+  trim.setAttribute('aria-hidden','true');
+  let sprigs = '';
+  for (let x = 0; x <= 1480; x += 46) {
+    const y = 4 + 3 * (1 - Math.pow((x - 740) / 740, 2));
+    sprigs += '<path class="branch" d="M' + x + ' ' + y + ' l-8 -4 m8 4 l-4 -6 m4 6 l2 -6 m-2 6 l8 -4"/>';
+    sprigs += '<path class="branch" d="M' + (x+19) + ' ' + (y+1) + ' l-7 4 m7 -4 l-3 6 m3 -6 l3 6 m-3 -6 l7 3"/>';
+  }
+  trim.innerHTML = '<svg viewBox="0 0 1480 23" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M0 5 Q370 22 740 12 T1480 5" fill="none" stroke="#17482f" stroke-width="3" stroke-linecap="round"/>' +
+    sprigs +
+    '<g transform="translate(740 11)"><path class="ribbon" d="M0 0 C-16 -13 -28 -6 -18 3 L-3 5 L-12 18 L-1 14 L4 20 L5 4 C19 -10 29 -7 18 3 L4 5Z"/><circle cx="1" cy="3" r="3.5" fill="#e0bd7b"/></g>' +
+    '<circle class="berry" cx="250" cy="11" r="2.5"/><circle class="berry" cx="260" cy="13" r="2"/>' +
+    '<circle class="berry" cx="1210" cy="11" r="2.5"/><circle class="berry" cx="1220" cy="13" r="2"/>' +
+    '</svg>';
+  header.prepend(trim);
 })();
 </script>
 </body>
