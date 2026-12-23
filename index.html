@@ -2285,6 +2285,8 @@ p { color:inherit; }
   background:radial-gradient(circle,rgba(120,29,20,.14),transparent 68%) !important;
 }
 .hero-chat { background:linear-gradient(155deg,#151b16,#101410) !important; }
+.holiday-bow { position:absolute !important; z-index:6 !important; top:14px !important; right:22px !important; width:72px !important; height:49px !important; pointer-events:none !important; transform:rotate(-7deg); filter:drop-shadow(0 8px 12px rgba(0,0,0,.38)); }
+.holiday-bow svg { display:block; width:100%; height:100%; }
 .hero-live-label { color:#c1bcae !important; }
 .hero-live-dot,.dot,.event::before {
   background:#a92b20 !important;
@@ -2412,7 +2414,7 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > * {
   position:relative;
 }
 body:has(> header) main h1 { margin-bottom:18px; }
-body:has(footer) > main {
+body:not(:has(> header)):has(footer) > main {
   width:min(860px,calc(100% - 40px)) !important;
   margin:48px auto !important;
   padding:clamp(24px,4vw,42px) !important;
@@ -2457,7 +2459,7 @@ iframe { border-color:rgba(215,184,120,.16) !important; }
   body:has(> header) > main { width:calc(100% - 28px) !important; padding-top:22px !important; }
   nav { max-width:100%; overflow-x:auto; }
   nav a { flex:0 0 auto; padding:8px 10px !important; }
-  body:has(footer) > main,body:has(#connectForm) > main { margin:22px auto !important; }
+  body:not(:has(> header)):has(footer) > main,body:has(#connectForm) > main { margin:22px auto !important; }
   body:has(.top) > main { width:calc(100% - 24px) !important; }
   .holiday-bow { width:54px !important; height:38px !important; right:13px !important; top:-17px !important; }
 }
