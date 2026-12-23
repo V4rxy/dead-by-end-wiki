@@ -5235,27 +5235,37 @@ body:not(:has(> header)) > main::after {
 
 
 <style id="christmas-lights-upgrade">
-/* Clean candy-cane accent: no bulbs, garland, branches, or extra decorations. */
+/* Natural evergreen pine sprigs along the top edge — replacing the candy-cane stripe. */
 body > header, body > header.top {
-  padding-top:13px !important;
+  padding-top:18px !important;
   position:sticky !important;
 }
-body > header::before, body > header.top::before { content:none !important; }
+body > header::before, body > header.top::before {
+  content:"" !important;
+  position:absolute !important;
+  top:0 !important; left:0 !important; right:0 !important;
+  height:15px !important;
+  pointer-events:none !important;
+  opacity:.98 !important;
+  background:
+    radial-gradient(ellipse at 8px 8px,#a51d31 0 2px,transparent 2.8px) 0 0/76px 15px repeat-x,
+    radial-gradient(ellipse at 45px 7px,#a51d31 0 2px,transparent 2.8px) 0 0/76px 15px repeat-x,
+    repeating-linear-gradient(112deg,transparent 0 5px,#285b3a 5px 7px,transparent 7px 12px) 0 0/34px 15px repeat-x,
+    repeating-linear-gradient(68deg,transparent 0 5px,#1b482f 5px 7px,transparent 7px 12px) 0 0/34px 15px repeat-x,
+    linear-gradient(180deg,#173c29 0 2px,transparent 3px);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));
+}
 body > header::after, body > header.top::after {
   content:"" !important;
   position:absolute !important;
-  top:0 !important;
-  left:0 !important;
-  right:0 !important;
-  bottom:auto !important;
-  height:4px !important;
+  left:0 !important; right:0 !important; bottom:0 !important; top:auto !important;
+  height:1px !important;
   pointer-events:none !important;
-  opacity:.95 !important;
-  background:repeating-linear-gradient(135deg,#c91e36 0 9px,#f5eee3 9px 18px) !important;
-  box-shadow:0 2px 10px rgba(201,30,54,.18) !important;
+  background:rgba(215,189,125,.22) !important;
+  box-shadow:none !important;
 }
 @media(max-width:760px) {
-  body > header,body > header.top { padding-top:12px !important; }
+  body > header,body > header.top { padding-top:17px !important; }
 }
 </style>
 
