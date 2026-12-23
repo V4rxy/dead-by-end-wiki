@@ -2756,5 +2756,36 @@ iframe { border-color:rgba(215,189,125,.17) !important; }
 }
 </style>
 
+
+<style id="vod-compact-button-sizing">
+/* Keep archive actions compact; the sitewide holiday theme should not enlarge these controls. */
+#vod > div:first-of-type > a.btn,
+#vod #vodLoadMore {
+  display:inline-flex !important;
+  width:auto !important;
+  min-width:0 !important;
+  min-height:34px !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:7px 12px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:6px !important;
+  border-radius:8px !important;
+  font-size:11px !important;
+  line-height:1.2 !important;
+  letter-spacing:.01em !important;
+  font-weight:800 !important;
+  box-shadow:0 3px 10px rgba(155,13,37,.18),inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+#vod #vodLoadMore { margin-top:0 !important; }
+#vod > div:first-of-type > a.btn:hover,
+#vod #vodLoadMore:hover { transform:translateY(-1px) !important; }
+@media(max-width:600px) {
+  #vod > div:first-of-type > a.btn,
+  #vod #vodLoadMore { min-height:32px !important;padding:6px 10px !important;font-size:10px !important; }
+}
+</style>
+
 </body>
 </html>
