@@ -860,17 +860,6 @@ body > header::before, body > header.top::before {
     linear-gradient(180deg,transparent 0 2px,rgba(215,189,125,.38) 2px 3px,transparent 3px);
   filter:drop-shadow(0 1px 5px rgba(215,189,125,.16));
 }
-main > section > h2::after {
-  content:"❄";
-  display:inline-block;
-  margin-left:2px;
-  color:#d7bd7d;
-  font-size:.56em;
-  line-height:1;
-  opacity:.68;
-  transform:translateY(-.22em);
-  text-shadow:0 0 12px rgba(215,189,125,.22);
-}
 .hero-main, #vod .card, #tools .tool, #tournaments .card {
   border-top-color:rgba(48,115,73,.42) !important;
 }
@@ -915,10 +904,7 @@ body:not(:has(> header)) > main::after {
   pointer-events:none;
 }
 @media(max-width:600px) {
-  body > header::before, body > header.top::before {
-    left:14px;right:14px;
-  }
-  main > section > h2::after { font-size:.5em; }
+  body > header::before, body > header.top::before { left:14px;right:14px; }
 }
 @media(prefers-reduced-motion:no-preference) {
   body > header::before, body > header.top::before {
