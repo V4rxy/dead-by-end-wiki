@@ -5235,62 +5235,28 @@ body:not(:has(> header)) > main::after {
 
 
 <style id="christmas-lights-upgrade">
-/* Replace the bulbs with a restrained evergreen-and-ribbon header accent. */
+/* Clean candy-cane accent: no bulbs, garland, branches, or extra decorations. */
 body > header, body > header.top {
+  padding-top:13px !important;
   position:sticky !important;
-  padding-top:25px !important;
 }
-body > header::before, body > header.top::before,
-body > header::after, body > header.top::after { content:none !important; }
-.christmas-evergreen-trim {
-  position:absolute;
-  z-index:5;
-  top:0;
-  left:clamp(16px,3vw,42px);
-  right:clamp(16px,3vw,42px);
-  height:23px;
-  overflow:hidden;
-  pointer-events:none;
-  opacity:.9;
+body > header::before, body > header.top::before { content:none !important; }
+body > header::after, body > header.top::after {
+  content:"" !important;
+  position:absolute !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:auto !important;
+  height:4px !important;
+  pointer-events:none !important;
+  opacity:.95 !important;
+  background:repeating-linear-gradient(135deg,#c91e36 0 9px,#f5eee3 9px 18px) !important;
+  box-shadow:0 2px 10px rgba(201,30,54,.18) !important;
 }
-.christmas-evergreen-trim svg { display:block;width:100%;height:23px; }
-.christmas-evergreen-trim .branch {
-  fill:none;stroke:#286342;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
-}
-.christmas-evergreen-trim .berry { fill:#c9283e;stroke:#7f1428;stroke-width:.6; }
-.christmas-evergreen-trim .ribbon { fill:#bd2438;stroke:#e2bd7a;stroke-width:.8; }
 @media(max-width:760px) {
-  body > header,body > header.top { padding-top:23px !important; }
-  .christmas-evergreen-trim { left:14px;right:14px;height:21px; }
-  .christmas-evergreen-trim svg { height:21px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .christmas-evergreen-trim { opacity:.9; }
+  body > header,body > header.top { padding-top:12px !important; }
 }
 </style>
-
-<script id="christmas-evergreen-renderer">
-(() => {
-  const header = document.querySelector('body > header, body > header.top');
-  if (!header || header.querySelector('.christmas-evergreen-trim')) return;
-  const trim = document.createElement('div');
-  trim.className = 'christmas-evergreen-trim';
-  trim.setAttribute('aria-hidden','true');
-  let sprigs = '';
-  for (let x = 0; x <= 1480; x += 46) {
-    const y = 4 + 3 * (1 - Math.pow((x - 740) / 740, 2));
-    sprigs += '<path class="branch" d="M' + x + ' ' + y + ' l-8 -4 m8 4 l-4 -6 m4 6 l2 -6 m-2 6 l8 -4"/>';
-    sprigs += '<path class="branch" d="M' + (x+19) + ' ' + (y+1) + ' l-7 4 m7 -4 l-3 6 m3 -6 l3 6 m-3 -6 l7 3"/>';
-  }
-  trim.innerHTML = '<svg viewBox="0 0 1480 23" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
-    '<path d="M0 5 Q370 22 740 12 T1480 5" fill="none" stroke="#17482f" stroke-width="3" stroke-linecap="round"/>' +
-    sprigs +
-    '<g transform="translate(740 11)"><path class="ribbon" d="M0 0 C-16 -13 -28 -6 -18 3 L-3 5 L-12 18 L-1 14 L4 20 L5 4 C19 -10 29 -7 18 3 L4 5Z"/><circle cx="1" cy="3" r="3.5" fill="#e0bd7b"/></g>' +
-    '<circle class="berry" cx="250" cy="11" r="2.5"/><circle class="berry" cx="260" cy="13" r="2"/>' +
-    '<circle class="berry" cx="1210" cy="11" r="2.5"/><circle class="berry" cx="1220" cy="13" r="2"/>' +
-    '</svg>';
-  header.prepend(trim);
-})();
-</script>
 </body>
 </html>
