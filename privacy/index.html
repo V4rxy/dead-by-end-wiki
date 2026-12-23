@@ -678,4 +678,68 @@ iframe { border-color:rgba(215,189,125,.17) !important; }
 }
 </style>
 
+
+<script id="christmas-snowfall-init">
+(() => {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || document.getElementById('holidaySnow')) return;
+  const layer=document.createElement('div');
+  layer.id='holidaySnow';
+  layer.setAttribute('aria-hidden','true');
+  const count=window.innerWidth<700?16:34;
+  for(let i=0;i<count;i++){
+    const flake=document.createElement('span');
+    flake.className='holiday-snowflake';
+    const size=1.2+Math.random()*2.3;
+    flake.style.left=(Math.random()*100)+'vw';
+    flake.style.setProperty('--snow-size',size.toFixed(1)+'px');
+    flake.style.setProperty('--snow-duration',(18+Math.random()*18).toFixed(1)+'s');
+    flake.style.setProperty('--snow-delay',(-Math.random()*36).toFixed(1)+'s');
+    flake.style.setProperty('--snow-drift',(40+Math.random()*90)*(Math.random()<.5?-1:1)+'px');
+    flake.style.setProperty('--snow-opacity',(.3+Math.random()*.38).toFixed(2));
+    flake.style.setProperty('--snow-blur',(Math.random()*.35).toFixed(2)+'px');
+    layer.appendChild(flake);
+  }
+  document.body.appendChild(layer);
+})();
+</script>
+
+
+<style id="christmas-falling-snow-background">
+/* Light snowfall stays behind the interface; no accumulation or overlays on controls. */
+#holidaySnow {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:0 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+  contain:strict !important;
+  isolation:isolate !important;
+  opacity:.88 !important;
+}
+#holidaySnow .holiday-snowflake {
+  position:absolute !important;
+  top:-14px !important;
+  left:0;
+  display:block !important;
+  width:var(--snow-size,2px) !important;
+  height:var(--snow-size,2px) !important;
+  border-radius:50% !important;
+  background:rgba(246,251,255,.94) !important;
+  opacity:var(--snow-opacity,.42) !important;
+  filter:blur(var(--snow-blur,.1px)) !important;
+  box-shadow:0 0 6px rgba(230,243,255,.28) !important;
+  animation:holidaySnowFall var(--snow-duration,24s) linear var(--snow-delay,0s) infinite !important;
+  will-change:transform;
+}
+@keyframes holidaySnowFall {
+  0% { transform:translate3d(0,-4vh,0); }
+  25% { transform:translate3d(calc(var(--snow-drift,60px) * .25),24vh,0); }
+  50% { transform:translate3d(calc(var(--snow-drift,60px) * -.16),52vh,0); }
+  75% { transform:translate3d(calc(var(--snow-drift,60px) * .62),79vh,0); }
+  100% { transform:translate3d(var(--snow-drift,60px),108vh,0); }
+}
+@media(prefers-reduced-motion:reduce) { #holidaySnow {display:none !important;} }
+</style>
+
 </body></html>
