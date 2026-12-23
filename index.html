@@ -5283,5 +5283,31 @@ body > header, body > header.top {
 }
 </style>
 
+
+
+<style id="christmas-fuller-pine">
+/* Fuller layered evergreen garland across the navigation bar. */
+body > header, body > header.top {
+  padding-top:25px !important;
+}
+body > header::before, body > header.top::before {
+  height:23px !important;
+  opacity:1 !important;
+  background:
+    radial-gradient(ellipse at 15px 8px,#b32136 0 2px,rgba(179,33,54,.28) 2.8px,transparent 4px) 0 0/112px 23px repeat-x,
+    radial-gradient(ellipse at 83px 7px,#b32136 0 2px,rgba(179,33,54,.25) 2.8px,transparent 4px) 0 0/112px 23px repeat-x,
+    radial-gradient(ellipse at 49px 10px,#d9bd79 0 1.4px,transparent 2.5px) 0 0/112px 23px repeat-x,
+    repeating-linear-gradient(118deg,transparent 0 3px,#356b43 3px 5px,transparent 5px 9px) 0 0/28px 23px repeat-x,
+    repeating-linear-gradient(62deg,transparent 0 3px,#285638 3px 5px,transparent 5px 9px) 0 0/28px 23px repeat-x,
+    repeating-linear-gradient(105deg,transparent 0 8px,#1b452e 8px 11px,transparent 11px 16px) 7px 4px/38px 19px repeat-x,
+    linear-gradient(180deg,#1c4a30 0 3px,#173c29 3px 5px,transparent 6px);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));
+}
+@media(max-width:760px) {
+  body > header,body > header.top { padding-top:23px !important; }
+  body > header::before,body > header.top::before { height:21px !important; }
+}
+</style>
+
 </body>
 </html>
