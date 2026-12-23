@@ -2058,7 +2058,7 @@ button:disabled, input:disabled, .btn[aria-disabled="true"], [role="button"][ari
 }
 </style>
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <style id="christmas-editorial-rework">
 :root {
@@ -2246,21 +2246,21 @@ button,input[type="button"],input[type="submit"],input[type="reset"],
   min-width:100px;
   padding:12px 20px !important;
   color:#fff !important;
-  font-family:'Lobster',cursive !important;
-  font-size:clamp(16px,1.2vw,21px) !important;
-  font-weight:400 !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-size:14px !important;
+  font-weight:800 !important;
   line-height:1.15 !important;
   text-align:center;
   text-decoration:none !important;
   text-shadow:0 1px 2px rgba(0,0,0,.75) !important;
-  background:#5e0d0c !important;
-  background-image:linear-gradient(180deg,rgba(172,50,35,.34),rgba(94,13,12,.96)) !important;
-  border:1px solid #4c0300 !important;
+  background:#c91d27 !important;
+  background-image:linear-gradient(180deg,#ef4444 0%,#d51f2a 52%,#a90f1a 100%) !important;
+  border:1px solid #ff7777 !important;
   border-radius:15px !important;
   box-shadow:
     inset 1px 1px 0 rgba(255,255,255,.25),
-    inset 0 0 6px #a23227,
-    inset 0 80px 80px -40px #ac3223,
+    inset 0 0 7px rgba(255,115,115,.7),
+    inset 0 70px 70px -38px rgba(255,105,105,.42),
     1px 1px 3px rgba(0,0,0,.75) !important;
   transition:background .5s linear,box-shadow .5s linear,filter .2s ease,transform .2s ease !important;
   cursor:pointer;
@@ -2286,14 +2286,14 @@ button::before,input[type="button"]::before,input[type="submit"]::before,input[t
 button:hover,input[type="button"]:hover,input[type="submit"]:hover,input[type="reset"]:hover,
 .btn:hover,a.button:hover,.button:hover,[role="button"]:hover,
 .install-bot:hover,.tournament-parent-back:hover {
-  background:#a61715 !important;
-  background-image:linear-gradient(180deg,rgba(221,67,48,.52),rgba(166,23,21,.96)) !important;
+  background:#f12632 !important;
+  background-image:linear-gradient(180deg,#ff555d 0%,#e3212c 52%,#c2111d 100%) !important;
   filter:brightness(1.04) !important;
   transform:translateY(-1px);
   box-shadow:
     inset 1px 1px 0 rgba(255,255,255,.25),
-    inset 0 0 6px #da3b2c,
-    inset 0 80px 80px -40px #dd4330,
+    inset 0 0 8px rgba(255,125,125,.82),
+    inset 0 70px 70px -38px rgba(255,130,130,.52),
     1px 1px 3px rgba(0,0,0,.75) !important;
 }
 button:active,input[type="button"]:active,input[type="submit"]:active,input[type="reset"]:active,
@@ -2363,6 +2363,43 @@ iframe { border-color:rgba(215,184,120,.16) !important; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+
+/* Explicitly keep every action variant red and use the site's clean UI typeface. */
+button, input[type="button"], input[type="submit"], input[type="reset"],
+.btn, .btn.alt, .btn.secondary, a.button, .button, .button.secondary,
+[role="button"], .install-bot, .tournament-parent-back,
+button.secondary, [data-variant="secondary"] {
+  color:#fff !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-size:14px !important;
+  font-weight:800 !important;
+  letter-spacing:.01em !important;
+  background:#d51f2a !important;
+  background-image:linear-gradient(180deg,#ef4444 0%,#d51f2a 54%,#ad111c 100%) !important;
+  border-color:#ef7777 !important;
+  border-bottom-color:#8f1019 !important;
+}
+button:hover, input[type="button"]:hover, input[type="submit"]:hover,
+input[type="reset"]:hover, .btn:hover, .btn.alt:hover, .btn.secondary:hover,
+a.button:hover, .button:hover, [role="button"]:hover, .install-bot:hover,
+.tournament-parent-back:hover, button.secondary:hover, [data-variant="secondary"]:hover {
+  background:#ee2935 !important;
+  background-image:linear-gradient(180deg,#ff6269 0%,#ed2935 54%,#c81723 100%) !important;
+  border-color:#ff999d !important;
+}
+button::before,input[type="button"]::before,input[type="submit"]::before,
+input[type="reset"]::before,.btn::before,a.button::before,.button::before,
+[role="button"]::before,.install-bot::before,.tournament-parent-back::before {
+  z-index:0 !important;
+  opacity:.72 !important;
+}
+button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
+.install-bot > *, .tournament-parent-back > * {
+  position:relative;
+  z-index:1;
+}
+
 </style>
 </head>
 <body>
