@@ -2955,5 +2955,95 @@ iframe { border-color:rgba(215,189,125,.17) !important; }
 @media(prefers-reduced-motion:reduce) { #holidaySnow {display:none !important;} }
 </style>
 
+
+<style id="christmas-finishing-details">
+/* Small seasonal details: warm string lights, evergreen touches and winter symbols. */
+body > header::before, body > header.top::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:clamp(16px,3vw,42px);
+  right:clamp(16px,3vw,42px);
+  height:11px;
+  pointer-events:none;
+  opacity:.92;
+  background:
+    radial-gradient(circle at 8px 6px,#ed4053 0 2.1px,rgba(237,64,83,.18) 2.7px,transparent 4px) 0 0/48px 11px repeat-x,
+    radial-gradient(circle at 24px 6px,#e3c985 0 2px,rgba(227,201,133,.16) 2.7px,transparent 4px) 0 0/48px 11px repeat-x,
+    radial-gradient(circle at 40px 6px,#39885b 0 2.1px,rgba(57,136,91,.16) 2.7px,transparent 4px) 0 0/48px 11px repeat-x,
+    linear-gradient(180deg,transparent 0 2px,rgba(215,189,125,.38) 2px 3px,transparent 3px);
+  filter:drop-shadow(0 1px 5px rgba(215,189,125,.16));
+}
+main > section > h2::after {
+  content:"❄";
+  display:inline-block;
+  margin-left:2px;
+  color:#d7bd7d;
+  font-size:.56em;
+  line-height:1;
+  opacity:.68;
+  transform:translateY(-.22em);
+  text-shadow:0 0 12px rgba(215,189,125,.22);
+}
+.hero-main, #vod .card, #tools .tool, #tournaments .card {
+  border-top-color:rgba(48,115,73,.42) !important;
+}
+footer {
+  position:relative;
+}
+footer::before {
+  content:"✦  MERRY CHRISTMAS  ✦";
+  display:block;
+  margin:0 auto 12px;
+  color:#d7bd7d;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.24em;
+  opacity:.72;
+}
+body:not(:has(> header)) > main {
+  position:relative;
+}
+body:not(:has(> header)) > main::before {
+  content:"";
+  position:absolute;
+  top:-12px;
+  right:30px;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#ff9aa5 0 5%,#d51e35 30%,#780d21 100%);
+  border:1px solid rgba(231,204,143,.85);
+  box-shadow:0 0 0 3px rgba(31,91,56,.25),0 5px 14px rgba(0,0,0,.3),0 0 16px rgba(213,30,53,.18);
+  pointer-events:none;
+}
+body:not(:has(> header)) > main::after {
+  content:"";
+  position:absolute;
+  top:-23px;
+  right:38px;
+  width:1px;
+  height:12px;
+  background:linear-gradient(#d7bd7d,#a80f29);
+  opacity:.8;
+  pointer-events:none;
+}
+@media(max-width:600px) {
+  body > header::before, body > header.top::before {
+    left:14px;right:14px;
+  }
+  main > section > h2::after { font-size:.5em; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  body > header::before, body > header.top::before {
+    animation:holidayLightsGlow 3.8s ease-in-out infinite alternate;
+  }
+  @keyframes holidayLightsGlow {
+    from { opacity:.62;filter:drop-shadow(0 1px 3px rgba(215,189,125,.08)); }
+    to { opacity:1;filter:drop-shadow(0 1px 7px rgba(215,189,125,.22)); }
+  }
+}
+</style>
+
 </body>
 </html>
