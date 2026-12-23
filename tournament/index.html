@@ -35,6 +35,29 @@ iframe{display:block;width:100%;height:100%;border:0}
 }
 .tournament-parent-back span:first-child { color:#d3b16e !important; }
 </style>
+
+<style id="christmas-back-button-snow">
+.tournament-parent-back { position:fixed; overflow:hidden; }
+.tournament-parent-back .holiday-snow-cap {
+  position:absolute; top:0; left:7px; right:7px; height:6px; z-index:2;
+  pointer-events:none; opacity:1;
+  border-radius:999px 999px 45% 40%;
+  clip-path:polygon(0 0,100% 0,100% 48%,90% 70%,82% 48%,73% 75%,62% 48%,51% 74%,42% 47%,31% 73%,20% 49%,10% 72%,0 50%);
+  background:linear-gradient(180deg,#fff,#e4eee8 70%,#c7d9ce);
+  box-shadow:0 2px 4px #0003;
+}
+</style>
+<script id="christmas-back-button-snow-init">
+(() => {
+  const button=document.querySelector('.tournament-parent-back');
+  if(!button||button.querySelector('.holiday-snow-cap')) return;
+  const cap=document.createElement('span');
+  cap.className='holiday-snow-cap';
+  cap.setAttribute('aria-hidden','true');
+  button.appendChild(cap);
+})();
+</script>
+
 </head>
 <body>
 <a class="tournament-parent-back" href="https://deadbyend.com/" onclick="window.top.location.replace('https://deadbyend.com/'); return false;" aria-label="Back to the main website"><span aria-hidden="true">←</span><span>BACK</span></a>
