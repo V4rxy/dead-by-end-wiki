@@ -2081,6 +2081,33 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
     #tools .toolbox-ad-content { width:100% !important; }
   }
 </style>
+
+<style id="holiday-background-snow">
+/* A quiet, layered snowfall that stays behind the page interface. */
+#holidaySnow {
+  position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  contain:strict; isolation:isolate;
+}
+body > header, body > main, body > footer, body > .tournament-parent-back {
+  position:relative; z-index:1;
+}
+#holidaySnow .holiday-snowflake {
+  position:absolute; top:-12px; left:0; width:var(--snow-size); height:var(--snow-size);
+  border-radius:50%; background:rgba(245,250,255,.92);
+  opacity:var(--snow-opacity); filter:blur(var(--snow-blur));
+  box-shadow:0 0 5px rgba(232,245,255,.22);
+  will-change:transform;
+  animation:holidaySnowFall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+@keyframes holidaySnowFall {
+  0% { transform:translate3d(0,-3vh,0); }
+  25% { transform:translate3d(calc(var(--snow-drift) * .28),25vh,0); }
+  50% { transform:translate3d(calc(var(--snow-drift) * -.18),52vh,0); }
+  75% { transform:translate3d(calc(var(--snow-drift) * .62),78vh,0); }
+  100% { transform:translate3d(var(--snow-drift),108vh,0); }
+}
+@media(prefers-reduced-motion:reduce) { #holidaySnow { display:none !important; } }
+</style>
 </head>
 <body>
 
