@@ -2075,193 +2075,185 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 })();
 </script>
 
-<style id="christmas-holiday-theme">
+
+
+
+<style id="christmas-winter-finish">
 :root {
-  --holiday-red:#c91e39;
-  --holiday-red-bright:#ef4053;
-  --holiday-green:#167a49;
-  --holiday-green-bright:#2eaa69;
-  --holiday-gold:#e9c878;
+  --winter-pine:#174c38;
+  --winter-pine-light:#2c7654;
+  --winter-berry:#a9213a;
+  --winter-berry-light:#d13a4c;
+  --winter-gold:#d8b66c;
 }
 body.christmas-theme {
   background:
-    radial-gradient(ellipse at 12% -10%,rgba(191,25,55,.19),transparent 38rem),
-    radial-gradient(ellipse at 95% 10%,rgba(22,122,73,.16),transparent 34rem),
+    radial-gradient(ellipse at 9% 0%,rgba(139,30,52,.13),transparent 34rem),
+    radial-gradient(ellipse at 92% 12%,rgba(25,91,61,.16),transparent 38rem),
     var(--bg,#08090e) !important;
 }
 .christmas-theme header {
-  border-bottom-color:rgba(46,170,105,.28) !important;
-  box-shadow:0 8px 30px rgba(0,0,0,.12);
+  border-bottom:1px solid rgba(87,139,108,.24) !important;
+  background:rgba(7,13,11,.88) !important;
+}
+.christmas-theme header::after {
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(169,33,58,.5),rgba(216,182,108,.4),rgba(44,118,84,.55),transparent);
+  pointer-events:none;
+}
+.christmas-theme .brand::before {
+  background:linear-gradient(145deg,#174c38 0%,#1f6547 48%,#a9213a 100%) !important;
+  box-shadow:0 5px 22px rgba(23,76,56,.28),inset 0 0 0 1px rgba(255,255,255,.12) !important;
 }
 .christmas-theme nav a:hover {
-  background:rgba(22,122,73,.18) !important;
-  color:#eafff1 !important;
-}
-.christmas-theme #status h1::before,
-.christmas-theme .event small,
-.christmas-theme #miniTournamentPreview .mini-round h3 {
-  color:#55c887 !important;
-  text-shadow:0 0 14px rgba(46,170,105,.2);
+  color:#f3f6ed !important;
+  background:rgba(36,103,70,.2) !important;
 }
 .christmas-theme .card {
-  border-color:rgba(46,170,105,.17);
+  border-color:rgba(75,127,94,.2) !important;
 }
-.christmas-theme .btn,
-.christmas-theme button,
-.christmas-theme [role="button"],
-.christmas-theme .mini-game-tab,
-.christmas-theme .guess-answer,
-.christmas-theme a.button,
-.christmas-theme a.btn,
-.christmas-theme input[type="button"],
-.christmas-theme input[type="submit"] {
-  background-image:linear-gradient(115deg,#b51632 0%,#d9233d 52%,#167a49 100%) !important;
-  border-color:rgba(76,190,126,.72) !important;
-  box-shadow:0 6px 20px rgba(19,119,69,.2),0 4px 16px rgba(190,22,52,.13) !important;
+.christmas-theme .hero-main {
+  background:
+    radial-gradient(ellipse at 88% 82%,rgba(24,98,63,.13),transparent 45%),
+    linear-gradient(145deg,rgba(20,28,24,.97),rgba(13,17,17,.98)) !important;
+  border-color:rgba(68,126,88,.3) !important;
+}
+.christmas-theme .hero-live-label,
+.christmas-theme .eyebrow {
+  color:#8ab99a !important;
+}
+.christmas-theme .hero-live-dot {
+  background:#4da873 !important;
+  box-shadow:0 0 0 4px rgba(77,168,115,.13),0 0 14px rgba(77,168,115,.32) !important;
+}
+.christmas-theme .btn:not(.alt),
+.christmas-theme button:not(.alt),
+.christmas-theme input[type="submit"],
+.christmas-theme input[type="button"] {
+  background:linear-gradient(112deg,#a9213a 0%,#861d32 56%,#175c40 100%) !important;
+  border-color:rgba(216,182,108,.38) !important;
+  box-shadow:0 5px 18px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+.christmas-theme .btn.alt {
+  background:linear-gradient(145deg,#17231d,#101714) !important;
+  border-color:rgba(76,131,95,.34) !important;
+  color:#dce9df !important;
+  box-shadow:none !important;
 }
 .christmas-theme .btn:hover,
-.christmas-theme button:hover,
-.christmas-theme [role="button"]:hover,
-.christmas-theme .mini-game-tab:hover,
-.christmas-theme .guess-answer:hover {
-  background-image:linear-gradient(115deg,#d51c3d 0%,#ed354a 48%,#20965a 100%) !important;
-  border-color:#66d497 !important;
-  filter:brightness(1.08) !important;
+.christmas-theme button:hover {
+  filter:brightness(1.1) !important;
 }
-.holiday-garland {
-  position:fixed; z-index:10020; top:0; left:0; right:0; height:13px;
-  pointer-events:none;
-  background:
-    radial-gradient(circle at 10px 5px,#f3d58a 0 2px,transparent 3px) 0 0/52px 13px repeat-x,
-    linear-gradient(177deg,transparent 0 45%,#17663e 47% 58%,transparent 60%) 0 0/100% 13px no-repeat;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.38));
+.christmas-theme .event small,
+.christmas-theme #miniTournamentPreview .mini-round h3 {
+  color:#d5b875 !important;
 }
-.holiday-garland::before,.holiday-garland::after {
-  content:""; position:absolute; top:0; width:35px; height:24px;
-  background:
-    radial-gradient(ellipse at 25% 48%,#ef4053 0 30%,transparent 33%),
-    radial-gradient(ellipse at 75% 48%,#ef4053 0 30%,transparent 33%),
-    radial-gradient(circle at 50% 52%,#e9c878 0 13%,#a90e2d 17% 100%);
-  filter:drop-shadow(0 2px 4px #0008);
+.christmas-theme .event::before {
+  background:#b42b43 !important;
+  box-shadow:0 0 0 5px rgba(180,43,67,.12) !important;
 }
-.holiday-garland::before { left:7%; }
-.holiday-garland::after { right:7%; }
-.holiday-ribbon {
-  position:absolute; z-index:4; top:22px; right:-42px; width:176px;
-  padding:7px 8px; transform:rotate(35deg);
-  color:#fff6e8; text-align:center; font-size:9px; line-height:1.2;
-  font-weight:950; letter-spacing:.16em;
-  background:linear-gradient(90deg,#a90e2d,#e32a45 48%,#a90e2d);
-  border-top:2px solid #e9c878; border-bottom:2px solid #e9c878;
-  box-shadow:0 5px 16px #0007;
-  pointer-events:none;
+.christmas-theme .links a:hover {
+  border-color:rgba(71,142,96,.48) !important;
+  background:rgba(25,82,55,.22) !important;
 }
-.holiday-trees {
-  position:fixed; z-index:2; left:0; right:0; bottom:0; height:150px;
-  display:flex; justify-content:space-between; align-items:flex-end;
-  padding:0 14px; pointer-events:none; opacity:.48;
+.christmas-theme footer {
+  border-top-color:rgba(75,127,94,.22) !important;
+  background:linear-gradient(180deg,rgba(8,16,12,.18),rgba(8,16,12,.58)) !important;
 }
-.holiday-tree { position:relative; width:92px; height:135px; filter:drop-shadow(0 5px 10px #0008); }
-.holiday-tree span {
-  position:absolute; left:50%; transform:translateX(-50%);
-  background:linear-gradient(135deg,#2da866 0%,#176c43 56%,#0b3d2b 100%);
-  clip-path:polygon(50% 0,0 100%,100% 100%);
+.holiday-bow {
+  position:absolute; z-index:2; top:17px; right:24px; width:64px; height:46px;
+  opacity:.92; transform:rotate(7deg); pointer-events:none;
+  filter:drop-shadow(0 5px 7px rgba(0,0,0,.35));
 }
-.holiday-tree span:nth-child(1) { top:12px; width:47px; height:48px; }
-.holiday-tree span:nth-child(2) { top:38px; width:70px; height:58px; }
-.holiday-tree span:nth-child(3) { top:69px; width:92px; height:63px; }
-.holiday-tree i {
-  position:absolute; left:42px; bottom:0; width:10px; height:20px;
-  background:linear-gradient(90deg,#754326,#a66a3c,#57301f); border-radius:2px;
+.holiday-bow svg { display:block; width:100%; height:100%; overflow:visible; }
+.holiday-tree-etching {
+  position:absolute; z-index:0; right:clamp(18px,5vw,62px); bottom:-13px;
+  width:clamp(116px,17vw,190px); height:auto; opacity:.34;
+  pointer-events:none; mix-blend-mode:screen;
+  filter:drop-shadow(0 0 18px rgba(34,112,72,.12));
 }
-.holiday-tree b {
-  position:absolute; top:0; left:37px; color:#f4d77e; font-size:21px;
-  line-height:1; text-shadow:0 0 12px rgba(244,215,126,.65);
+.christmas-theme .hero-main > *:not(.holiday-tree-etching):not(.holiday-bow) {
+  position:relative; z-index:1;
 }
-.holiday-tree b::before { content:"✦"; }
-.holiday-tree .ornament {
-  position:absolute; z-index:2; width:7px; height:7px; border-radius:50%;
-  background:#e83c54; box-shadow:0 0 8px #e83c5488;
+.holiday-season-tag {
+  display:inline-flex; align-items:center; gap:7px; margin-left:10px;
+  padding:3px 8px; border:1px solid rgba(216,182,108,.3); border-radius:999px;
+  color:#d7c18f; background:rgba(120,37,51,.12);
+  font-size:9px; font-weight:850; letter-spacing:.13em; vertical-align:middle;
 }
-.holiday-tree .ornament:nth-of-type(1) { top:54px; left:30px; }
-.holiday-tree .ornament:nth-of-type(2) { top:82px; left:59px; background:#f0d27b; }
-.holiday-tree .ornament:nth-of-type(3) { top:103px; left:23px; background:#e83c54; }
-.holiday-tree-right { transform:scale(.82); transform-origin:bottom right; }
+.holiday-season-tag::before {
+  content:""; width:5px; height:5px; border-radius:50%;
+  background:#b9344d; box-shadow:0 0 8px rgba(185,52,77,.6);
+}
 #holidaySnow {
   position:fixed; z-index:10010; inset:0; overflow:hidden;
   pointer-events:none; contain:strict;
 }
 .holiday-snowflake {
-  position:absolute; top:-12vh; left:0; display:block; border-radius:50%;
+  position:absolute; top:-9vh; left:0; display:block; border-radius:50%;
   width:var(--snow-size); height:var(--snow-size);
-  opacity:0; background:radial-gradient(circle at 35% 30%,#fff 0 35%,#d9edff 58%,rgba(211,234,255,.25) 100%);
-  box-shadow:0 0 9px rgba(220,241,255,.38);
+  opacity:0; background:radial-gradient(circle at 35% 30%,#fff 0 28%,#e9f3f2 58%,rgba(220,237,235,.2) 100%);
+  box-shadow:0 0 7px rgba(225,242,239,.22);
   filter:blur(var(--snow-blur));
   animation:holidaySnowFall var(--snow-duration) linear var(--snow-delay) infinite;
   will-change:transform,opacity;
 }
 @keyframes holidaySnowFall {
-  0% { transform:translate3d(0,-12vh,0) rotate(0deg); opacity:0; }
+  0% { transform:translate3d(0,-10vh,0); opacity:0; }
   12% { opacity:var(--snow-opacity); }
-  86% { opacity:var(--snow-opacity); }
-  100% { transform:translate3d(var(--snow-drift),112vh,0) rotate(320deg); opacity:0; }
+  88% { opacity:var(--snow-opacity); }
+  100% { transform:translate3d(var(--snow-drift),110vh,0); opacity:0; }
 }
 @media(max-width:700px) {
-  .holiday-trees { height:105px; padding:0 2px; opacity:.28; }
-  .holiday-tree { transform:scale(.62); transform-origin:bottom left; }
-  .holiday-tree-right { transform:scale(.55); transform-origin:bottom right; }
-  .holiday-ribbon { top:17px; right:-54px; }
-  .holiday-garland::before { left:3%; }
-  .holiday-garland::after { right:3%; }
+  .holiday-bow { top:13px; right:14px; width:48px; height:35px; opacity:.78; }
+  .holiday-tree-etching { right:4px; width:112px; opacity:.2; }
+  .holiday-season-tag { margin-left:5px; font-size:8px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .holiday-snowflake { animation:none !important; display:none !important; }
 }
 </style>
-<script id="christmas-holiday-effects">
+<script id="christmas-winter-effects">
 (() => {
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.body.classList.add('christmas-theme');
 
-  const garland = document.createElement('div');
-  garland.className = 'holiday-garland';
-  garland.setAttribute('aria-hidden','true');
-  document.body.appendChild(garland);
-
-  const trees = document.createElement('div');
-  trees.className = 'holiday-trees';
-  trees.setAttribute('aria-hidden','true');
-  trees.innerHTML =
-    '<div class="holiday-tree"><span></span><span></span><span></span><i></i><b></b><em class="ornament"></em><em class="ornament"></em><em class="ornament"></em></div>' +
-    '<div class="holiday-tree holiday-tree-right"><span></span><span></span><span></span><i></i><b></b><em class="ornament"></em><em class="ornament"></em><em class="ornament"></em></div>';
-  document.body.appendChild(trees);
-
-  const ribbonTarget = document.querySelector('body.tournament-only #tournaments .card') ||
-    document.querySelector('#status > .card, main > section:first-of-type .card');
-  if (ribbonTarget && !ribbonTarget.querySelector('.holiday-ribbon')) {
-    const ribbon = document.createElement('div');
-    ribbon.className = 'holiday-ribbon';
-    ribbon.textContent = 'MERRY CHRISTMAS';
-    ribbon.setAttribute('aria-hidden','true');
-    ribbonTarget.appendChild(ribbon);
+  const hero = document.querySelector('.hero-main');
+  if (hero && !hero.querySelector('.holiday-tree-etching')) {
+    const bow = document.createElement('div');
+    bow.className = 'holiday-bow';
+    bow.setAttribute('aria-hidden','true');
+    bow.innerHTML = '<svg viewBox="0 0 90 58" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="winterRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e45b68"/><stop offset=".5" stop-color="#a91f38"/><stop offset="1" stop-color="#73182b"/></linearGradient><linearGradient id="winterGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1d899"/><stop offset="1" stop-color="#b9904c"/></linearGradient></defs><path d="M42 26C25 3 5 3 8 20c2 12 17 17 34 13L24 54l17-5 7-19Z" fill="url(#winterRibbon)" stroke="url(#winterGold)" stroke-width="1.2"/><path d="M48 26C65 3 85 3 82 20c-2 12-17 17-34 13l18 21-17-5-7-19Z" fill="url(#winterRibbon)" stroke="url(#winterGold)" stroke-width="1.2"/><path d="M43 25 35 54l12-7 8 7-5-29" fill="#9e1c35" stroke="url(#winterGold)" stroke-width="1.1"/><ellipse cx="45" cy="27" rx="7" ry="6" fill="url(#winterGold)"/><path d="M44 24 47 30M40 27 50 27" stroke="#8b1b30" stroke-width="1.2" stroke-linecap="round"/></svg>';
+    const tree = document.createElement('div');
+    tree.className = 'holiday-tree-etching';
+    tree.setAttribute('aria-hidden','true');
+    tree.innerHTML = '<svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="winterTree" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8dc2a0" stop-opacity=".9"/><stop offset="1" stop-color="#235d43" stop-opacity=".55"/></linearGradient></defs><path d="M90 23 94 34 106 35 97 43 100 55 90 49 80 55 83 43 74 35 86 34Z" fill="#d8b66c" opacity=".86"/><path d="M90 48C81 61 71 68 59 77c8 1 14 0 21-3-13 14-26 23-43 31 11 3 20 2 29-2-14 17-29 29-48 40 19 4 34 1 48-5-13 17-24 28-42 42 22 7 43 4 66-5v26h20v-26c23 9 44 12 66 5-18-14-29-25-42-42 14 6 29 9 48 5-19-11-34-23-48-40 9 4 18 5 29 2-17-8-30-17-43-31 7 3 13 4 21 3-12-9-22-16-31-29Z" fill="url(#winterTree)" opacity=".35" stroke="#82b99a" stroke-opacity=".72" stroke-width="1.2" stroke-linejoin="round"/><path d="M90 48v154M84 76 54 96m42-20 30 20M73 111 38 139m69-28 35 28M74 146 45 171m61-25 29 25" stroke="#b1d3b8" stroke-opacity=".44" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M90 63 81 78m18-12 9 14M65 100l-13 7m62-9 14 9M54 133l-12 7m96-7 13 7M64 160l-13 9m78-9 13 9" stroke="#d1e4d5" stroke-opacity=".28" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M79 91c10 6 12 6 22 0M63 125c17 8 37 8 54 0M55 157c21 8 49 8 70 0" stroke="#d8b66c" stroke-opacity=".55" stroke-width="1" fill="none"/><circle cx="72" cy="104" r="3.1" fill="#b82e48"/><circle cx="111" cy="119" r="3.1" fill="#d8b66c"/><circle cx="87" cy="148" r="3.1" fill="#b82e48"/><circle cx="121" cy="163" r="2.6" fill="#d8b66c"/><path d="M80 203h20" stroke="#d8b66c" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>';
+    hero.append(bow, tree);
+    const label = hero.querySelector('.hero-live-label');
+    if (label && !label.querySelector('.holiday-season-tag')) {
+      const tag = document.createElement('span');
+      tag.className = 'holiday-season-tag';
+      tag.textContent = 'WINTER SEASON';
+      label.appendChild(tag);
+    }
   }
 
   if (!reduced) {
     const snow = document.createElement('div');
     snow.id = 'holidaySnow';
     snow.setAttribute('aria-hidden','true');
-    const count = window.innerWidth < 700 ? 38 : 68;
+    const count = window.innerWidth < 700 ? 24 : 38;
     for (let i = 0; i < count; i++) {
       const flake = document.createElement('span');
       flake.className = 'holiday-snowflake';
-      const size = 2 + Math.random() * (i % 8 === 0 ? 5 : 3.2);
+      const size = 2.2 + Math.random() * (i % 7 === 0 ? 4.8 : 2.5);
       flake.style.left = (Math.random() * 100) + 'vw';
       flake.style.setProperty('--snow-size', size.toFixed(1) + 'px');
-      flake.style.setProperty('--snow-duration', (11 + Math.random() * 19).toFixed(1) + 's');
-      flake.style.setProperty('--snow-delay', (-Math.random() * 26).toFixed(1) + 's');
-      flake.style.setProperty('--snow-drift', (Math.random() * 110 - 55).toFixed(1) + 'px');
-      flake.style.setProperty('--snow-opacity', (.3 + Math.random() * .62).toFixed(2));
-      flake.style.setProperty('--snow-blur', (Math.random() * 1.2).toFixed(1) + 'px');
+      flake.style.setProperty('--snow-duration', (17 + Math.random() * 19).toFixed(1) + 's');
+      flake.style.setProperty('--snow-delay', (-Math.random() * 32).toFixed(1) + 's');
+      flake.style.setProperty('--snow-drift', (Math.random() * 75 - 37.5).toFixed(1) + 'px');
+      flake.style.setProperty('--snow-opacity', (.26 + Math.random() * .48).toFixed(2));
+      flake.style.setProperty('--snow-blur', (Math.random() * .8).toFixed(1) + 'px');
       snow.appendChild(flake);
     }
     document.body.appendChild(snow);
