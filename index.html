@@ -5259,36 +5259,7 @@ body > header::after, body > header.top::after {
 }
 </style>
 
-<style id="deadbyend-holiday-finish">
-:root{--bg:#09090d!important;--surface:#111116!important;--surface-2:#18181f!important;--surface-3:#22222b!important;--panel:#111116!important;--panel-2:#18181f!important;--line:rgba(235,230,220,.12)!important;--text:#f5f2ef!important;--muted:#a6a1a0!important;--blood:#d51f35!important;--live:#e12b40!important;--purple:#d51f35!important}
-body{background-color:#09090d!important;background-image:radial-gradient(ellipse at 12% 0%,rgba(139,17,36,.16),transparent 34rem),radial-gradient(ellipse at 88% 18%,rgba(128,91,48,.07),transparent 30rem),linear-gradient(180deg,#0b0a0e 0%,#09090d 58%,#08080b 100%)!important;color:#f5f2ef!important}
-body::after,body>header::after,body>header.top::after,body>header::before,body>header.top::before{content:none!important}
-body>header,body>header.top{background:rgba(10,9,13,.94)!important;border-bottom:1px solid rgba(226,215,204,.12)!important;box-shadow:0 12px 34px rgba(0,0,0,.28)!important}
-h1,h2,h3,h4{color:#f5f2ef!important}.eyebrow,.hero-kicker,.event small{color:#d7a66b!important}
-.card,.hero-main,.hero-chat,.tool,.login,.compose,.field,.mini-bracket-shell,#history .card,#tools .tool,#bracketAdminPanel,.stat,.game-stat{background:linear-gradient(145deg,rgba(25,23,27,.98),rgba(14,13,17,.99))!important;border-color:rgba(218,205,193,.12)!important;box-shadow:0 16px 38px rgba(0,0,0,.27)!important}
-#status>.hero-layout .hero-main{position:relative!important;overflow:hidden!important;border:1px solid rgba(218,205,193,.17)!important;border-top:2px solid #a91d31!important;background:radial-gradient(ellipse at 92% 8%,rgba(163,24,47,.19),transparent 48%),linear-gradient(145deg,#19151a,#100f14)!important}
-#status>.hero-layout .hero-main::after{background:radial-gradient(circle,rgba(194,31,54,.12),transparent 68%)!important}
-.hero-live-dot,.dot{background:#e12b40!important}.status-answer.on{color:#e6c28f!important}
-.pill,.tag,.hero-chip,.channel-pill{color:#e8d6c4!important;background:rgba(120,27,43,.17)!important;border:1px solid rgba(213,31,53,.25)!important}
-a:not(.btn):not(.button):not(.brand):not(.install-bot){color:#e2b982!important}a:not(.btn):not(.button):not(.brand):not(.install-bot):hover{color:#ffe0b6!important}
-button:not(:disabled):not(.correct):not(.wrong),input[type="button"]:not(:disabled),input[type="submit"]:not(:disabled),input[type="reset"]:not(:disabled),.btn:not(.correct):not(.wrong),a.btn,a.button,.button:not(.correct):not(.wrong),[role="button"]:not([aria-disabled="true"]),.install-bot,.tournament-parent-back{color:#fff!important;background:linear-gradient(180deg,#e43b4e 0%,#c51d34 58%,#941328 100%)!important;border:1px solid rgba(255,173,181,.35)!important;border-bottom:2px solid #721020!important;box-shadow:0 6px 17px rgba(155,13,37,.2),inset 0 1px 0 rgba(255,255,255,.18)!important;text-shadow:0 1px 1px rgba(70,0,12,.3)!important}
-button:not(:disabled):not(.correct):not(.wrong):hover,.btn:hover,a.btn:hover,a.button:hover,.button:hover,[role="button"]:not([aria-disabled="true"]):hover,.install-bot:hover,.tournament-parent-back:hover{background:linear-gradient(180deg,#f45162 0%,#dc2942 58%,#ad1730 100%)!important;transform:translateY(-1px)}
-input:not([type="checkbox"]):not([type="radio"]),textarea,select{background:#100e13!important;border-color:rgba(218,205,193,.17)!important;color:#f5f2ef!important}
-footer::before{content:none!important}.holiday-bow,#holidaySnow{display:none!important}
-.holiday-hero-lights{position:absolute;z-index:5;top:0;left:5%;width:90%;height:35px;pointer-events:none;opacity:.9;overflow:visible}
-.holiday-hero-lights svg{display:block;width:100%;height:100%;overflow:visible}
-.holiday-hero-lights .wire{fill:none;stroke:rgba(190,166,139,.58);stroke-width:1.35;stroke-linecap:round}
-.holiday-hero-lights .bulb{stroke:rgba(255,225,188,.5);stroke-width:.7}
-.holiday-hero-lights .bulb-red{fill:#d83b4c;filter:drop-shadow(0 0 4px rgba(230,55,76,.62))}
-.holiday-hero-lights .bulb-gold{fill:#e5bd78;filter:drop-shadow(0 0 4px rgba(229,189,120,.58))}
-.holiday-hero-lights .bulb-cream{fill:#f0dfc2;filter:drop-shadow(0 0 4px rgba(240,223,194,.48))}
-.holiday-hero-bauble{position:absolute;z-index:4;right:26px;top:28px;width:17px;height:17px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 27%,#ffb5ae 0 5%,#d52a40 28%,#741024 100%);border:1px solid rgba(245,211,170,.7);box-shadow:0 3px 10px rgba(0,0,0,.35),0 0 13px rgba(213,42,64,.18)}
-.holiday-hero-bauble::before{content:"";position:absolute;left:6px;top:-5px;width:4px;height:5px;border:1px solid #c9a879;border-bottom:0;border-radius:3px 3px 0 0}
-@media(max-width:760px){.holiday-hero-lights{left:4%;width:92%;height:27px}.holiday-hero-bauble{right:15px;top:25px;width:13px;height:13px}.holiday-hero-bauble::before{left:4px}}
-</style>
-<script id="deadbyend-holiday-details">
-(()=>{const decorate=()=>{document.querySelectorAll('#holidaySnow,.holiday-bow').forEach(n=>n.remove());const hero=document.querySelector('#status .hero-main,.hero-main');if(!hero||hero.querySelector('.holiday-hero-lights'))return;const lights=document.createElement('div');lights.className='holiday-hero-lights';lights.setAttribute('aria-hidden','true');lights.innerHTML='<svg viewBox="0 0 900 42" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path class="wire" d="M0 3 C110 29 175 7 285 18 S470 31 590 15 S780 6 900 20"/><g><path class="wire" d="M70 15v6M165 13v7M260 16v7M355 22v7M450 25v7M545 21v7M640 14v7M735 10v7M830 15v7"/><circle class="bulb bulb-red" cx="70" cy="25" r="5"/><circle class="bulb bulb-gold" cx="165" cy="22" r="4.5"/><circle class="bulb bulb-cream" cx="260" cy="25" r="4.5"/><circle class="bulb bulb-red" cx="355" cy="31" r="5"/><circle class="bulb bulb-gold" cx="450" cy="34" r="4.5"/><circle class="bulb bulb-cream" cx="545" cy="28" r="4.5"/><circle class="bulb bulb-red" cx="640" cy="21" r="5"/><circle class="bulb bulb-gold" cx="735" cy="17" r="4.5"/><circle class="bulb bulb-cream" cx="830" cy="22" r="4.5"/></g></svg>';hero.appendChild(lights);const ornament=document.createElement('span');ornament.className='holiday-hero-bauble';ornament.setAttribute('aria-hidden','true');hero.appendChild(ornament)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorate,{once:true});else decorate()})();
-</script>
+
 
 </body>
 </html>
