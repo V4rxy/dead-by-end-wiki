@@ -2033,6 +2033,53 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 }
 </style>
 
+<style id="adsense-side-rails">
+  #tools .toolbox-ad-layout {
+    display:grid !important;
+    grid-template-columns:160px minmax(0,1fr) !important;
+    align-items:start !important;
+    column-gap:24px !important;
+    width:100% !important;
+  }
+  #tools .toolbox-ad-layout > .toolbox-ad-rail {
+    display:block !important;
+    position:static !important;
+    grid-column:1 !important;
+    grid-row:1 !important;
+    width:160px !important;
+    min-width:160px !important;
+  }
+  #tools .toolbox-ad-content {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
+  #tools .toolbox-ad-inner { width:160px; background:transparent !important; border:0 !important; box-shadow:none !important; }
+  #tools .toolbox-ad-rail ins.adsbygoogle {
+    display:inline-block;
+    width:160px;
+    height:600px;
+    background:transparent !important;
+    color-scheme:dark;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+  #tools .ad-support-note {
+    margin:0 0 9px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.45;
+    text-align:center;
+  }
+  @media (max-width:1699px) {
+    #tools .toolbox-ad-layout { display:block !important; }
+    #tools .toolbox-ad-layout > .toolbox-ad-rail { display:none !important; }
+    #tools .toolbox-ad-content { width:100% !important; }
+  }
+</style>
+
+
 <style id="holiday-background-snow">
 /* A quiet, layered snowfall that stays behind the page interface. */
 #holidaySnow {
@@ -2455,6 +2502,10 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
 }
 
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6494699502447464"
+     crossorigin="anonymous"></script>
+
+
 </head>
 <body>
 
@@ -2565,7 +2616,13 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
 
   <section id="tools">
     <div class="toolbox-ad-layout">
-      <div class="toolbox-ad-content">
+<aside class="toolbox-ad-rail" aria-label="Advertisement">
+        <div class="toolbox-ad-inner">
+          <p class="ad-support-note">Ads help me keep the site online.</p>
+          <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="3135984436" data-ad-format="vertical" data-full-width-responsive="false"></ins>
+        </div>
+      </aside>
+            <div class="toolbox-ad-content">
         <h2>The toolbox</h2>
         <div class="grid">
       <div class="card tool">
@@ -4764,6 +4821,25 @@ button.active, .btn.active, .mini-game-tab.active, [aria-pressed="true"] {
 </script>
 
 
+<script id="adsense-side-rail-init">
+(() => {
+  document.querySelectorAll('#tools .toolbox-ad-rail ins.adsbygoogle').forEach(ad => {
+    if (!/^\d+$/.test(ad.dataset.adSlot || '')) return;
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+    catch (error) { console.warn('AdSense side ad could not initialize:', error); }
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
 <script id="christmas-editorial-effects">
 (() => {
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5043,10 +5119,5 @@ iframe { border-color:rgba(215,189,125,.17) !important; }
 }
 </style>
 
-<style id="homepage-no-ads-layout">
-#tools .toolbox-ad-layout {display:block !important;width:100% !important;}
-#tools .toolbox-ad-content {width:100% !important;min-width:0 !important;grid-column:auto !important;}
-#tools .toolbox-ad-rail {display:none !important;}
-</style>
 </body>
 </html>
