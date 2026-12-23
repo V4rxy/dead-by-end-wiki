@@ -2784,5 +2784,76 @@ iframe { border-color:rgba(215,189,125,.17) !important; }
 }
 </style>
 
+
+<style id="vod-card-compact-fix">
+/* VOD tiles are clickable cards, not oversized red action buttons. */
+#vodGrid {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr)) !important;
+  gap:14px !important;
+}
+#vodGrid > .card.tool[role="button"] {
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:10px !important;
+  color:#f5f1e8 !important;
+  text-align:left !important;
+  cursor:pointer !important;
+  background:linear-gradient(145deg,#17251b 0%,#101912 100%) !important;
+  background-image:linear-gradient(145deg,#17251b 0%,#101912 100%) !important;
+  border:1px solid rgba(215,189,125,.17) !important;
+  border-bottom:1px solid rgba(215,189,125,.17) !important;
+  border-radius:13px !important;
+  box-shadow:0 9px 22px rgba(0,0,0,.2) !important;
+  text-shadow:none !important;
+  transform:none !important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease !important;
+}
+#vodGrid > .card.tool[role="button"]:hover,
+#vodGrid > .card.tool[role="button"]:focus-visible {
+  color:#fff !important;
+  background:linear-gradient(145deg,#1b2c20 0%,#121d15 100%) !important;
+  border-color:rgba(215,189,125,.42) !important;
+  box-shadow:0 12px 26px rgba(0,0,0,.28),0 0 0 1px rgba(215,189,125,.06) !important;
+  transform:translateY(-2px) !important;
+}
+#vodGrid > .card.tool[role="button"] img {
+  display:block !important;
+  width:100% !important;
+  aspect-ratio:16/9 !important;
+  object-fit:cover !important;
+  border-radius:8px !important;
+}
+#vodGrid > .card.tool[role="button"] h3 {
+  font-size:13px !important;
+  line-height:1.35 !important;
+  margin:0 0 6px !important;
+}
+#vodGrid > .card.tool[role="button"] p {
+  font-size:11px !important;
+  line-height:1.45 !important;
+  margin:0 !important;
+}
+#vodGrid > .card.tool[role="button"] span {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:5px !important;
+  margin-top:8px !important;
+  color:#e2c47e !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  letter-spacing:.04em !important;
+}
+@media(max-width:520px) {
+  #vodGrid { grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important; }
+  #vodGrid > .card.tool[role="button"] { padding:8px !important; }
+}
+@media(max-width:360px) {
+  #vodGrid { grid-template-columns:1fr !important; }
+}
+</style>
+
 </body>
 </html>
