@@ -9,6 +9,59 @@
 main{width:min(850px,calc(100% - 32px));margin:64px auto;padding:clamp(24px,5vw,48px);background:var(--panel);border:1px solid #292d38;border-radius:20px;box-shadow:0 24px 80px #0008}
 a{color:#fb923c}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:8px 0 12px}h2{margin-top:32px;font-size:1.2rem}.eyebrow{color:#fb6847;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800}.muted{color:var(--muted)}footer{margin-top:40px;padding-top:20px;border-top:1px solid #292d38;color:var(--muted);font-size:.9rem}
 </style>
+
+<style id="holiday-christmas-buttons">
+/* Christmas Button-inspired finish: lacquered cranberry red, soft highlight, restrained evergreen edge. */
+:root { --holiday-button-red:#a91f38; --holiday-button-red-dark:#74182b; --holiday-button-green:#24583d; --holiday-button-gold:#d7b878; }
+button,
+input[type="button"], input[type="submit"], input[type="reset"],
+.btn, a.button, .button, [role="button"] {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#fff !important;
+  background:linear-gradient(180deg,#d94a5b 0%,#b52740 48%,#841b31 100%) !important;
+  border:1px solid rgba(237,190,157,.58) !important;
+  border-bottom:2px solid var(--holiday-button-green) !important;
+  border-radius:11px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -8px 14px rgba(52,5,19,.18),0 5px 13px rgba(0,0,0,.23) !important;
+  text-shadow:0 1px 1px rgba(65,8,20,.4);
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+button::before,
+input[type="button"]::before, input[type="submit"]::before, input[type="reset"]::before,
+.btn::before, a.button::before, .button::before, [role="button"]::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  left:7%; right:7%; top:2px; height:43%; border-radius:999px 999px 45% 45%;
+  background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0));
+}
+button:hover,
+input[type="button"]:hover, input[type="submit"]:hover, input[type="reset"]:hover,
+.btn:hover, a.button:hover, .button:hover, [role="button"]:hover {
+  filter:brightness(1.1) saturate(1.04);
+  transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -8px 14px rgba(52,5,19,.16),0 8px 18px rgba(0,0,0,.28) !important;
+}
+button:active,
+input[type="button"]:active, input[type="submit"]:active, input[type="reset"]:active,
+.btn:active, a.button:active, .button:active, [role="button"]:active {
+  transform:translateY(1px);
+  filter:brightness(.96);
+}
+button:disabled, input:disabled, .btn[aria-disabled="true"], [role="button"][aria-disabled="true"] {
+  filter:saturate(.45); opacity:.58; cursor:not-allowed;
+}
+/* Keep secondary controls festive but quieter than primary actions. */
+.btn.alt, button.secondary, .button.secondary, [data-variant="secondary"] {
+  background:linear-gradient(180deg,#326b4b 0%,#20543a 55%,#153d2b 100%) !important;
+  border-color:rgba(188,215,177,.45) !important;
+  border-bottom-color:#9c7941 !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  button, input[type="button"], input[type="submit"], input[type="reset"], .btn, a.button, .button, [role="button"] { transition:none !important; }
+}
+</style>
+
 </head>
 <body><main>
 <div class="eyebrow">DEADBYBOT · Legal</div>
