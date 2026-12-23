@@ -5269,7 +5269,19 @@ body > header::after, body > header.top::after {
 }
 </style>
 
-
+<style id="christmas-knit-header">
+/* Subtle knitted sweater texture on the navigation bar. */
+body > header, body > header.top {
+  background-color:#101a13 !important;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(226,211,180,.045) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(-45deg,rgba(226,211,180,.035) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 6px),
+    linear-gradient(180deg,#18251b 0%,#101a13 100%) !important;
+  background-size:8px 8px,8px 8px,6px 6px,100% 100% !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.055),inset 0 -3px rgba(0,0,0,.18),0 12px 34px rgba(0,0,0,.24) !important;
+}
+</style>
 
 </body>
 </html>
