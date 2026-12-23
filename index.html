@@ -2506,8 +2506,32 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
      crossorigin="anonymous"></script>
 
 
+
+<style id="christmas-string-lights">
+.lights {
+  position:fixed; top:0; left:0; right:0; height:26px; z-index:40;
+  display:flex; justify-content:space-around; pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent);
+}
+.lights i {
+  display:block; width:12px; height:12px; border-radius:50%; margin-top:4px;
+  animation:twinkle 1.6s ease-in-out infinite;
+}
+.lights i:nth-child(4n+1) { background:#d4202e; box-shadow:0 0 10px #d4202e; }
+.lights i:nth-child(4n+2) { background:#f2c35b; box-shadow:0 0 10px #f2c35b; animation-delay:.4s; }
+.lights i:nth-child(4n+3) { background:#4fd17a; box-shadow:0 0 10px #4fd17a; animation-delay:.8s; }
+.lights i:nth-child(4n+4) { background:#5fb8ff; box-shadow:0 0 10px #5fb8ff; animation-delay:1.2s; }
+@keyframes twinkle { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+@media(prefers-reduced-motion:reduce) { .lights i { animation:none; } }
+</style>
+
 </head>
 <body>
+
+<div class="lights" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+
 
 
 <header>
