@@ -2640,8 +2640,23 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
 
   <section id="minecraft-server">
     <h2>Minecraft Server</h2>
-    <div class="card">
-      <p class="hero-intro" style="margin:0">Minecraft server information, connection details and updates will appear here.</p>
+    <div class="card" style="padding:clamp(12px,2vw,22px)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div>
+          <h3 style="margin:0 0 4px">Live World Map</h3>
+          <p class="hero-intro" style="margin:0">Explore the Minecraft world and see who's online.</p>
+        </div>
+        <a class="btn" href="https://deadbyend.lodeway.app/#x=77.56&z=-133.36&zoom=2.72" target="_blank" rel="noopener noreferrer" style="margin:0">OPEN FULL MAP ↗</a>
+      </div>
+      <div style="position:relative;width:100%;height:min(75vh,760px);min-height:420px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#101810">
+        <iframe
+          src="https://deadbyend.lodeway.app/#x=77.56&z=-133.36&zoom=2.72"
+          title="DeadByEnd Minecraft live world map"
+          loading="lazy"
+          allowfullscreen
+          style="display:block;width:100%;height:100%;border:0">
+        </iframe>
+      </div>
     </div>
   </section>
 
