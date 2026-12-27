@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Is dead_by_end live right now? · Fan Hub</title>
-<meta name="description" content="dead_by_end: live status, tournaments, history, glossary, tools and community gallery.">
+<meta name="description" content="An independent DeadByEnd community hub with stream status, VODs, community tournaments, Minecraft server information, mini-games and moderated fan creations.">
+<meta name="theme-color" content="#080e0a">
+<link rel="canonical" href="https://deadbyend.com/">
 <style>
   :root {
     color-scheme: dark;
@@ -2033,53 +2035,6 @@ footer { background:#111113 !important;border-top:1px solid #29292f !important; 
 }
 </style>
 
-<style id="adsense-side-rails">
-  #tools .toolbox-ad-layout {
-    display:grid !important;
-    grid-template-columns:160px minmax(0,1fr) !important;
-    align-items:start !important;
-    column-gap:24px !important;
-    width:100% !important;
-  }
-  #tools .toolbox-ad-layout > .toolbox-ad-rail {
-    display:block !important;
-    position:static !important;
-    grid-column:1 !important;
-    grid-row:1 !important;
-    width:160px !important;
-    min-width:160px !important;
-  }
-  #tools .toolbox-ad-content {
-    grid-column:2 !important;
-    grid-row:1 !important;
-    width:100% !important;
-    min-width:0 !important;
-  }
-  #tools .toolbox-ad-inner { width:160px; background:transparent !important; border:0 !important; box-shadow:none !important; }
-  #tools .toolbox-ad-rail ins.adsbygoogle {
-    display:inline-block;
-    width:160px;
-    height:600px;
-    background:transparent !important;
-    color-scheme:dark;
-    border:0 !important;
-    box-shadow:none !important;
-  }
-  #tools .ad-support-note {
-    margin:0 0 9px;
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.45;
-    text-align:center;
-  }
-  @media (max-width:1699px) {
-    #tools .toolbox-ad-layout { display:block !important; }
-    #tools .toolbox-ad-layout > .toolbox-ad-rail { display:none !important; }
-    #tools .toolbox-ad-content { width:100% !important; }
-  }
-</style>
-
-
 <style id="holiday-background-snow">
 /* A quiet, layered snowfall that stays behind the page interface. */
 #holidaySnow {
@@ -2502,6 +2457,34 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
 }
 
 </style>
+<style id="adsense-policy-safe-placement">
+  .ad-placement {
+    width:min(100%,970px);
+    min-height:100px;
+    margin:42px auto 12px;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    border:1px solid rgba(215,189,125,.13);
+    border-radius:14px;
+    background:rgba(12,20,15,.55);
+  }
+  .ad-placement-label {
+    color:#a9b2a7;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .ad-placement ins.adsbygoogle {
+    display:block;
+    width:100%;
+    min-height:90px;
+    max-width:900px;
+  }
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6494699502447464"
      crossorigin="anonymous"></script>
 
@@ -2525,6 +2508,24 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
 @media(prefers-reduced-motion:reduce) { .lights i { animation:none; } }
 </style>
 
+
+<style id="footer-policy-links">
+  .footer-links {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:8px 18px;
+    margin-top:12px;
+  }
+  .footer-links a {
+    color:#e2c47e !important;
+    font-size:12px;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .footer-links a:hover { color:#fff0c9 !important; }
+</style>
+
 </head>
 <body>
 
@@ -2542,6 +2543,7 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
     <a href="#tools">Tools</a>
     <a href="#fan-gallery">Vault</a>
     <a href="/tournament">Tournament</a>
+    <a href="/about/">About</a>
   </nav>
 </header>
 
@@ -2660,16 +2662,8 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
   </section>
 
   <section id="tools">
-    <div class="toolbox-ad-layout">
-<aside class="toolbox-ad-rail" aria-label="Advertisement">
-        <div class="toolbox-ad-inner">
-          <p class="ad-support-note">Ads help me keep the site online.</p>
-          <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="3135984436" data-ad-format="vertical" data-full-width-responsive="false"></ins>
-        </div>
-      </aside>
-            <div class="toolbox-ad-content">
-        <h2>The toolbox</h2>
-        <div class="grid">
+    <h2>The toolbox</h2>
+    <div class="grid">
       <div class="card tool">
         <h3>Fan pictures</h3>
         <p>Send fan art, edits, memes or short videos for review before they appear here.</p>
@@ -2704,10 +2698,14 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
           </div>
           <p id="randomClipTitle" style="color:var(--text);font-weight:700;margin:8px 0 0"></p>
         </div>
-        </div>
       </div>
     </div>
   </section>
+
+  <aside class="ad-placement" aria-label="Advertisement">
+    <span class="ad-placement-label">Advertisement</span>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-6494699502447464" data-ad-slot="3135984436" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </aside>
 
   <section id="mini-games">
     <a class="mini-games-home-button" href="#status" aria-label="Back to main site"><span aria-hidden="true">←</span> BACK</a>
@@ -2869,6 +2867,18 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
     </div>
   </section>
 
+
+  <section id="about">
+    <h2>About this community hub</h2>
+    <div class="card">
+      <p>DeadByEnd Hub is an independently operated community website for people who follow dead_by_end. It brings useful stream information and community features together in one place instead of making visitors search across several pages.</p>
+      <p>The live-status panel checks the public Twitch channel status. The VOD page links visitors to available broadcasts, the tournament area displays community competition information, and the Minecraft section shares details about the community server and its live map.</p>
+      <p>The toolbox includes small browser-based games and utilities. The community vault displays fan creations that have been submitted and approved by a moderator. Submissions are reviewed before publication; sending something does not guarantee that it will be displayed.</p>
+      <p>This website is run independently and is not owned by, sponsored by, or officially affiliated with Twitch, Google, Behaviour Interactive, or the creators of any third-party services shown here. Third-party names and logos belong to their respective owners.</p>
+      <p>For site information, privacy details, content removal requests, or general questions, use the links in the footer.</p>
+    </div>
+  </section>
+
   <section id="links">
     <h2>Where to find him</h2>
     <div class="links">
@@ -2882,8 +2892,13 @@ button > *, .btn > *, a.button > *, .button > *, [role="button"] > *,
 </main>
 
 <footer>
-  <p></p>
-  <p>©varxy 2026</p>
+  <p>© varxy 2026 · DeadByEnd Hub is an independent community project.</p>
+  <nav class="footer-links" aria-label="Legal and information">
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy policy</a>
+    <a href="/terms/">Terms &amp; community rules</a>
+    <a href="/contact/">Contact &amp; copyright</a>
+  </nav>
 </footer>
 
 <script>
