@@ -4887,7 +4887,7 @@ button.active, .btn.active, .mini-game-tab.active, [aria-pressed="true"] {
 
 <script id="adsense-side-rail-init">
 (() => {
-  document.querySelectorAll('#tools .toolbox-ad-rail ins.adsbygoogle').forEach(ad => {
+  document.querySelectorAll('.ad-placement ins.adsbygoogle').forEach(ad => {
     if (!/^\d+$/.test(ad.dataset.adSlot || '')) return;
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
     catch (error) { console.warn('AdSense side ad could not initialize:', error); }
