@@ -3304,6 +3304,7 @@ body.tournament-only .ad-placement { display:none !important; }
       balancesEl.appendChild(card);
     });
     historyEl.replaceChildren();
+    renderMiniBracket();
     const recent = Array.isArray(currencyData.history) ? currencyData.history.slice(0, 8) : [];
     if (recent.length) {
       const heading = document.createElement('div');
@@ -3526,6 +3527,7 @@ body.tournament-only .ad-placement { display:none !important; }
           if (message.type === 'currency:update') {
             currencyData = message.currency || currencyData;
             renderTreasury();
+            renderMiniBracket();
           }
         } catch (_) {
           // Ignore malformed live events and keep the current bracket.
@@ -3560,7 +3562,7 @@ body.tournament-only .ad-placement { display:none !important; }
       if (!response.ok) return;
       const data = await response.json();
       applyLiveBracket(data.bracket);
-      if (data.currency) { currencyData = data.currency; renderTreasury(); }
+      if (data.currency) { currencyData = data.currency; renderTreasury(); renderMiniBracket(); }
     } catch (_) {
       // Keep the last known bracket visible during temporary connection issues.
     }
@@ -3597,8 +3599,20 @@ body.tournament-only .ad-placement { display:none !important; }
         (match || []).forEach((team, ti) => {
           const line = document.createElement('div');
           line.className = 'mini-team';
-          line.textContent = team || 'TBD';
-          if (bracketData.results?.[ri]?.[mi] === ti) line.classList.add('winner');
+          const teamName = String(team || 'TBD').trim();
+          const name = document.createElement('span');
+          name.textContent = teamName;
+          line.appendChild(name);
+          if (teamName !== 'TBD' && teamName !== 'BYE') {
+            const balance = document.createElement('small');
+            balance.className = 'mini-team-balance';
+            balance.textContent = formatCredits(currencyData.balances?.[teamName] || 0) + ' credits';
+            balance.style.cssText = 'margin-left:auto;font-size:11px;opacity:.8;white-space:nowrap;font-weight:700';
+            line.appendChild(balance);
+          }
+          const result = bracketData.results?.[ri]?.[mi];
+          if (result === ti) line.classList.add('winner');
+          else if (result !== undefined && result !== null) line.classList.add('loser');
           box.appendChild(line);
         });
         column.appendChild(box);
@@ -3631,7 +3645,9 @@ body.tournament-only .ad-placement { display:none !important; }
           field.dataset.match = matchIndex;
           field.dataset.team = teamIndex;
           field.setAttribute('aria-label', round.name + ' match ' + (matchIndex + 1) + ' team ' + (teamIndex + 1));
-          field.style.cssText = 'display:block;width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:var(--text)';
+          const currentWinnerForTeam = bracketData.results?.[roundIndex]?.[matchIndex];
+          const teamResultColor = currentWinnerForTeam === teamIndex ? '#42d879' : (currentWinnerForTeam !== undefined && currentWinnerForTeam !== null ? '#ff5964' : 'var(--text)');
+          field.style.cssText = 'display:block;width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #3a3346;background:#0c0b10;color:' + teamResultColor;
           field.addEventListener('input', () => {
             bracketData.rounds[roundIndex].matches[matchIndex][teamIndex] = field.value;
             scheduleBracketPublish();
@@ -3669,6 +3685,11 @@ body.tournament-only .ad-placement { display:none !important; }
           });
           field.style.flex = '1 1 180px';
           teamWrap.appendChild(field);
+          const teamBalance = document.createElement('span');
+          teamBalance.className = 'team-slot-balance';
+          teamBalance.textContent = team ? formatCredits(currencyData.balances?.[String(team).trim()] || 0) + ' credits' : '';
+          teamBalance.style.cssText = 'font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap';
+          teamWrap.appendChild(teamBalance);
 
           const resultButtons = document.createElement('div');
           resultButtons.style.cssText = 'display:flex;gap:5px';
