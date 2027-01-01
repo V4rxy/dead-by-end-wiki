@@ -212,9 +212,9 @@
   #miniTournamentPreview .mini-round { flex:0 0 min(210px,72vw); min-width:0; }
   #miniTournamentPreview .mini-round h3 { margin:0 0 9px; color:#ff8a2a; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
   #miniTournamentPreview .mini-match { padding:9px 11px; margin:8px 0; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.035); font-size:12px; }
-  #miniTournamentPreview .mini-team { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;overflow-wrap:anywhere; }
-  #miniTournamentPreview .mini-team > span:first-child { min-width:0;overflow-wrap:anywhere; }
-  #miniTournamentPreview .mini-team-balance { margin-left:auto;flex:0 0 auto;text-align:right;font-size:11px;opacity:.9;white-space:nowrap;font-weight:800; }
+  #miniTournamentPreview .mini-team { display:flex;align-items:center;justify-content:space-between;column-gap:22px;padding:7px 0;overflow-wrap:anywhere; }
+  #miniTournamentPreview .mini-team > span:first-child { display:block;min-width:0;flex:1 1 auto;overflow-wrap:anywhere;padding-right:12px; }
+  #miniTournamentPreview .mini-team-balance { display:block;margin-left:auto;padding-left:16px;flex:0 0 auto;min-width:104px;box-sizing:border-box;text-align:right;font-size:11px;opacity:.9;white-space:nowrap;font-weight:800; }
   #miniTournamentPreview .mini-team + .mini-team { border-top:1px solid var(--line); }
   #miniTournamentPreview .mini-team.winner { color:#8ee0b0; font-weight:850; }
   #miniTournamentPreview .mini-team.loser { color:#ff6570; font-weight:850; }
