@@ -212,9 +212,14 @@
   #miniTournamentPreview .mini-round { flex:0 0 min(210px,72vw); min-width:0; }
   #miniTournamentPreview .mini-round h3 { margin:0 0 9px; color:#ff8a2a; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
   #miniTournamentPreview .mini-match { padding:9px 11px; margin:8px 0; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.035); font-size:12px; }
-  #miniTournamentPreview .mini-team { padding:4px 0; overflow-wrap:anywhere; }
+  #miniTournamentPreview .mini-team { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;overflow-wrap:anywhere; }
+  #miniTournamentPreview .mini-team > span:first-child { min-width:0;overflow-wrap:anywhere; }
+  #miniTournamentPreview .mini-team-balance { margin-left:auto;flex:0 0 auto;text-align:right;font-size:11px;opacity:.9;white-space:nowrap;font-weight:800; }
   #miniTournamentPreview .mini-team + .mini-team { border-top:1px solid var(--line); }
   #miniTournamentPreview .mini-team.winner { color:#8ee0b0; font-weight:850; }
+  #miniTournamentPreview .mini-team.loser { color:#ff6570; font-weight:850; }
+  #miniTournamentPreview .mini-team.winner .mini-team-balance { color:#8ee0b0; }
+  #miniTournamentPreview .mini-team.loser .mini-team-balance { color:#ff9aa1; }
   #miniTournamentPreview .mini-team.loser { color:#ff6570; font-weight:850; }
   #miniTournamentPreview .mini-team-balance { color:var(--muted); font-weight:700; }
   #miniTournamentPreview .mini-team.winner .mini-team-balance { color:#8ee0b0; }
@@ -2599,14 +2604,6 @@ body.tournament-only .ad-placement { display:none !important; }
 
   <section id="tournaments">
     <h2>Tournament bracket</h2>
-    <div id="tournamentTreasury" class="card" style="margin-bottom:18px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-        <div><span class="eyebrow">TOURNAMENT ECONOMY</span><h3 style="margin:4px 0 0">Team Treasury</h3></div>
-        <span class="pill" id="treasuryStatus">LIVE BALANCES</span>
-      </div>
-      <div id="treasuryBalances" class="treasury-balances"><p class="mini-empty">Loading team balances…</p></div>
-      <div id="treasuryHistory" class="treasury-history" style="margin-top:14px"></div>
-    </div>
     <div class="card">
       <div id="tournamentBracket" class="grid"></div>
       <div style="display:flex;justify-content:flex-end;margin-top:14px">
@@ -3281,62 +3278,11 @@ body.tournament-only .ad-placement { display:none !important; }
   }
 
   function renderTreasury() {
-    const balancesEl = document.getElementById('treasuryBalances');
-    const historyEl = document.getElementById('treasuryHistory');
     const editorEl = document.getElementById('treasuryEditor');
     const controls = document.getElementById('treasuryAdminControls');
-    if (!balancesEl || !historyEl || !editorEl || !controls) return;
-    const names = tournamentTeamNames();
-    balancesEl.replaceChildren();
-    if (!names.length) {
-      const empty = document.createElement('p');
-      empty.className = 'mini-empty';
-      empty.textContent = 'Add team names in the bracket editor to start tracking currency.';
-      balancesEl.appendChild(empty);
-    }
-    names.forEach(name => {
-      const balance = Number(currencyData.balances?.[name] || 0);
-      const card = document.createElement('div');
-      card.className = 'treasury-team';
-      const label = document.createElement('div');
-      label.className = 'treasury-team-name';
-      label.textContent = name;
-      const amount = document.createElement('div');
-      amount.className = 'treasury-balance' + (balance < 0 ? ' negative' : '');
-      amount.textContent = formatCredits(balance) + ' credits';
-      card.append(label, amount);
-      balancesEl.appendChild(card);
-    });
-    historyEl.replaceChildren();
     renderMiniBracket();
-    const recent = Array.isArray(currencyData.history) ? currencyData.history.slice(0, 8) : [];
-    if (recent.length) {
-      const heading = document.createElement('div');
-      heading.className = 'eyebrow';
-      heading.textContent = 'RECENT TRANSACTIONS';
-      historyEl.appendChild(heading);
-      recent.forEach(entry => {
-        const row = document.createElement('div');
-        row.className = 'treasury-history-row';
-        const details = document.createElement('div');
-        const team = document.createElement('strong');
-        team.textContent = entry.team || 'Team';
-        const reason = document.createElement('small');
-        reason.textContent = (entry.reason || 'Adjustment') + ' · ' + new Date(entry.at || Date.now()).toLocaleString();
-        details.append(team, reason);
-        const delta = document.createElement('span');
-        const amount = Number(entry.delta) || 0;
-        delta.className = 'treasury-history-delta ' + (amount >= 0 ? 'credit' : 'debit');
-        delta.textContent = (amount >= 0 ? '+' : '−') + formatCredits(Math.abs(amount));
-        row.append(details, delta);
-        historyEl.appendChild(row);
-      });
-    } else {
-      const empty = document.createElement('p');
-      empty.className = 'mini-empty';
-      empty.textContent = 'No currency transactions yet.';
-      historyEl.appendChild(empty);
-    }
+    if (!editorEl || !controls) return;
+    const names = tournamentTeamNames();
     controls.hidden = !bracketUnlocked;
     editorEl.replaceChildren();
     if (!bracketUnlocked) return;
@@ -3344,7 +3290,7 @@ body.tournament-only .ad-placement { display:none !important; }
       const row = document.createElement('div');
       row.className = 'treasury-edit-row';
       const label = document.createElement('strong');
-      label.textContent = name + ' · ' + formatCredits(currencyData.balances?.[name] || 0);
+      label.textContent = name + ' · ' + formatCredits(currencyData.balances?.[name] || 0) + ' credits';
       const amount = document.createElement('input');
       amount.type = 'number'; amount.min = '1'; amount.step = '1'; amount.placeholder = 'Amount';
       amount.setAttribute('aria-label', 'Amount for ' + name);
