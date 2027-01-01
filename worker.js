@@ -579,7 +579,7 @@ export default {
       const stub = env.TOURNAMENT_LIVE.get(id);
       const result = await stub.fetch("https://tournament-live.internal/get");
       const data = await result.json();
-      return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false });
+      return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false, currency: data.currency || { balances: {}, history: [] } });
     }
 
     if (url.pathname.startsWith("/admin/")) {
@@ -590,7 +590,27 @@ export default {
         const stub = env.TOURNAMENT_LIVE.get(id);
         const result = await stub.fetch("https://tournament-live.internal/get");
         const data = await result.json();
-        return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false });
+        return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false, currency: data.currency || { balances: {}, history: [] } });
+      }
+
+      if (url.pathname === "/admin/tournament/currency" && request.method === "POST") {
+        let data;
+        try { data = await request.json(); } catch { return response({ error: "Invalid JSON." }, 400); }
+        const team = typeof data.team === "string" ? data.team.trim() : "";
+        const reason = typeof data.reason === "string" ? data.reason.trim() : "";
+        if (!team || team.length > 60) return response({ error: "A valid team name is required." }, 400);
+        if (!Number.isSafeInteger(data.amount) || data.amount < 1 || data.amount > 1000000000) return response({ error: "Amount must be a whole number between 1 and 1,000,000,000." }, 400);
+        if (!["credit", "debit"].includes(data.action)) return response({ error: "Choose add or subtract." }, 400);
+        if (!["Tournament reward", "Penalty", "Loan issued", "Loan repayment", "Bid", "Other"].includes(reason)) return response({ error: "Invalid transaction reason." }, 400);
+        const id = env.TOURNAMENT_LIVE.idFromName("global-tournament");
+        const stub = env.TOURNAMENT_LIVE.get(id);
+        const result = await stub.fetch("https://tournament-live.internal/currency", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ team, amount: data.amount, action: data.action, reason })
+        });
+        if (!result.ok) return response({ error: "Could not update team currency." }, 502);
+        return response(await result.json());
       }
 
       if (url.pathname === "/admin/tournament/visibility" && request.method === "POST") {
@@ -753,7 +773,32 @@ export class TournamentLive {
     if (url.pathname === "/get" && request.method === "GET") {
       const bracket = await this.state.storage.get("bracket");
       const visible = await this.state.storage.get("visible");
-      return Response.json({ bracket: bracket || defaultBracket(), visible: visible !== false });
+      const currency = await this.state.storage.get("currency") || { balances: {}, history: [] };
+      return Response.json({ bracket: bracket || defaultBracket(), visible: visible !== false, currency });
+    }
+
+    if (url.pathname === "/currency" && request.method === "POST") {
+      const data = await request.json();
+      const team = typeof data.team === "string" ? data.team.trim() : "";
+      const reason = typeof data.reason === "string" ? data.reason.trim() : "";
+      if (!team || team.length > 60 || !Number.isSafeInteger(data.amount) || data.amount < 1 || data.amount > 1000000000 || !["credit", "debit"].includes(data.action) || !["Tournament reward", "Penalty", "Loan issued", "Loan repayment", "Bid", "Other"].includes(reason)) return new Response("Invalid currency adjustment", { status: 400 });
+      const delta = data.action === "credit" ? data.amount : -data.amount;
+      const currency = await this.state.storage.transaction(async txn => {
+        const current = await txn.get("currency") || { balances: {}, history: [] };
+        const balances = { ...(current.balances || {}) };
+        const nextBalance = (Number(balances[team]) || 0) + delta;
+        if (!Number.isSafeInteger(nextBalance) || Math.abs(nextBalance) > 1000000000000) throw new Error("Team balance limit reached.");
+        balances[team] = nextBalance;
+        const history = [{ team, delta, reason, at: Date.now() }, ...(Array.isArray(current.history) ? current.history : [])].slice(0, 100);
+        const next = { balances, history };
+        await txn.put("currency", next);
+        return next;
+      });
+      const message = JSON.stringify({ type: "currency:update", currency });
+      for (const socket of this.state.getWebSockets()) {
+        try { socket.send(message); } catch (error) { console.error("WebSocket send failed:", error); }
+      }
+      return Response.json({ success: true, currency });
     }
 
     if (url.pathname === "/visibility" && request.method === "POST") {
@@ -808,8 +853,10 @@ export class TournamentLive {
 
       const bracket = await this.state.storage.get("bracket");
       const visible = await this.state.storage.get("visible");
+      const currency = await this.state.storage.get("currency") || { balances: {}, history: [] };
       if (bracket) server.send(JSON.stringify({ type: "bracket:update", bracket }));
       server.send(JSON.stringify({ type: "tournament:visibility", visible: visible !== false }));
+      server.send(JSON.stringify({ type: "currency:update", currency }));
 
       return new Response(null, { status: 101, webSocket: client });
     }
