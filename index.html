@@ -3590,11 +3590,13 @@ body.tournament-only .ad-placement { display:none !important; }
             tournamentMode = message.mode || 'bracket';
             const modeSelect = document.getElementById('tournamentModeSelect');
             if (modeSelect) modeSelect.value = tournamentMode;
+            renderBracket();
             renderMiniBracket();
             renderLeaderboardEditor();
           }
           if (message.type === 'leaderboard:update') {
             leaderboardData = Array.isArray(message.leaderboard) ? message.leaderboard : [];
+            renderBracket();
             renderMiniBracket();
             renderLeaderboardEditor();
           }
@@ -3633,7 +3635,9 @@ body.tournament-only .ad-placement { display:none !important; }
       applyLiveBracket(data.bracket);
       if (data.currency) { currencyData = data.currency; renderTreasury(); renderMiniBracket(); }
       if (data.mode) tournamentMode = data.mode;
-      if (Array.isArray(data.leaderboard)) { leaderboardData = data.leaderboard; renderMiniBracket(); }
+      if (Array.isArray(data.leaderboard)) leaderboardData = data.leaderboard;
+      renderBracket();
+      renderMiniBracket();
     } catch (_) {
       // Keep the last known bracket visible during temporary connection issues.
     }
@@ -3695,6 +3699,23 @@ body.tournament-only .ad-placement { display:none !important; }
 
   function renderBracket() {
     bracketEl.replaceChildren();
+    if (tournamentMode === 'leaderboard') {
+      const list = document.createElement('div');
+      list.style.cssText = 'display:grid;gap:10px;width:100%';
+      [...leaderboardData].sort((a,b) => b.points - a.points || a.name.localeCompare(b.name)).forEach((entry,index) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:15px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)' + (entry.points <= 0 ? ';color:#777b80;opacity:.58;filter:grayscale(1)' : '');
+        const rank = document.createElement('strong'); rank.textContent = '#' + (index + 1); rank.style.color = '#d7bd7d';
+        const name = document.createElement('strong'); name.textContent = entry.name + (entry.points <= 0 ? ' · OUT' : '');
+        const points = document.createElement('strong'); points.textContent = entry.points + ' pts'; points.style.whiteSpace = 'nowrap';
+        row.append(rank,name,points); list.appendChild(row);
+      });
+      if (!leaderboardData.length) {
+        const empty = document.createElement('p'); empty.textContent = 'The leaderboard has not been set up yet.'; empty.style.color = 'var(--muted)'; list.appendChild(empty);
+      }
+      bracketEl.appendChild(list);
+      return;
+    }
     bracketData.rounds.forEach((round, roundIndex) => {
       const card = document.createElement('div');
       card.className = 'card tool';
@@ -3804,6 +3825,9 @@ body.tournament-only .ad-placement { display:none !important; }
       }
       applyTournamentVisibility(data.visible !== false);
       if (data.currency) currencyData = data.currency;
+      tournamentMode = data.mode || 'bracket';
+      leaderboardData = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+      renderMiniBracket();
     } catch (err) {
       bracketMessage.textContent = 'Default bracket shown. Admin saving requires the tournament storage endpoint to be added to the Worker.';
     }
@@ -3863,6 +3887,7 @@ body.tournament-only .ad-placement { display:none !important; }
       if (!res.ok) throw new Error(data.error || 'Could not change tournament mode.');
       tournamentMode = data.mode;
       document.getElementById('leaderboardAdminPanel').hidden = tournamentMode !== 'leaderboard';
+      renderBracket();
       renderMiniBracket();
       bracketMessage.textContent = tournamentMode === 'leaderboard' ? 'Points leaderboard selected.' : 'Tournament bracket selected.';
     } catch(error) {
