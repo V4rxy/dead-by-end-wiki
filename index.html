@@ -3909,6 +3909,7 @@ body.tournament-only .ad-placement { display:none !important; }
       tournamentMode = data.mode;
       updateGenerateButtonLabel();
       document.getElementById('leaderboardAdminPanel').hidden = tournamentMode !== 'leaderboard';
+      renderTreasury();
       renderBracket();
       renderMiniBracket();
       bracketMessage.textContent = tournamentMode === 'leaderboard' ? 'Points leaderboard selected.' : 'Tournament bracket selected.';
@@ -3953,7 +3954,7 @@ body.tournament-only .ad-placement { display:none !important; }
       return;
     }
     if (tournamentMode === 'leaderboard') {
-      leaderboardData = Array.from({length: count}, (_, index) => ({ name: 'Team ' + (index + 1), points: 0 }));
+      leaderboardData = Array.from({length: count}, (_, index) => ({ name: 'Team ' + (index + 1), points: 10 }));
       try {
         await saveLeaderboard();
         renderBracket();
