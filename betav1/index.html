@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blood Money · Dead By End Beta</title>
+<meta name="description" content="Dead By End Blood Money team economy beta. Build a roster, buy your loadout and climb the ladder.">
+<meta name="theme-color" content="#09090d">
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#121219;--panel2:#191922;--line:#ffffff16;--muted:#9999a8;--text:#f7f5f3;--red:#e0232f;--hot:#ff6b4a;--green:#7ee0a2;--gold:#f2c46d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -15%,#e0232f2b,transparent 38rem),radial-gradient(ellipse at 90% 5%,#ff6b4a12,transparent 32rem),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(#fff08 1px,transparent 1px),linear-gradient(90deg,#fff08 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(#000,transparent 80%)}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#09090de8;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:950;letter-spacing:.12em;display:flex;align-items:center;gap:11px}.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--red),var(--hot));display:grid;place-items:center;box-shadow:0 0 25px #e0232f55}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em}.top a.back{color:#c4c1c9;font-size:12px;font-weight:800}
+main{padding:38px 0 80px}.eyebrow{color:var(--hot);font-size:10px;font-weight:950;letter-spacing:.22em;text-transform:uppercase}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.hero h1{font-size:clamp(38px,7vw,68px);letter-spacing:-.065em;line-height:.98;margin:10px 0}.hero p{color:var(--muted);max-width:580px;margin:12px 0 0}.beta{border:1px solid #e0232f66;color:#ff9a87;background:#e0232f18;border-radius:999px;padding:7px 11px;font-size:10px;font-weight:900;letter-spacing:.12em;white-space:nowrap}
+.notice{border:1px solid #e5b85b44;background:#e5b85b0c;color:#d6c6a4;padding:11px 14px;border-radius:12px;font-size:12px;margin:22px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.maincol,.side{display:grid;gap:16px}.panel{background:linear-gradient(145deg,#171720f5,#101016f5);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 50px #0004}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:16px;margin:0;letter-spacing:-.02em}.muted{color:var(--muted)}.tiny{font-size:11px}.btn{border:1px solid transparent;border-radius:10px;padding:10px 14px;color:white;font-size:12px;font-weight:850;background:linear-gradient(135deg,var(--red),#f05a32);box-shadow:0 7px 22px #e0232f25}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.secondary{background:#24242f;border-color:var(--line);box-shadow:none}.btn.ghost{background:transparent;border-color:var(--line);box-shadow:none;color:#ddd}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;background:#09090f;color:var(--text);padding:11px 12px;outline:none}input:focus,select:focus{border-color:#e0232f99}.field{display:grid;gap:6px}.field label{font-size:10px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.12em}.formrow{display:grid;grid-template-columns:1fr auto;gap:9px}
+.ladder{display:grid;gap:8px}.ladderrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;background:#ffffff06;border:1px solid var(--line);padding:12px;border-radius:12px}.rank{font-weight:950;color:#777;font-size:16px}.ladderrow:first-child .rank{color:var(--gold)}.teamname{font-weight:850;overflow-wrap:anywhere}.teammeta{font-size:10px;color:var(--muted)}.cash{font-weight:950;font-size:18px;white-space:nowrap}.cash span{color:var(--hot);font-size:11px}.bar{height:4px;background:#ffffff10;border-radius:9px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--hot));border-radius:9px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}.tab{background:#ffffff07;color:#aaa;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:11px;font-weight:850}.tab.active{color:#fff;background:#e0232f20;border-color:#e0232f66}
+.shopgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#ffffff05;display:flex;flex-direction:column;gap:7px;min-width:0}.item .type{font-size:9px;color:var(--hot);font-weight:950;letter-spacing:.13em;text-transform:uppercase}.item strong{font-size:13px}.item p{font-size:11px;color:var(--muted);margin:0;flex:1}.itemfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:13px;font-weight:950}.item .btn{padding:7px 10px;font-size:10px}
+.balancebox{background:linear-gradient(140deg,#e0232f20,#ff6b4a08);border:1px solid #e0232f40;border-radius:15px;padding:16px}.balancebox small{display:block;color:#d5a39d;font-size:10px;letter-spacing:.14em;font-weight:900}.balancebox strong{display:block;font-size:34px;letter-spacing:-.05em;margin-top:3px}.balancebox span{color:var(--muted);font-size:11px}
+.roster{display:grid;gap:8px}.rosteritem{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#ffffff05;font-size:11px}.rosteritem b{font-weight:800}.rosteritem small{color:var(--muted)}
+.actions{display:grid;gap:9px}.actionbox{display:grid;gap:10px;padding:13px;background:#ffffff05;border:1px solid var(--line);border-radius:12px}.actionbox h3{font-size:12px;margin:0}.actionbox p{font-size:10px;color:var(--muted);margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.history{display:grid;gap:7px;max-height:240px;overflow:auto}.historyrow{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding:8px 0;border-bottom:1px solid var(--line)}.plus{color:var(--green)}.minus{color:#ff7c7c}.empty{color:var(--muted);font-size:12px;text-align:center;padding:20px 8px}
+.status{font-size:10px;color:var(--muted)}.danger{color:#ff7979}.footer{text-align:center;color:#666675;font-size:10px;padding:25px 0}
+.modalback{position:fixed;inset:0;background:#000b;z-index:30;display:none;place-items:center;padding:18px}.modalback.show{display:grid}.modal{width:min(440px,100%);background:#15151e;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 25px 80px #000}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:12px}.modalactions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:start;flex-direction:column}.beta{align-self:flex-start}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1180px)}main{padding-top:26px}.panel{padding:15px}.side{grid-template-columns:1fr}.shopgrid{grid-template-columns:1fr 1fr}.cash{font-size:15px}.top{height:60px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="/"><span class="mark">D</span><span>DEAD BY END<small>BLOOD MONEY</small></span></a><a class="back" href="/">← BACK TO DEADBYEND</a></div></header>
+<main class="wrap">
+ <div class="hero"><div><div class="eyebrow">The team economy</div><h1>BLOOD<br><span style="color:var(--hot)">MONEY.</span></h1><p>Buy the killer. Build your loadout. Win money from rival teams. Climb the ladder — or go broke trying.</p></div><div class="beta">BETA V1 · TEST BUILD</div></div>
+ <div class="notice"><b>Prototype notice:</b> This beta currently saves its test data in this browser only. It is not connected to the live tournament or shared between players yet. Use it to test the rules and layout.</div>
+ <div class="layout">
+  <div class="maincol">
+   <section class="panel"><div class="panelhead"><h2>01 / TEAM LADDER</h2><span class="status" id="teamCount">0 TEAMS</span></div><div class="ladder" id="ladder"></div></section>
+   <section class="panel"><div class="panelhead"><h2>02 / THE BLACK MARKET</h2><span class="status">BUY WHAT YOU CAN AFFORD</span></div><div class="tabs" id="shopTabs"><button class="tab active" data-cat="All">All</button><button class="tab" data-cat="Killer">Killers</button><button class="tab" data-cat="Survivor">Survivors</button><button class="tab" data-cat="Perk">Perks</button><button class="tab" data-cat="Item">Items</button><button class="tab" data-cat="Offering">Offerings</button></div><div class="shopgrid" id="shop"></div></section>
+   <section class="panel"><div class="panelhead"><h2>03 / MATCH DESK</h2><span class="status">WINNER TAKES THE STAKE</span></div><div class="formrow" style="grid-template-columns:1fr 1fr"><div class="field"><label>Winning team</label><select id="winner"></select></div><div class="field"><label>Losing team</label><select id="loser"></select></div></div><div class="formrow" style="margin-top:10px"><div class="field"><label>Stake to transfer</label><input id="stake" type="number" min="1" value="10"></div><button class="btn" id="recordMatch" style="align-self:end">Record win</button></div><p class="tiny muted" style="margin:10px 0 0">The winning team receives the stake and the losing team pays it. A tie changes nothing.</p><button class="btn secondary" id="recordTie" style="margin-top:10px">Record a tie</button></section>
+  </div>
+  <aside class="side">
+   <section class="panel"><div class="panelhead"><h2>YOUR TEAM</h2><span class="status" id="teamPosition">UNREGISTERED</span></div><div class="balancebox"><small>AVAILABLE BLOOD MONEY</small><strong id="balance">$0</strong><span id="balanceNote">Create a team to get started</span></div><div style="display:grid;gap:10px;margin-top:14px"><div class="field"><label>Active team</label><select id="activeTeam"></select></div><div class="field"><label>Create a team</label><div class="formrow"><input id="newTeam" maxlength="32" placeholder="Team name"><button class="btn" id="createTeam">+ Add</button></div></div></div></section>
+   <section class="panel"><div class="panelhead"><h2>YOUR LOADOUT</h2><span class="status" id="rosterCount">0 OWNED</span></div><div class="roster" id="roster"><div class="empty">Purchase something from the market.</div></div></section>
+   <section class="panel"><div class="panelhead"><h2>THE BANK</h2></div><div class="actions">
+    <div class="actionbox"><h3>Coin flip</h3><p>Risk money for a 50/50 shot at doubling it. Lose and the stake is gone.</p><div class="formrow"><input id="gambleAmount" type="number" min="1" value="5"><button class="btn secondary" id="gamble">Gamble</button></div></div>
+    <div class="actionbox"><h3>Request a loan</h3><p>Borrow test money now. Loans are tracked as debt; they do not count as ladder wealth.</p><div class="formrow"><input id="loanAmount" type="number" min="1" max="50" value="10"><button class="btn secondary" id="loan">Request</button></div></div>
+    <div class="actionbox"><h3>Place a bid</h3><p>Submit a bid from your balance. This prototype records the bid as a test expense.</p><div class="formrow"><input id="bidAmount" type="number" min="1" value="5"><button class="btn secondary" id="bid">Place bid</button></div></div>
+   </div></section>
+   <section class="panel"><div class="panelhead"><h2>RECENT ACTIVITY</h2></div><div class="history" id="history"><div class="empty">No activity yet.</div></div></section>
+  </aside>
+ </div>
+ <div class="footer">DEAD BY END · BLOOD MONEY BETA V1 · TEST ECONOMY ONLY</div>
+</main>
+<div class="modalback" id="modal"><div class="modal"><h2 id="modalTitle">Confirm</h2><p id="modalText"></p><div class="modalactions"><button class="btn secondary" id="modalCancel">Cancel</button><button class="btn" id="modalOk">Confirm</button></div></div></div>
+<script>
+(()=>{
+ const KEY="dbe_blood_money_beta_v1";
+ const catalog=[
+  ["The Trapper","Killer",20,"A killer pick for your team's roster."],["The Wraith","Killer",22,"A killer pick for your team's roster."],["The Huntress","Killer",25,"A killer pick for your team's roster."],["The Nurse","Killer",30,"A premium killer pick."],
+  ["Dwight Fairfield","Survivor",12,"Add a survivor to your team's available roster."],["Meg Thomas","Survivor",12,"Add a survivor to your team's available roster."],["Claudette Morel","Survivor",12,"Add a survivor to your team's available roster."],["Feng Min","Survivor",15,"Add a survivor to your team's available roster."],
+  ["Windows of Opportunity","Perk",12,"Perk unlock."],["Lithe","Perk",12,"Perk unlock."],["Dead Hard","Perk",15,"Perk unlock."],["Decisive Strike","Perk",15,"Perk unlock."],["Made for This","Perk",18,"Premium perk unlock."],["Bamboozle","Perk",12,"Perk unlock."],["Pop Goes the Weasel","Perk",15,"Perk unlock."],["Corrupt Intervention","Perk",15,"Perk unlock."],
+  ["Med-Kit","Item",8,"A match item."],["Toolbox","Item",8,"A match item."],["Flashlight","Item",10,"A match item."],["Key","Item",10,"A match item."],
+  ["Bloodpoint Offering","Offering",5,"A single-use offering."],["Escape Cake","Offering",7,"A single-use offering."]
+ ];
+ let state=load(),category="All",pending=null;
+ function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams))return s}catch{}return{teams:[],history:[]}}
+ function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+ const $=id=>document.getElementById(id),money=n=>"$"+Math.max(0,Number(n)||0).toLocaleString("en-US");
+ function active(){return state.teams.find(t=>t.id===$("activeTeam").value)||state.teams[0]||null}
+ function log(team,text,delta=null){state.history.unshift({team,text,delta,at:Date.now()});state.history=state.history.slice(0,35)}
+ function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+ function refresh(){
+  const current=active(),sorted=[...state.teams].sort((a,b)=>b.balance-a.balance);
+  $("teamCount").textContent=state.teams.length+" TEAMS";
+  $("ladder").innerHTML=sorted.length?sorted.map((t,i)=>'<div class="ladderrow"><div class="rank">#'+(i+1)+'</div><div><div class="teamname">'+safe(t.name)+'</div><div class="teammeta">'+(t.eliminated?"ELIMINATED":(t.debt?money(t.debt)+" DEBT · ":"")+"TEAM")+'</div><div class="bar"><i style="width:'+Math.max(0,Math.min(100,t.balance/100*100))+'%"></i></div></div><div class="cash">'+money(t.balance)+'<span> BM</span></div></div>').join(""):'<div class="empty">No teams yet. Create the first team to open the ladder.</div>';
+  $("activeTeam").innerHTML=state.teams.map(t=>'<option value="'+t.id+'">'+safe(t.name)+'</option>').join("")||'<option value="">No teams</option>';
+  if(current)$("activeTeam").value=current.id;
+  $("balance").textContent=money(current?.balance||0);$("balanceNote").textContent=current?(current.eliminated?"Team eliminated":money(current.debt||0)+" outstanding loan debt"):"Create a team to get started";
+  $("teamPosition").textContent=current?"#"+(sorted.findIndex(t=>t.id===current.id)+1)+" ON LADDER":"UNREGISTERED";
+  const owned=current?.owned||[];$("rosterCount").textContent=owned.length+" OWNED";
+  $("roster").innerHTML=owned.length?owned.map(x=>'<div class="rosteritem"><b>'+safe(x.name)+'</b><small>'+safe(x.category)+' · '+money(x.price)+'</small></div>').join(""):'<div class="empty">Purchase something from the market.</div>';
+  $("winner").innerHTML=state.teams.filter(t=>!t.eliminated).map(t=>'<option value="'+t.id+'">'+safe(t.name)+'</option>').join("");
+  $("loser").innerHTML=state.teams.filter(t=>!t.eliminated).map(t=>'<option value="'+t.id+'">'+safe(t.name)+'</option>').join("");
+  if(state.teams.length>1&&$("loser").options.length>1)$("loser").selectedIndex=1;
+  $("history").innerHTML=state.history.length?state.history.map(h=>'<div class="historyrow"><span><b>'+safe(h.team)+'</b><br><span class="muted">'+safe(h.text)+'</span></span><b class="'+(h.delta>0?"plus":h.delta<0?"minus":"")+'">'+(h.delta>0?"+":h.delta<0?"−":"")+ (h.delta?money(Math.abs(h.delta)):"—")+'</b></div>').join(""):'<div class="empty">No activity yet.</div>';
+  renderShop();
+ }
+ function renderShop(){const current=active();const items=catalog.filter(x=>category==="All"||x[1]===category);$("shop").innerHTML=items.map((x,i)=>'<article class="item"><span class="type">'+x[1]+'</span><strong>'+x[0]+'</strong><p>'+x[3]+'</p><div class="itemfoot"><span class="price">'+money(x[2])+'</span><button class="btn" data-buy="'+catalog.indexOf(x)+'" '+(!current||current.eliminated||current.balance<x[2]?'disabled':'')+'>Buy</button></div></article>').join("")}
+ function createTeam(){const name=$("newTeam").value.trim();if(!name)return alert("Enter a team name.");if(state.teams.some(t=>t.name.toLowerCase()===name.toLowerCase()))return alert("That team already exists.");const t={id:crypto.randomUUID(),name,balance:50,debt:0,owned:[],eliminated:false};state.teams.push(t);log(name,"Joined the ladder with $50",50);$("newTeam").value="";save();refresh();$("activeTeam").value=t.id;refresh()}
+ function spend(t,amount,reason){if(!t||t.eliminated||amount<1||t.balance<amount)return false;t.balance-=amount;if(t.balance===0)t.eliminated=true;log(t.name,reason,-amount);return true}
+ function buy(index){const x=catalog[index],t=active();if(!t||!spend(t,x[2],"Purchased "+x[0]))return;t.owned.push({name:x[0],category:x[1],price:x[2]});save();refresh()}
+ function match(tie=false){const a=state.teams.find(t=>t.id===$("winner").value),b=state.teams.find(t=>t.id===$("loser").value);if(!a||!b||a.id===b.id)return alert("Choose two different teams.");if(tie){log(a.name,"Tied a match — no transfer",0);log(b.name,"Tied a match — no transfer",0);save();refresh();return alert("Tie recorded. No money changed hands.")}const amount=Math.floor(Number($("stake").value));if(!Number.isSafeInteger(amount)||amount<1)return alert("Enter a valid stake.");if(b.balance<amount)return alert("The losing team cannot cover that stake.");b.balance-=amount;a.balance+=amount;if(b.balance===0)b.eliminated=true;log(a.name,"Won a match against "+b.name,amount);log(b.name,"Lost a match against "+a.name,-amount);save();refresh();alert(a.name+" won "+money(amount)+". "+b.name+" lost "+money(amount)+".")}
+ function modal(title,desc,fn){pending=fn;$("modalTitle").textContent=title;$("modalText").textContent=desc;$("modal").classList.add("show")}
+ $("createTeam").onclick=createTeam;$("activeTeam").onchange=refresh;
+ $("shopTabs").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));renderShop()};
+ $("shop").onclick=e=>{const b=e.target.closest("[data-buy]");if(b)buy(Number(b.dataset.buy))};
+ $("recordMatch").onclick=()=>match(false);$("recordTie").onclick=()=>match(true);
+ $("gamble").onclick=()=>{const t=active(),n=Math.floor(Number($("gambleAmount").value));if(!t||!Number.isSafeInteger(n)||n<1||n>t.balance)return alert("Enter a valid amount within your balance.");if(Math.random()<.5){t.balance+=n;log(t.name,"Won the coin flip",n);save();refresh();alert("Heads — you doubled your stake.")}else{spend(t,n,"Lost the coin flip");save();refresh();alert("Tails — the stake is gone.")}};
+ $("loan").onclick=()=>{const t=active(),n=Math.floor(Number($("loanAmount").value));if(!t||!Number.isSafeInteger(n)||n<1||n>50||t.eliminated)return alert("Enter a loan between $1 and $50.");t.balance+=n;t.debt+=n;log(t.name,"Loan issued · "+money(n)+" debt",n);save();refresh();alert("Loan added. Repayment rules are still being tested.")};
+ $("bid").onclick=()=>{const t=active(),n=Math.floor(Number($("bidAmount").value));if(!t||!Number.isSafeInteger(n)||n<1||n>t.balance)return alert("Enter a valid bid within your balance.");if(spend(t,n,"Placed a test bid")){save();refresh();alert("Bid recorded in the beta ledger. No auction payout is simulated yet.")}};
+ $("modalCancel").onclick=()=>$("modal").classList.remove("show");$("modalOk").onclick=()=>{const f=pending;pending=null;$("modal").classList.remove("show");if(f)f()};
+ $("newTeam").addEventListener("keydown",e=>{if(e.key==="Enter")createTeam()});
+ refresh();
+ // Subtle cursor ember trail, matching the main Dead By End site.
+ let last=0;document.addEventListener("pointermove",e=>{const now=Date.now();if(now-last<45)return;last=now;const d=document.createElement("i");d.style.cssText="position:fixed;left:"+e.clientX+"px;top:"+e.clientY+"px;width:5px;height:5px;border-radius:50%;background:#ff6b4a;box-shadow:0 0 12px #e0232f;pointer-events:none;z-index:50;transform:translate(-50%,-50%);transition:opacity .45s,transform .45s";document.body.appendChild(d);requestAnimationFrame(()=>{d.style.opacity="0";d.style.transform="translate(-50%,-50%) scale(2.8)"});setTimeout(()=>d.remove(),480)});
+})();
+</script>
+</body>
+</html>
