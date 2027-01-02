@@ -2651,14 +2651,9 @@ body.tournament-only .ad-placement { display:none !important; }
             <option value="leaderboard">Points leaderboard</option>
           </select>
           <div id="leaderboardAdminPanel" hidden>
-            <h4 style="margin:0 0 8px">LEADERBOARD PARTICIPANTS</h4>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-              <input id="leaderboardNewName" type="text" maxlength="60" placeholder="Participant / team name" style="flex:1 1 220px;padding:10px">
-              <input id="leaderboardStartingPoints" type="number" min="0" max="1000000000" step="1" value="10" aria-label="Starting points" style="width:120px;padding:10px">
-              <button id="leaderboardAddBtn" type="button">Add participant</button>
-            </div>
+            <h4 style="margin:0 0 8px">TEAMS & POINTS</h4>
             <div id="leaderboardEditor" class="leaderboard-admin"></div>
-            <p style="color:var(--muted);font-size:12px;margin:10px 0 0">Participants are sorted by points. At 0 points they are marked eliminated and shown grey on the public leaderboard.</p>
+            <p style="color:var(--muted);font-size:12px;margin:10px 0 0">Generate the team slots above, rename them here, and adjust points. Teams at 0 points are out.</p>
           </div>
         </div>
         <div id="treasuryAdminControls" hidden style="margin-top:18px;padding-top:15px;border-top:1px solid var(--line)">
@@ -3357,9 +3352,25 @@ body.tournament-only .ad-placement { display:none !important; }
     panel.hidden = !bracketUnlocked || tournamentMode !== 'leaderboard';
     editor.replaceChildren();
     if (!bracketUnlocked) return;
-    [...leaderboardData].sort((a,b) => b.points - a.points || a.name.localeCompare(b.name)).forEach(entry => {
+    leaderboardData.forEach((entry, index) => {
       const row = document.createElement('div'); row.className = 'leaderboard-admin-row';
-      const label = document.createElement('strong'); label.textContent = entry.name + ' · ' + entry.points + ' pts' + (entry.points <= 0 ? ' · OUT' : '');
+      const name = document.createElement('input');
+      name.type = 'text'; name.maxLength = 60; name.value = entry.name;
+      name.setAttribute('aria-label', 'Team ' + (index + 1) + ' name');
+      name.addEventListener('change', async () => {
+        const nextName = name.value.trim();
+        if (!nextName || nextName.length > 60) { name.value = entry.name; bracketMessage.textContent = 'Team names must be 1–60 characters.'; return; }
+        if (leaderboardData.some((item, itemIndex) => itemIndex !== index && item.name.toLowerCase() === nextName.toLowerCase())) {
+          name.value = entry.name; bracketMessage.textContent = 'Team names must be unique.'; return;
+        }
+        const previous = entry.name;
+        leaderboardData[index] = {...entry, name: nextName};
+        try { await saveLeaderboard(); bracketMessage.textContent = 'Team renamed to ' + nextName + '.'; }
+        catch(error) { leaderboardData[index] = {...entry, name: previous}; name.value = previous; bracketMessage.textContent = error.message; }
+      });
+      const points = document.createElement('strong');
+      points.textContent = entry.points + ' pts' + (entry.points <= 0 ? ' · OUT' : '');
+      points.style.cssText = 'white-space:nowrap;font-size:12px';
       const amount = document.createElement('input'); amount.type = 'number'; amount.min = '1'; amount.step = '1'; amount.value = '1'; amount.setAttribute('aria-label','Points adjustment for ' + entry.name);
       const add = document.createElement('button'); add.type = 'button'; add.textContent = '+ Add';
       const subtract = document.createElement('button'); subtract.type = 'button'; subtract.className = 'btn alt'; subtract.textContent = '− Remove';
@@ -3368,7 +3379,7 @@ body.tournament-only .ad-placement { display:none !important; }
         if (!Number.isSafeInteger(n) || n < 1 || n > 1000000000) { bracketMessage.textContent = 'Enter a whole number of points.'; return; }
         button.disabled = true;
         try {
-          leaderboardData = leaderboardData.map(item => item.name === entry.name ? {...item,points:Math.max(0,item.points + delta*n)} : item);
+          leaderboardData[index] = {...leaderboardData[index], points: Math.max(0, leaderboardData[index].points + delta*n)};
           await saveLeaderboard();
           bracketMessage.textContent = entry.name + ' points updated.';
         } catch(error) { bracketMessage.textContent = error.message; }
@@ -3376,9 +3387,15 @@ body.tournament-only .ad-placement { display:none !important; }
       };
       add.addEventListener('click',()=>adjust(1,add));
       subtract.addEventListener('click',()=>adjust(-1,subtract));
-      row.append(label,amount,add,subtract);
+      row.append(name,points,amount,add,subtract);
       editor.appendChild(row);
     });
+    if (!leaderboardData.length) {
+      const empty = document.createElement('p');
+      empty.textContent = 'No teams yet. Set the team count above and click Generate leaderboard.';
+      empty.style.color = 'var(--muted)';
+      editor.appendChild(empty);
+    }
   }
 
   function renderTreasury() {
@@ -3388,7 +3405,7 @@ body.tournament-only .ad-placement { display:none !important; }
     renderLeaderboardEditor();
     if (!editorEl || !controls) return;
     const names = tournamentTeamNames();
-    controls.hidden = !bracketUnlocked;
+    controls.hidden = !bracketUnlocked || tournamentMode === 'leaderboard';
     editorEl.replaceChildren();
     if (!bracketUnlocked) return;
     names.forEach(name => {
@@ -3423,6 +3440,7 @@ body.tournament-only .ad-placement { display:none !important; }
       if (data.currency) currencyData = data.currency;
       tournamentMode = data.mode || 'bracket';
       leaderboardData = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+      updateGenerateButtonLabel();
       renderTreasury();
     } catch (_) {}
   }
@@ -3588,6 +3606,7 @@ body.tournament-only .ad-placement { display:none !important; }
           }
           if (message.type === 'tournament:mode') {
             tournamentMode = message.mode || 'bracket';
+            updateGenerateButtonLabel();
             const modeSelect = document.getElementById('tournamentModeSelect');
             if (modeSelect) modeSelect.value = tournamentMode;
             renderBracket();
@@ -3827,6 +3846,7 @@ body.tournament-only .ad-placement { display:none !important; }
       if (data.currency) currencyData = data.currency;
       tournamentMode = data.mode || 'bracket';
       leaderboardData = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+      updateGenerateButtonLabel();
       renderMiniBracket();
     } catch (err) {
       bracketMessage.textContent = 'Default bracket shown. Admin saving requires the tournament storage endpoint to be added to the Worker.';
@@ -3854,6 +3874,7 @@ body.tournament-only .ad-placement { display:none !important; }
       if (data.currency) currencyData = data.currency;
       tournamentMode = data.mode || 'bracket';
       leaderboardData = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+      updateGenerateButtonLabel();
       const modeSelect = document.getElementById('tournamentModeSelect');
       if (modeSelect) modeSelect.value = tournamentMode;
       document.getElementById('tournamentModeControls').hidden = false;
@@ -3886,6 +3907,7 @@ body.tournament-only .ad-placement { display:none !important; }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not change tournament mode.');
       tournamentMode = data.mode;
+      updateGenerateButtonLabel();
       document.getElementById('leaderboardAdminPanel').hidden = tournamentMode !== 'leaderboard';
       renderBracket();
       renderMiniBracket();
@@ -3894,20 +3916,6 @@ body.tournament-only .ad-placement { display:none !important; }
       event.target.value = tournamentMode;
       bracketMessage.textContent = error.message;
     }
-  });
-
-  document.getElementById('leaderboardAddBtn').addEventListener('click', async () => {
-    if (!bracketUnlocked) return;
-    const input = document.getElementById('leaderboardNewName');
-    const pointsInput = document.getElementById('leaderboardStartingPoints');
-    const name = input.value.trim();
-    const points = Number(pointsInput.value);
-    if (!name || name.length > 60) { bracketMessage.textContent = 'Enter a participant name (up to 60 characters).'; return; }
-    if (!Number.isSafeInteger(points) || points < 0 || points > 1000000000) { bracketMessage.textContent = 'Enter a valid starting point total.'; return; }
-    if (leaderboardData.some(item => item.name.toLowerCase() === name.toLowerCase())) { bracketMessage.textContent = 'That participant already exists.'; return; }
-    leaderboardData.push({ name, points });
-    try { await saveLeaderboard(); input.value = ''; bracketMessage.textContent = name + ' added to the leaderboard.'; }
-    catch(error) { leaderboardData = leaderboardData.filter(item => item.name !== name); bracketMessage.textContent = error.message; }
   });
 
   saveBracketBtn.addEventListener('click', async () => {
@@ -3933,11 +3941,24 @@ body.tournament-only .ad-placement { display:none !important; }
     }
   });
 
-  generateBracketBtn.addEventListener('click', () => {
+  function updateGenerateButtonLabel() {
+    generateBracketBtn.textContent = tournamentMode === 'leaderboard' ? 'Generate leaderboard' : 'Generate bracket';
+  }
+
+  generateBracketBtn.addEventListener('click', async () => {
     if (!bracketUnlocked) return;
     const count = Number.parseInt(bracketTeamCount.value, 10);
     if (!Number.isInteger(count) || count < 2 || count > 64) {
       bracketMessage.textContent = 'Choose between 2 and 64 teams.';
+      return;
+    }
+    if (tournamentMode === 'leaderboard') {
+      leaderboardData = Array.from({length: count}, (_, index) => ({ name: 'Team ' + (index + 1), points: 0 }));
+      try {
+        await saveLeaderboard();
+        renderBracket();
+        bracketMessage.textContent = 'Leaderboard generated with ' + count + ' teams. Rename them and adjust their points below.';
+      } catch(error) { bracketMessage.textContent = error.message || 'Could not generate leaderboard.'; }
       return;
     }
     bracketData = createBracket(count);
