@@ -590,7 +590,7 @@ export default {
         const stub = env.TOURNAMENT_LIVE.get(id);
         const result = await stub.fetch("https://tournament-live.internal/get");
         const data = await result.json();
-        return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false, currency: data.currency || { balances: {}, history: [] } });
+        return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false, currency: data.currency || { balances: {}, history: [] }, mode: data.mode || "bracket", leaderboard: data.leaderboard || [] });
       }
 
       if (url.pathname === "/admin/tournament/mode" && request.method === "POST") {
