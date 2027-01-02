@@ -579,7 +579,7 @@ export default {
       const stub = env.TOURNAMENT_LIVE.get(id);
       const result = await stub.fetch("https://tournament-live.internal/get");
       const data = await result.json();
-      return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false, currency: data.currency || { balances: {}, history: [] } });
+      return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false, currency: data.currency || { balances: {}, history: [] }, mode: data.mode || "bracket", leaderboard: data.leaderboard || [] });
     }
 
     if (url.pathname.startsWith("/admin/")) {
@@ -591,6 +591,44 @@ export default {
         const result = await stub.fetch("https://tournament-live.internal/get");
         const data = await result.json();
         return response({ bracket: data.bracket || defaultBracket(), visible: data.visible !== false, currency: data.currency || { balances: {}, history: [] } });
+      }
+
+      if (url.pathname === "/admin/tournament/mode" && request.method === "POST") {
+        let data;
+        try { data = await request.json(); } catch { return response({ error: "Invalid JSON." }, 400); }
+        if (!["bracket", "leaderboard"].includes(data.mode)) return response({ error: "Choose bracket or leaderboard mode." }, 400);
+        const id = env.TOURNAMENT_LIVE.idFromName("global-tournament");
+        const stub = env.TOURNAMENT_LIVE.get(id);
+        const result = await stub.fetch("https://tournament-live.internal/mode", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: data.mode })
+        });
+        if (!result.ok) return response({ error: "Could not change tournament mode." }, 502);
+        return response(await result.json());
+      }
+
+      if (url.pathname === "/admin/tournament/leaderboard" && request.method === "POST") {
+        let data;
+        try { data = await request.json(); } catch { return response({ error: "Invalid JSON." }, 400); }
+        const leaderboard = data.leaderboard;
+        if (!Array.isArray(leaderboard) || leaderboard.length > 100 ||
+          !leaderboard.every(entry => entry && typeof entry.name === "string" && entry.name.trim().length > 0 &&
+            entry.name.trim().length <= 60 && Number.isSafeInteger(entry.points) && entry.points >= 0 && entry.points <= 1000000000)) {
+          return response({ error: "Leaderboard entries need a name and a whole-number score from 0 to 1,000,000,000." }, 400);
+        }
+        const seen = new Set();
+        for (const entry of leaderboard) {
+          const key = entry.name.trim().toLowerCase();
+          if (seen.has(key)) return response({ error: "Participant names must be unique." }, 400);
+          seen.add(key);
+        }
+        const id = env.TOURNAMENT_LIVE.idFromName("global-tournament");
+        const stub = env.TOURNAMENT_LIVE.get(id);
+        const result = await stub.fetch("https://tournament-live.internal/leaderboard", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ leaderboard: leaderboard.map(entry => ({ name: entry.name.trim(), points: entry.points })) })
+        });
+        if (!result.ok) return response({ error: "Could not save leaderboard." }, 502);
+        return response(await result.json());
       }
 
       if (url.pathname === "/admin/tournament/currency" && request.method === "POST") {
@@ -774,7 +812,35 @@ export class TournamentLive {
       const bracket = await this.state.storage.get("bracket");
       const visible = await this.state.storage.get("visible");
       const currency = await this.state.storage.get("currency") || { balances: {}, history: [] };
-      return Response.json({ bracket: bracket || defaultBracket(), visible: visible !== false, currency });
+      const mode = await this.state.storage.get("mode") || "bracket";
+      const leaderboard = await this.state.storage.get("leaderboard") || [];
+      return Response.json({ bracket: bracket || defaultBracket(), visible: visible !== false, currency, mode, leaderboard });
+    }
+
+    if (url.pathname === "/mode" && request.method === "POST") {
+      const data = await request.json();
+      if (!["bracket", "leaderboard"].includes(data.mode)) return new Response("Invalid tournament mode", { status: 400 });
+      await this.state.storage.put("mode", data.mode);
+      for (const socket of this.state.getWebSockets()) {
+        try { socket.send(JSON.stringify({ type: "tournament:mode", mode: data.mode })); } catch (error) { console.error("WebSocket send failed:", error); }
+      }
+      return Response.json({ success: true, mode: data.mode });
+    }
+
+    if (url.pathname === "/leaderboard" && request.method === "POST") {
+      const data = await request.json();
+      if (!Array.isArray(data.leaderboard) || data.leaderboard.length > 100 ||
+        !data.leaderboard.every(entry => entry && typeof entry.name === "string" && entry.name.trim().length > 0 &&
+          entry.name.trim().length <= 60 && Number.isSafeInteger(entry.points) && entry.points >= 0 && entry.points <= 1000000000)) {
+        return new Response("Invalid leaderboard", { status: 400 });
+      }
+      const leaderboard = data.leaderboard.map(entry => ({ name: entry.name.trim(), points: entry.points }))
+        .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
+      await this.state.storage.put("leaderboard", leaderboard);
+      for (const socket of this.state.getWebSockets()) {
+        try { socket.send(JSON.stringify({ type: "leaderboard:update", leaderboard })); } catch (error) { console.error("WebSocket send failed:", error); }
+      }
+      return Response.json({ success: true, leaderboard });
     }
 
     if (url.pathname === "/currency" && request.method === "POST") {
@@ -854,9 +920,13 @@ export class TournamentLive {
       const bracket = await this.state.storage.get("bracket");
       const visible = await this.state.storage.get("visible");
       const currency = await this.state.storage.get("currency") || { balances: {}, history: [] };
+      const mode = await this.state.storage.get("mode") || "bracket";
+      const leaderboard = await this.state.storage.get("leaderboard") || [];
       if (bracket) server.send(JSON.stringify({ type: "bracket:update", bracket }));
       server.send(JSON.stringify({ type: "tournament:visibility", visible: visible !== false }));
       server.send(JSON.stringify({ type: "currency:update", currency }));
+      server.send(JSON.stringify({ type: "tournament:mode", mode }));
+      server.send(JSON.stringify({ type: "leaderboard:update", leaderboard }));
 
       return new Response(null, { status: 101, webSocket: client });
     }
