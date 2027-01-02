@@ -225,6 +225,18 @@
   #miniTournamentPreview .mini-team.winner .mini-team-balance { color:#8ee0b0; }
   #miniTournamentPreview .mini-team.loser .mini-team-balance { color:#ff9aa1; }
   #miniTournamentPreview .mini-empty { color:var(--muted); font-size:13px; }
+  #miniTournamentPreview .leaderboard-list { display:grid;gap:8px;width:100%; }
+  #miniTournamentPreview .leaderboard-entry { display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025); }
+  #miniTournamentPreview .leaderboard-entry.eliminated { color:#777b80;opacity:.58;filter:grayscale(1); }
+  #miniTournamentPreview .leaderboard-rank { color:#d7bd7d;font-weight:900;font-variant-numeric:tabular-nums; }
+  #miniTournamentPreview .leaderboard-name { font-weight:850;overflow-wrap:anywhere; }
+  #miniTournamentPreview .leaderboard-points { font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap; }
+  .leaderboard-admin { display:grid;gap:9px; }
+  .leaderboard-admin-row { display:grid;grid-template-columns:minmax(0,1fr) 76px 110px auto auto;gap:7px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02); }
+  .leaderboard-admin-row strong { overflow-wrap:anywhere;font-size:12px; }
+  .leaderboard-admin-row input { min-width:0;width:100%;padding:8px!important;font-size:12px; }
+  .leaderboard-admin-row button { padding:8px 10px!important;font-size:11px!important;white-space:nowrap; }
+  @media(max-width:620px) { .leaderboard-admin-row { grid-template-columns:1fr 1fr; } .leaderboard-admin-row strong { grid-column:1/-1; } .leaderboard-admin-row button { width:100%; } }
   #miniTournamentPreview .mini-bracket-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; }
   @media(max-width:600px) { #miniTournamentPreview { margin-top:30px; } }
 
@@ -2632,6 +2644,23 @@ body.tournament-only .ad-placement { display:none !important; }
           <button class="btn alt" id="generateBracketBtn" type="button">Generate bracket</button>
           <p style="color:var(--muted);margin:8px 0 0">Creates the correct rounds automatically. You can then rename and drag teams between slots.</p>
         </div>
+        <div id="tournamentModeControls" hidden style="margin-top:16px;padding-top:15px;border-top:1px solid var(--line)">
+          <label for="tournamentModeSelect"><strong>TOURNAMENT DISPLAY</strong></label>
+          <select id="tournamentModeSelect" style="display:block;width:100%;max-width:360px;padding:10px;margin:8px 0 12px">
+            <option value="bracket">Tournament bracket</option>
+            <option value="leaderboard">Points leaderboard</option>
+          </select>
+          <div id="leaderboardAdminPanel" hidden>
+            <h4 style="margin:0 0 8px">LEADERBOARD PARTICIPANTS</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+              <input id="leaderboardNewName" type="text" maxlength="60" placeholder="Participant / team name" style="flex:1 1 220px;padding:10px">
+              <input id="leaderboardStartingPoints" type="number" min="0" max="1000000000" step="1" value="10" aria-label="Starting points" style="width:120px;padding:10px">
+              <button id="leaderboardAddBtn" type="button">Add participant</button>
+            </div>
+            <div id="leaderboardEditor" class="leaderboard-admin"></div>
+            <p style="color:var(--muted);font-size:12px;margin:10px 0 0">Participants are sorted by points. At 0 points they are marked eliminated and shown grey on the public leaderboard.</p>
+          </div>
+        </div>
         <div id="treasuryAdminControls" hidden style="margin-top:18px;padding-top:15px;border-top:1px solid var(--line)">
           <h4 style="margin:0 0 10px">TEAM CURRENCY · GIVE / REMOVE</h4>
           <div id="treasuryEditor" class="treasury-editor"></div>
@@ -3267,6 +3296,8 @@ body.tournament-only .ad-placement { display:none !important; }
     ]
   };
   let currencyData = { balances: {}, history: [] };
+  let tournamentMode = 'bracket';
+  let leaderboardData = [];
 
   function tournamentTeamNames() {
     const teams = bracketData.rounds?.[0]?.matches?.flat() || [];
@@ -3277,10 +3308,84 @@ body.tournament-only .ad-placement { display:none !important; }
     return new Intl.NumberFormat('en-CA', { maximumFractionDigits: 0 }).format(Number(value) || 0);
   }
 
+  function renderLeaderboardPreview() {
+    const preview = document.getElementById('miniTournamentBracket');
+    const meta = document.getElementById('miniTournamentMeta');
+    const status = document.getElementById('miniTournamentStatus');
+    if (!preview) return;
+    preview.replaceChildren();
+    const sorted = [...leaderboardData].sort((a,b) => b.points - a.points || a.name.localeCompare(b.name));
+    if (!sorted.length) {
+      const empty = document.createElement('p');
+      empty.className = 'mini-empty';
+      empty.textContent = 'The leaderboard has not been set up yet.';
+      preview.appendChild(empty);
+    } else {
+      const list = document.createElement('div');
+      list.className = 'leaderboard-list';
+      sorted.forEach((entry,index) => {
+        const row = document.createElement('div');
+        row.className = 'leaderboard-entry' + (entry.points <= 0 ? ' eliminated' : '');
+        const rank = document.createElement('span'); rank.className = 'leaderboard-rank'; rank.textContent = '#' + (index + 1);
+        const name = document.createElement('span'); name.className = 'leaderboard-name'; name.textContent = entry.name + (entry.points <= 0 ? ' · OUT' : '');
+        const points = document.createElement('span'); points.className = 'leaderboard-points'; points.textContent = entry.points + ' pts';
+        row.append(rank,name,points); list.appendChild(row);
+      });
+      preview.appendChild(list);
+    }
+    if (meta) meta.textContent = sorted.length + ' participants · Updates live';
+    if (status) status.textContent = 'POINTS LEADERBOARD';
+  }
+
+  async function saveLeaderboard() {
+    const res = await fetch(FAN_API_URL + '/admin/tournament/leaderboard', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + bracketToken.value.trim(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ leaderboard: leaderboardData })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Could not save leaderboard.');
+    leaderboardData = data.leaderboard || leaderboardData;
+    renderLeaderboardEditor();
+    renderMiniBracket();
+  }
+
+  function renderLeaderboardEditor() {
+    const editor = document.getElementById('leaderboardEditor');
+    const panel = document.getElementById('leaderboardAdminPanel');
+    if (!editor || !panel) return;
+    panel.hidden = !bracketUnlocked || tournamentMode !== 'leaderboard';
+    editor.replaceChildren();
+    if (!bracketUnlocked) return;
+    [...leaderboardData].sort((a,b) => b.points - a.points || a.name.localeCompare(b.name)).forEach(entry => {
+      const row = document.createElement('div'); row.className = 'leaderboard-admin-row';
+      const label = document.createElement('strong'); label.textContent = entry.name + ' · ' + entry.points + ' pts' + (entry.points <= 0 ? ' · OUT' : '');
+      const amount = document.createElement('input'); amount.type = 'number'; amount.min = '1'; amount.step = '1'; amount.value = '1'; amount.setAttribute('aria-label','Points adjustment for ' + entry.name);
+      const add = document.createElement('button'); add.type = 'button'; add.textContent = '+ Add';
+      const subtract = document.createElement('button'); subtract.type = 'button'; subtract.className = 'btn alt'; subtract.textContent = '− Remove';
+      const adjust = async (delta, button) => {
+        const n = Number(amount.value);
+        if (!Number.isSafeInteger(n) || n < 1 || n > 1000000000) { bracketMessage.textContent = 'Enter a whole number of points.'; return; }
+        button.disabled = true;
+        try {
+          leaderboardData = leaderboardData.map(item => item.name === entry.name ? {...item,points:Math.max(0,item.points + delta*n)} : item);
+          await saveLeaderboard();
+          bracketMessage.textContent = entry.name + ' points updated.';
+        } catch(error) { bracketMessage.textContent = error.message; }
+        finally { button.disabled = false; }
+      };
+      add.addEventListener('click',()=>adjust(1,add));
+      subtract.addEventListener('click',()=>adjust(-1,subtract));
+      row.append(label,amount,add,subtract);
+      editor.appendChild(row);
+    });
+  }
+
   function renderTreasury() {
     const editorEl = document.getElementById('treasuryEditor');
     const controls = document.getElementById('treasuryAdminControls');
     renderMiniBracket();
+    renderLeaderboardEditor();
     if (!editorEl || !controls) return;
     const names = tournamentTeamNames();
     controls.hidden = !bracketUnlocked;
@@ -3316,6 +3421,8 @@ body.tournament-only .ad-placement { display:none !important; }
       if (!res.ok) return;
       const data = await res.json();
       if (data.currency) currencyData = data.currency;
+      tournamentMode = data.mode || 'bracket';
+      leaderboardData = Array.isArray(data.leaderboard) ? data.leaderboard : [];
       renderTreasury();
     } catch (_) {}
   }
@@ -3479,6 +3586,18 @@ body.tournament-only .ad-placement { display:none !important; }
             renderTreasury();
             renderMiniBracket();
           }
+          if (message.type === 'tournament:mode') {
+            tournamentMode = message.mode || 'bracket';
+            const modeSelect = document.getElementById('tournamentModeSelect');
+            if (modeSelect) modeSelect.value = tournamentMode;
+            renderMiniBracket();
+            renderLeaderboardEditor();
+          }
+          if (message.type === 'leaderboard:update') {
+            leaderboardData = Array.isArray(message.leaderboard) ? message.leaderboard : [];
+            renderMiniBracket();
+            renderLeaderboardEditor();
+          }
         } catch (_) {
           // Ignore malformed live events and keep the current bracket.
         }
@@ -3513,12 +3632,15 @@ body.tournament-only .ad-placement { display:none !important; }
       const data = await response.json();
       applyLiveBracket(data.bracket);
       if (data.currency) { currencyData = data.currency; renderTreasury(); renderMiniBracket(); }
+      if (data.mode) tournamentMode = data.mode;
+      if (Array.isArray(data.leaderboard)) { leaderboardData = data.leaderboard; renderMiniBracket(); }
     } catch (_) {
       // Keep the last known bracket visible during temporary connection issues.
     }
   }
 
   function renderMiniBracket() {
+    if (tournamentMode === 'leaderboard') { renderLeaderboardPreview(); return; }
     const preview = document.getElementById('miniTournamentBracket');
     const meta = document.getElementById('miniTournamentMeta');
     const status = document.getElementById('miniTournamentStatus');
@@ -3706,6 +3828,11 @@ body.tournament-only .ad-placement { display:none !important; }
       }
       applyTournamentVisibility(data.visible !== false);
       if (data.currency) currencyData = data.currency;
+      tournamentMode = data.mode || 'bracket';
+      leaderboardData = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+      const modeSelect = document.getElementById('tournamentModeSelect');
+      if (modeSelect) modeSelect.value = tournamentMode;
+      document.getElementById('tournamentModeControls').hidden = false;
       bracketUnlocked = true;
       showBracketResults.checked = true;
       const firstRound = bracketData.rounds[0];
@@ -3715,11 +3842,47 @@ body.tournament-only .ad-placement { display:none !important; }
       bracketBuilder.hidden = false;
       renderBracket();
       renderTreasury();
+      renderLeaderboardEditor();
       saveBracketBtn.hidden = false;
       bracketMessage.textContent = 'Editing unlocked. Set the team count to build a bracket.';
     } catch (err) {
       bracketMessage.textContent = err.message;
     }
+  });
+
+  document.getElementById('tournamentModeSelect').addEventListener('change', async event => {
+    if (!bracketUnlocked) return;
+    const nextMode = event.target.value;
+    try {
+      const res = await fetch(FAN_API_URL + '/admin/tournament/mode', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + bracketToken.value.trim(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: nextMode })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not change tournament mode.');
+      tournamentMode = data.mode;
+      document.getElementById('leaderboardAdminPanel').hidden = tournamentMode !== 'leaderboard';
+      renderMiniBracket();
+      bracketMessage.textContent = tournamentMode === 'leaderboard' ? 'Points leaderboard selected.' : 'Tournament bracket selected.';
+    } catch(error) {
+      event.target.value = tournamentMode;
+      bracketMessage.textContent = error.message;
+    }
+  });
+
+  document.getElementById('leaderboardAddBtn').addEventListener('click', async () => {
+    if (!bracketUnlocked) return;
+    const input = document.getElementById('leaderboardNewName');
+    const pointsInput = document.getElementById('leaderboardStartingPoints');
+    const name = input.value.trim();
+    const points = Number(pointsInput.value);
+    if (!name || name.length > 60) { bracketMessage.textContent = 'Enter a participant name (up to 60 characters).'; return; }
+    if (!Number.isSafeInteger(points) || points < 0 || points > 1000000000) { bracketMessage.textContent = 'Enter a valid starting point total.'; return; }
+    if (leaderboardData.some(item => item.name.toLowerCase() === name.toLowerCase())) { bracketMessage.textContent = 'That participant already exists.'; return; }
+    leaderboardData.push({ name, points });
+    try { await saveLeaderboard(); input.value = ''; bracketMessage.textContent = name + ' added to the leaderboard.'; }
+    catch(error) { leaderboardData = leaderboardData.filter(item => item.name !== name); bracketMessage.textContent = error.message; }
   });
 
   saveBracketBtn.addEventListener('click', async () => {
